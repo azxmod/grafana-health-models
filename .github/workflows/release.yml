@@ -1,0 +1,117 @@
+# A release: the plugin ZIP (signed when GRAFANA_ACCESS_POLICY_TOKEN is set), the Teams app kit and the JSON Schemas,
+# with the notes from CHANGELOG.md. Pushing a tag v* publishes; "Run workflow" (a dry run) builds
+# and packages everything and publishes nothing. How to cut one: docs/release.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # One job: the files go from step to step in the workspace, nothing through artifact storage
+  release:
+    name: Build and release
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the version and write the notes
+        id: v
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::the tagged commit is not on main: merge first, then tag"; exit 1; }
+            version=${GITHUB_REF_NAME#v}
+            ./scripts/release/check.sh "$version" -o notes.md
+            echo "publish=true" >>"$GITHUB_OUTPUT"
+          else
+            version=$(jq -r .version plugin/package.json)
+            ./scripts/release/check.sh "$version" --dry-run -o notes.md
+            echo "publish=false" >>"$GITHUB_OUTPUT"
+          fi
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          echo "VERSION=$version" >>"$GITHUB_ENV"
+          if [[ $version == *-* ]]; then echo "prerelease=true" >>"$GITHUB_OUTPUT"; else echo "prerelease=false" >>"$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: plugin/.nvmrc
+          cache: npm
+          cache-dependency-path: plugin/package-lock.json
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: plugin/go.mod
+          cache-dependency-path: plugin/go.sum
+      - run: npm ci
+        working-directory: plugin
+      - run: npm run build
+        working-directory: plugin
+      # Both backends for every platform (Build.All, the Magefile's default); it also regenerates the schemas
+      - run: go run github.com/magefile/mage -v
+        working-directory: plugin
+      - name: Check the built version and the schemas
+        run: |
+          for f in plugin/dist/plugin.json plugin/dist/datasource/plugin.json plugin/dist/panel/plugin.json; do
+            [ "$(jq -r .info.version "$f")" = "$VERSION" ] || { echo "$f has version $(jq -r .info.version "$f"), not $VERSION" >&2; exit 1; }
+          done
+          git diff --exit-code plugin/schemas || { echo "the committed schemas are out of date" >&2; exit 1; }
+      # The changelog shipped inside the plugin is the repository's, whole
+      - run: cp CHANGELOG.md plugin/dist/CHANGELOG.md
+      - name: Sign the plugin (when a token is set)
+        id: sign
+        env:
+          GRAFANA_ACCESS_POLICY_TOKEN: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN }}
+          GRAFANA_SIGN_ROOT_URLS: ${{ vars.GRAFANA_SIGN_ROOT_URLS }}
+        run: |
+          mkdir -p out
+          if [ -z "$GRAFANA_ACCESS_POLICY_TOKEN" ]; then
+            echo "::notice::No GRAFANA_ACCESS_POLICY_TOKEN secret: the plugin ZIP is published unsigned"
+            {
+              echo
+              echo '**Unsigned.** Allow it with `allow_loading_unsigned_plugins = azxmod-healthmodels-app,azxmod-healthmodels-datasource,azxmod-healthmodels-panel` (or `GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS`).'
+            } >out/signing.md
+            exit 0
+          fi
+          # No root URLs: the community signature, valid on every Grafana. With GRAFANA_SIGN_ROOT_URLS: a private
+          # signature, valid on those URLs only.
+          if [ -z "$GRAFANA_SIGN_ROOT_URLS" ]; then
+            (cd plugin && npm run sign)
+            {
+              echo
+              echo "**Signed** with a Grafana community signature."
+            } >out/signing.md
+          else
+            (cd plugin && npm run sign -- --rootUrls "$GRAFANA_SIGN_ROOT_URLS")
+            {
+              echo
+              echo "**Signed** as a private plugin for: \`$GRAFANA_SIGN_ROOT_URLS\`. On other URLs it needs the unsigned setting."
+            } >out/signing.md
+          fi
+      - name: Package
+        run: ./scripts/release/package.sh "$VERSION" out
+      - name: Validate the ZIP
+        run: npx --yes @grafana/plugin-validator@0.53.0 -sourceCodeUri "file://$PWD/plugin" "out/azxmod-healthmodels-app-$VERSION.zip"
+      - name: Create the release
+        if: steps.v.outputs.publish == 'true'
+        env:
+          PRERELEASE: ${{ steps.v.outputs.prerelease }}
+        run: |
+          {
+            cat notes.md
+            cat out/signing.md
+          } >release-notes.md
+          rm out/signing.md
+          flags=()
+          if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" out/* --verify-tag --title "AzX Health Models $VERSION" --notes-file release-notes.md "${flags[@]}"
+

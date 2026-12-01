@@ -1,0 +1,10 @@
+{
+  "ID": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/providers/Microsoft.AlertsManagement/alerts/00000000-0000-0000-0000-000000000007",
+  "Name": "Entity Product search in health model example-shop is Unhealthy",
+  "ModelID": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop",
+  "MonitorService": "Health Model",
+  "State": "New",
+  "Condition": "Resolved",
+  "Severity": "Sev2",
+  "Description": "Customers can't search for products."
+}

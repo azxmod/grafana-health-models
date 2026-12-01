@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.2.3",
+  "id": "e8daaec2-3f99-533b-afe5-e7a347244817",
+  "developer": {
+    "name": "AzX",
+    "websiteUrl": "https://github.com/azxmod/grafana-health-models",
+    "privacyUrl": "https://github.com/azxmod/grafana-health-models/blob/main/PRIVACY.md",
+    "termsOfUseUrl": "https://github.com/azxmod/grafana-health-models/blob/main/TERMS.md"
+  },
+  "name": {
+    "short": "AzX Health Models",
+    "full": "AzX Health Models: health model alerts from Grafana"
+  },
+  "description": {
+    "short": "Health model alerts from Grafana, updated in place",
+    "full": "Posts the alerts of your health models, delivered by Grafana with the AzX Health Models app, into a Teams channel: one card per commitment with the health graph, updated in place until the alert resolves. The models come from Azure Monitor or are your own, with signals from any Grafana data source. Notification only: the bot doesn't read messages. Its one permission, in each team, is to read the team's tags so a card can mention them."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#3865AB",
+  "bots": [
+    {
+      "botId": "{{BOT_ID}}",
+      "scopes": ["team"],
+      "isNotificationOnly": true,
+      "supportsFiles": false,
+      "supportsCalling": false,
+      "supportsVideo": false
+    }
+  ],
+  "defaultInstallScope": "team",
+  "supportsChannelFeatures": "tier1",
+  "webApplicationInfo": {
+    "id": "{{BOT_ID}}",
+    "resource": "https://RscPermission"
+  },
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        { "name": "TeamworkTag.Read.Group", "type": "Application" }
+      ]
+    }
+  },
+  "permissions": [],
+  "validDomains": []
+}

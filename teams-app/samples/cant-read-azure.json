@@ -1,0 +1,123 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "actions": [
+    {
+      "iconUrl": "icon:Alert",
+      "title": "Alert in Grafana",
+      "type": "Action.OpenUrl",
+      "url": "https://grafana.example.com/alerting/grafana/azxmod-healthmodels-errors/view"
+    }
+  ],
+  "body": [
+    {
+      "columns": [
+        {
+          "items": [
+            {
+              "color": "Attention",
+              "name": "ErrorCircle",
+              "size": "Small",
+              "style": "Filled",
+              "type": "Icon"
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "items": [
+            {
+              "color": "Attention",
+              "text": "Grafana can't read Azure",
+              "type": "TextBlock",
+              "weight": "Bolder",
+              "wrap": true
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "stretch"
+        },
+        {
+          "id": "showDetails",
+          "items": [
+            {
+              "color": "Accent",
+              "name": "ChevronDown",
+              "size": "xSmall",
+              "type": "Icon"
+            }
+          ],
+          "selectAction": {
+            "targetElements": [
+              "details",
+              "showDetails",
+              "hideDetails"
+            ],
+            "title": "Details",
+            "tooltip": "Details",
+            "type": "Action.ToggleVisibility"
+          },
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "id": "hideDetails",
+          "isVisible": false,
+          "items": [
+            {
+              "color": "Accent",
+              "name": "ChevronUp",
+              "size": "xSmall",
+              "type": "Icon"
+            }
+          ],
+          "selectAction": {
+            "targetElements": [
+              "details",
+              "showDetails",
+              "hideDetails"
+            ],
+            "title": "Hide details",
+            "tooltip": "Hide details",
+            "type": "Action.ToggleVisibility"
+          },
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        }
+      ],
+      "type": "ColumnSet"
+    },
+    {
+      "isSubtle": true,
+      "maxLines": 3,
+      "text": "Grafana can't sign in to Azure",
+      "type": "TextBlock",
+      "wrap": true
+    },
+    {
+      "id": "details",
+      "isVisible": false,
+      "items": [
+        {
+          "isSubtle": true,
+          "size": "Small",
+          "text": "access token expired",
+          "type": "TextBlock",
+          "wrap": true
+        }
+      ],
+      "type": "Container"
+    }
+  ],
+  "fallbackText": "Grafana can't read Azure",
+  "msteams": {
+    "width": "Full"
+  },
+  "speak": "Grafana can't read Azure",
+  "type": "AdaptiveCard",
+  "version": "1.5"
+}

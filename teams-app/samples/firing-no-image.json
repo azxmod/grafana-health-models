@@ -1,0 +1,312 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "actions": [
+    {
+      "iconUrl": "icon:HeartPulse",
+      "menuActions": [
+        {
+          "iconUrl": "icon:Open",
+          "title": "Health model in Azure",
+          "type": "Action.OpenUrl",
+          "url": "https://portal.azure.com/#@t/resource/m"
+        }
+      ],
+      "title": "Health model",
+      "type": "Action.OpenUrl",
+      "url": "https://grafana.example.com/d/azxmod-healthmodels-model/health-model?var-model=%2Fsubscriptions%2F0%2FresourceGroups%2Frg%2Fproviders%2FMicrosoft.CloudHealth%2Fhealthmodels%2Fshop"
+    },
+    {
+      "iconUrl": "icon:Checkmark",
+      "menuActions": [
+        {
+          "iconUrl": "icon:Open",
+          "title": "Alert in Azure",
+          "type": "Action.OpenUrl",
+          "url": "https://portal.azure.com/#alert"
+        },
+        {
+          "iconUrl": "icon:AlertSnooze",
+          "title": "Mute",
+          "type": "Action.OpenUrl",
+          "url": "https://grafana.example.com/a/azxmod-healthmodels-app/mute?card=8ef0aa9ef01fa314e1c068772c81f6cc"
+        }
+      ],
+      "title": "Acknowledge",
+      "type": "Action.OpenUrl",
+      "url": "https://grafana.example.com/a/azxmod-healthmodels-app/acknowledge?alert=%2Fsubscriptions%2F0%2Fproviders%2FMicrosoft.AlertsManagement%2Falerts%2Fa1"
+    }
+  ],
+  "body": [
+    {
+      "columns": [
+        {
+          "items": [
+            {
+              "color": "Attention",
+              "name": "ErrorCircle",
+              "size": "Small",
+              "style": "Filled",
+              "type": "Icon"
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "items": [
+            {
+              "color": "Attention",
+              "text": "Checkout is unhealthy",
+              "type": "TextBlock",
+              "weight": "Bolder",
+              "wrap": true
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "stretch"
+        },
+        {
+          "items": [
+            {
+              "columns": [
+                {
+                  "items": [
+                    {
+                      "color": "Default",
+                      "name": "PersonAvailable",
+                      "size": "xxSmall",
+                      "type": "Icon"
+                    }
+                  ],
+                  "type": "Column",
+                  "verticalContentAlignment": "Center",
+                  "width": "auto"
+                },
+                {
+                  "items": [
+                    {
+                      "isSubtle": true,
+                      "size": "Small",
+                      "text": "Assigned",
+                      "type": "TextBlock",
+                      "wrap": true
+                    }
+                  ],
+                  "spacing": "ExtraSmall",
+                  "type": "Column",
+                  "verticalContentAlignment": "Center",
+                  "width": "auto"
+                }
+              ],
+              "type": "ColumnSet"
+            }
+          ],
+          "targetWidth": "atLeast:standard",
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "items": [
+            {
+              "appearance": "Filled",
+              "fallback": {
+                "isSubtle": true,
+                "size": "Small",
+                "text": "New",
+                "type": "TextBlock"
+              },
+              "shape": "Rounded",
+              "size": "Medium",
+              "style": "Default",
+              "text": "New",
+              "type": "Badge"
+            }
+          ],
+          "targetWidth": "atLeast:standard",
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "items": [
+            {
+              "appearance": "Filled",
+              "fallback": {
+                "isSubtle": true,
+                "size": "Small",
+                "text": "Sev1",
+                "type": "TextBlock"
+              },
+              "shape": "Rounded",
+              "size": "Medium",
+              "style": "Attention",
+              "text": "Sev1",
+              "type": "Badge"
+            }
+          ],
+          "targetWidth": "atLeast:standard",
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        }
+      ],
+      "type": "ColumnSet"
+    },
+    {
+      "columns": [
+        {
+          "items": [
+            {
+              "color": "Default",
+              "name": "PersonAvailable",
+              "size": "xxSmall",
+              "type": "Icon"
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "items": [
+            {
+              "isSubtle": true,
+              "size": "Small",
+              "text": "Assigned",
+              "type": "TextBlock",
+              "wrap": true
+            }
+          ],
+          "spacing": "ExtraSmall",
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "items": [
+            {
+              "appearance": "Filled",
+              "fallback": {
+                "isSubtle": true,
+                "size": "Small",
+                "text": "New",
+                "type": "TextBlock"
+              },
+              "shape": "Rounded",
+              "size": "Medium",
+              "style": "Default",
+              "text": "New",
+              "type": "Badge"
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "items": [
+            {
+              "appearance": "Filled",
+              "fallback": {
+                "isSubtle": true,
+                "size": "Small",
+                "text": "Sev1",
+                "type": "TextBlock"
+              },
+              "shape": "Rounded",
+              "size": "Medium",
+              "style": "Attention",
+              "text": "Sev1",
+              "type": "Badge"
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        }
+      ],
+      "spacing": "Small",
+      "targetWidth": "Narrow",
+      "type": "ColumnSet"
+    },
+    {
+      "columns": [
+        {
+          "items": [
+            {
+              "color": "Default",
+              "name": "PersonAvailable",
+              "size": "xxSmall",
+              "type": "Icon"
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "items": [
+            {
+              "appearance": "Filled",
+              "fallback": {
+                "isSubtle": true,
+                "size": "Small",
+                "text": "New",
+                "type": "TextBlock"
+              },
+              "shape": "Rounded",
+              "size": "Medium",
+              "style": "Default",
+              "text": "New",
+              "type": "Badge"
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        },
+        {
+          "items": [
+            {
+              "appearance": "Filled",
+              "fallback": {
+                "isSubtle": true,
+                "size": "Small",
+                "text": "Sev1",
+                "type": "TextBlock"
+              },
+              "shape": "Rounded",
+              "size": "Medium",
+              "style": "Attention",
+              "text": "Sev1",
+              "type": "Badge"
+            }
+          ],
+          "type": "Column",
+          "verticalContentAlignment": "Center",
+          "width": "auto"
+        }
+      ],
+      "spacing": "Small",
+      "targetWidth": "VeryNarrow",
+      "type": "ColumnSet"
+    },
+    {
+      "isSubtle": true,
+      "maxLines": 3,
+      "text": "Checkout is Unhealthy",
+      "type": "TextBlock",
+      "wrap": true
+    }
+  ],
+  "fallbackText": "Checkout is unhealthy",
+  "msteams": {
+    "width": "Full"
+  },
+  "speak": "Checkout is unhealthy in shop",
+  "type": "AdaptiveCard",
+  "version": "1.5"
+}

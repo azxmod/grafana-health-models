@@ -1,0 +1,13 @@
+[
+  {
+    "properties": {
+      "availabilityState": "Available",
+      "title": "Available",
+      "summary": "There aren't any known Azure platform problems affecting this storage account.",
+      "reasonType": "",
+      "reasonChronicity": "Transient",
+      "healthEventCause": "",
+      "occuredTime": "2026-10-24T21:07:56Z"
+    }
+  }
+]

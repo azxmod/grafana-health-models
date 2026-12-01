@@ -1,0 +1,143 @@
+[
+  {
+    "name": "fraud",
+    "properties": {
+      "displayName": "Fraud check",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "SystemComponent"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": null,
+        "azureMonitorWorkspace": null,
+        "external": {
+          "signals": [
+            {
+              "name": "p95-latency",
+              "displayName": "",
+              "signalKind": "External",
+              "dataUnit": "",
+              "status": {
+                "healthState": "Healthy",
+                "value": 150,
+                "reportedAt": "2026-11-01T19:59:45.197284Z",
+                "error": "",
+                "additionalContext": "Test report: 150 ms"
+              },
+              "evaluationRules": {
+                "degradedRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 800,
+                  "sensitivity": ""
+                },
+                "unhealthyRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 3000,
+                  "sensitivity": ""
+                }
+              },
+              "signalDefinitionName": "",
+              "queryText": "",
+              "valueColumnName": "",
+              "timeGrain": "",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": ""
+            }
+          ]
+        },
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "gateway",
+    "properties": {
+      "displayName": "Payment gateway",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "SystemComponent"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": null,
+        "azureMonitorWorkspace": null,
+        "external": {
+          "signals": [
+            {
+              "name": "error-rate",
+              "displayName": "",
+              "signalKind": "External",
+              "dataUnit": "",
+              "status": {
+                "healthState": "Healthy",
+                "value": 0.1,
+                "reportedAt": "2026-11-01T19:59:41.2173052Z",
+                "error": "",
+                "additionalContext": "Test report: 0.1 %"
+              },
+              "evaluationRules": {
+                "degradedRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 1,
+                  "sensitivity": ""
+                },
+                "unhealthyRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 5,
+                  "sensitivity": ""
+                }
+              },
+              "signalDefinitionName": "",
+              "queryText": "",
+              "valueColumnName": "",
+              "timeGrain": "",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": ""
+            }
+          ]
+        },
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "example-shop-payments",
+    "properties": {
+      "displayName": "example-shop-payments",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": null,
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": null,
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": {
+        "degraded": null,
+        "unhealthy": {
+          "severity": "Sev2",
+          "description": "Payments are failing."
+        }
+      }
+    }
+  }
+]

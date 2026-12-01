@@ -1,0 +1,17 @@
+apiVersion: 1
+datasources:
+  - name: AzX Health Models
+    type: azxmod-healthmodels-datasource
+    uid: azxmod-healthmodels-datasource
+    isDefault: true
+    jsonData:
+      # The user-assigned identity: Grafana's [azure] managed identity settings
+      # (GF_AZURE_MANAGED_IDENTITY_*), forwarded to the plugin
+      azureCredentials:
+        authType: msi
+      # How often the alert rules check Azure and the Teams bot its open cards (10s, 30s, 1m, 5m). The app reads it from here.
+      checkInterval: 30s
+      # The address the plugin calls Grafana at: the same as the app's grafanaUrl (GRAFANA_INTERNAL_URL)
+      grafanaUrl: $GRAFANA_INTERNAL_URL
+      # The UID of Grafana's Azure Monitor datasource the signals link to in Explore (none: no links)
+      azureMonitorDatasource: $GRAFANA_AZURE_MONITOR_DATASOURCE

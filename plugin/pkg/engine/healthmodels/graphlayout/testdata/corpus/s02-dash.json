@@ -1,0 +1,11 @@
+{
+ "name": "s02",
+ "view": "dash",
+ "nodes": [
+  {"id":"e1","title":"aaa ooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"root","title":"aab oooooooooooo","state":"Healthy","kind":"own","parentKey":""}
+ ],
+ "edges": [
+  ["root","e1"]
+ ]
+}

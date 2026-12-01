@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../../../plugin/schemas/healthmodel-v1.json
+# Checkout: its own requests, the gateway's part for it and the storefront's app service.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: checkout
+entities:
+  - name: checkout
+    displayName: Checkout
+  - name: purchases
+    displayName: Checkout requests
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="purchase-requests",code="500"}[1m])) / sum(rate(shop_requests_total{service="purchase-requests"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="purchase-requests"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 875 }
+          unhealthyRule: { operator: GreaterThan, threshold: 3500 }
+  - name: gateway
+    displayName: Gateway
+    nests: { model: gateway, entity: gateway-orders }
+  - name: website
+    displayName: Website
+    nests: { model: storefront, entity: storefront-app }
+relationships:
+  - { parent: checkout, child: purchases }
+  - { parent: purchases, child: gateway }
+  - { parent: purchases, child: website }

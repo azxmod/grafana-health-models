@@ -1,0 +1,1200 @@
+{
+  "components": {
+    "schemas": {
+      "Error": {
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object"
+      },
+      "ModelListItem": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "tenant": {
+            "type": "string"
+          },
+          "subscription": {
+            "type": "string"
+          },
+          "resourceGroup": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "azure",
+              "custom"
+            ]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "notifications": {
+            "type": "boolean"
+          },
+          "alertsSource": {
+            "type": "string",
+            "enum": [
+              "azure",
+              "grafana"
+            ]
+          },
+          "teams": {
+            "items": {
+              "properties": {
+                "team": {
+                  "type": "string"
+                },
+                "actsOn": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "follows": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "filter": {
+                  "type": "string",
+                  "enum": [
+                    "all",
+                    "unhealthy",
+                    "commitments"
+                  ]
+                },
+                "channel": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "team"
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ]
+      },
+      "ModelSettings": {
+        "properties": {
+          "owner": {
+            "type": "string"
+          },
+          "notifications": {
+            "type": "boolean"
+          },
+          "alertsSource": {
+            "type": "string",
+            "enum": [
+              "azure",
+              "grafana"
+            ]
+          },
+          "teams": {
+            "items": {
+              "properties": {
+                "team": {
+                  "type": "string"
+                },
+                "actsOn": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "follows": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "filter": {
+                  "type": "string",
+                  "enum": [
+                    "all",
+                    "unhealthy",
+                    "commitments"
+                  ]
+                },
+                "channel": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "team"
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "A model's settings. In a PUT, the keys named are managed; teams are the subscriptions."
+      },
+      "TeamListItem": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "emailMembers": {
+            "type": "boolean"
+          },
+          "email": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "teamsChannel": {
+            "type": "string"
+          },
+          "workflow": {
+            "type": "string",
+            "description": "The Workflow link itself (a secret, stored sealed). GET never returns it: its workflow is only the link's host and first path segment (absent: none is set). Mark it ignore_changes_to in Terraform."
+          },
+          "slackChannel": {
+            "type": "string"
+          },
+          "contactPoint": {
+            "type": "string"
+          },
+          "defaultModels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "group": {
+            "type": "string"
+          },
+          "follows": {
+            "items": {
+              "properties": {
+                "model": {
+                  "type": "string"
+                },
+                "tenant": {
+                  "type": "string"
+                },
+                "subscription": {
+                  "type": "string"
+                },
+                "resourceGroup": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "azure",
+                    "custom"
+                  ]
+                },
+                "entities": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "filter": {
+                  "type": "string",
+                  "enum": [
+                    "all",
+                    "unhealthy",
+                    "commitments"
+                  ]
+                },
+                "channel": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "model"
+              ]
+            },
+            "type": "array"
+          },
+          "mentions": {
+            "items": {
+              "properties": {
+                "tag": {
+                  "type": "string"
+                },
+                "tagId": {
+                  "type": "string"
+                },
+                "chat": {
+                  "type": "string",
+                  "enum": [
+                    "teams",
+                    "slack"
+                  ]
+                },
+                "models": {
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "tenant": {
+                            "type": "string"
+                          },
+                          "subscription": {
+                            "type": "string"
+                          },
+                          "resourceGroup": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "name"
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                "match": {
+                  "type": "string"
+                },
+                "unhealthy": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "once",
+                    "every"
+                  ]
+                },
+                "degraded": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "once",
+                    "every"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "tag"
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ]
+      },
+      "TeamObject": {
+        "properties": {
+          "emailMembers": {
+            "type": "boolean"
+          },
+          "email": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "teamsChannel": {
+            "type": "string"
+          },
+          "workflow": {
+            "type": "string",
+            "description": "The Workflow link itself (a secret, stored sealed). GET never returns it: its workflow is only the link's host and first path segment (absent: none is set). Mark it ignore_changes_to in Terraform."
+          },
+          "slackChannel": {
+            "type": "string"
+          },
+          "contactPoint": {
+            "type": "string"
+          },
+          "defaultModels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "group": {
+            "type": "string"
+          },
+          "follows": {
+            "items": {
+              "properties": {
+                "model": {
+                  "type": "string"
+                },
+                "tenant": {
+                  "type": "string"
+                },
+                "subscription": {
+                  "type": "string"
+                },
+                "resourceGroup": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "azure",
+                    "custom"
+                  ]
+                },
+                "entities": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "filter": {
+                  "type": "string",
+                  "enum": [
+                    "all",
+                    "unhealthy",
+                    "commitments"
+                  ]
+                },
+                "channel": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "model"
+              ]
+            },
+            "type": "array"
+          },
+          "mentions": {
+            "items": {
+              "properties": {
+                "tag": {
+                  "type": "string"
+                },
+                "tagId": {
+                  "type": "string"
+                },
+                "chat": {
+                  "type": "string",
+                  "enum": [
+                    "teams",
+                    "slack"
+                  ]
+                },
+                "models": {
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "tenant": {
+                            "type": "string"
+                          },
+                          "subscription": {
+                            "type": "string"
+                          },
+                          "resourceGroup": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "name"
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                "match": {
+                  "type": "string"
+                },
+                "unhealthy": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "once",
+                    "every"
+                  ]
+                },
+                "degraded": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "once",
+                    "every"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "tag"
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "A team's settings. In a PUT, the keys named are managed; workflow is the link itself."
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "description": "A Grafana service account token (role Admin).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Teams' and models' operations settings by name, with the same fields as the settings file. Call it through Grafana's plugin resources with a service account token whose role is Admin: Authorization: Bearer <token>. Create and update are the same idempotent PUT; GET answers the same JSON; DELETE stops managing and leaves the values.",
+    "title": "AzX Health Models settings API",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/plugins/azxmod-healthmodels-app/resources/settings/models": {
+      "get": {
+        "operationId": "listModels",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModelListItem"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The models."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Grafana's models and teams can't be read."
+          }
+        },
+        "summary": "The models the API manages"
+      }
+    },
+    "/api/plugins/azxmod-healthmodels-app/resources/settings/models/{name}": {
+      "delete": {
+        "description": "The declaration and its lock go; the values stay and the pages can change them.",
+        "operationId": "deleteModel",
+        "parameters": [
+          {
+            "description": "The model's name (case ignored); it must fit exactly one model.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows a name that fits several models: the tenant's key or the name given to it.",
+            "in": "query",
+            "name": "tenant",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows by the Azure subscription ID.",
+            "in": "query",
+            "name": "subscription",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows by the Azure resource group.",
+            "in": "query",
+            "name": "resourceGroup",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows by the kind of model: azure or custom.",
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No longer managed."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The team, or the model, doesn't exist (a model no source lists yet is the same), or the API doesn't manage it (GET, DELETE)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Grafana's models and teams can't be read."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Another instance holds the state (try again), or a source didn't list its models (add source)."
+          }
+        },
+        "summary": "Stop managing the model"
+      },
+      "get": {
+        "description": "Only the settings the last PUT named, as they are now: a change made on a page shows as a difference. 404 for a model the API doesn't manage.",
+        "operationId": "getModel",
+        "parameters": [
+          {
+            "description": "The model's name (case ignored); it must fit exactly one model.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows a name that fits several models: the tenant's key or the name given to it.",
+            "in": "query",
+            "name": "tenant",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows by the Azure subscription ID.",
+            "in": "query",
+            "name": "subscription",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows by the Azure resource group.",
+            "in": "query",
+            "name": "resourceGroup",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows by the kind of model: azure or custom.",
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelSettings"
+                }
+              }
+            },
+            "description": "The settings."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The team, or the model, doesn't exist (a model no source lists yet is the same), or the API doesn't manage it (GET, DELETE)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Grafana's models and teams can't be read."
+          }
+        },
+        "summary": "Read the model's settings the API manages"
+      },
+      "put": {
+        "description": "Idempotent. The settings named in the body are the ones the API manages for the model; a key left out is no longer managed and its value stays; a key with an empty value clears it. The same body again changes nothing.",
+        "operationId": "putModel",
+        "parameters": [
+          {
+            "description": "The model's name (case ignored); it must fit exactly one model.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows a name that fits several models: the tenant's key or the name given to it.",
+            "in": "query",
+            "name": "tenant",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows by the Azure subscription ID.",
+            "in": "query",
+            "name": "subscription",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows by the Azure resource group.",
+            "in": "query",
+            "name": "resourceGroup",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Narrows by the kind of model: azure or custom.",
+            "in": "query",
+            "name": "source",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "true: the pages can't change what this call declares (423), like the settings file's. Without it they can; the next PUT sets it again.",
+            "in": "query",
+            "name": "lock",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelSettings"
+                }
+              }
+            },
+            "description": "The settings as GET answers them."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The request can't be applied: a name that fits several models (the answer lists them), a team or entity that doesn't exist, a value out of the vocabulary, an unknown key. Nothing is changed."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The team, or the model, doesn't exist (a model no source lists yet is the same), or the API doesn't manage it (GET, DELETE)."
+          },
+          "423": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The settings file sets a setting the request names: the file wins, change it there."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Grafana's models and teams can't be read."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Another instance holds the state (try again), or a source didn't list its models (add source)."
+          }
+        },
+        "summary": "Declare the model's settings (create and update)"
+      }
+    },
+    "/api/plugins/azxmod-healthmodels-app/resources/settings/teams": {
+      "get": {
+        "operationId": "listTeams",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TeamListItem"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "The teams."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Grafana's models and teams can't be read."
+          }
+        },
+        "summary": "The teams the API manages"
+      }
+    },
+    "/api/plugins/azxmod-healthmodels-app/resources/settings/teams/{name}": {
+      "delete": {
+        "description": "The declaration and its lock go; the values stay and the pages can change them.",
+        "operationId": "deleteTeam",
+        "parameters": [
+          {
+            "description": "The Grafana team's name (case ignored).",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No longer managed."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The team, or the model, doesn't exist (a model no source lists yet is the same), or the API doesn't manage it (GET, DELETE)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Grafana's models and teams can't be read."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Another instance holds the state (try again), or a source didn't list its models (add source)."
+          }
+        },
+        "summary": "Stop managing the team"
+      },
+      "get": {
+        "description": "Only the settings the last PUT named, as they are now: a change made on a page shows as a difference. 404 for a team the API doesn't manage.",
+        "operationId": "getTeam",
+        "parameters": [
+          {
+            "description": "The Grafana team's name (case ignored).",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamObject"
+                }
+              }
+            },
+            "description": "The settings."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The team, or the model, doesn't exist (a model no source lists yet is the same), or the API doesn't manage it (GET, DELETE)."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Grafana's models and teams can't be read."
+          }
+        },
+        "summary": "Read the team's settings the API manages"
+      },
+      "put": {
+        "description": "Idempotent. The settings named in the body are the ones the API manages for the team; a key left out is no longer managed and its value stays; a key with an empty value clears it. The same body again changes nothing.",
+        "operationId": "putTeam",
+        "parameters": [
+          {
+            "description": "The Grafana team's name (case ignored).",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "true: the pages can't change what this call declares (423), like the settings file's. Without it they can; the next PUT sets it again.",
+            "in": "query",
+            "name": "lock",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamObject"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamObject"
+                }
+              }
+            },
+            "description": "The settings as GET answers them."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The request can't be applied: a name that fits several models (the answer lists them), a team or entity that doesn't exist, a value out of the vocabulary, an unknown key. Nothing is changed."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The team, or the model, doesn't exist (a model no source lists yet is the same), or the API doesn't manage it (GET, DELETE)."
+          },
+          "423": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The settings file sets a setting the request names: the file wins, change it there."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Grafana's models and teams can't be read."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Another instance holds the state (try again), or a source didn't list its models (add source)."
+          }
+        },
+        "summary": "Declare the team's settings (create and update)"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "{grafana}",
+      "variables": {
+        "grafana": {
+          "default": "http://localhost:3000",
+          "description": "Grafana's address"
+        }
+      }
+    }
+  ]
+}

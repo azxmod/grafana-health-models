@@ -1,0 +1,3948 @@
+[
+  {
+    "Entity": "cache",
+    "StartState": "Unknown",
+    "Transitions": [
+      {
+        "occurredAt": "2026-10-24T20:38:25.3325003Z",
+        "previousState": "Unknown",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T08:34:31.8249758Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T09:04:37.8094188Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T11:33:18.6759517Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T12:03:22.3966665Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T16:34:36.3184349Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T17:04:43.3406338Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T04:32:12.9931531Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T05:02:18.4362678Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T07:02:44.8856331Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T07:32:49.4051836Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-28T07:02:07.8009897Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-28T07:32:17.4894766Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T05:34:34.0597153Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T06:04:39.3637349Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T23:32:18.4770402Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T00:02:23.5245469Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T04:33:34.8019569Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T05:03:41.2128644Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T19:02:14.7117737Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T19:32:18.213059Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T08:00:02.8656705Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T08:30:16.5601401Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T12:00:53.7165225Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T12:31:02.020237Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T23:03:25.7680483Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T23:33:27.6844942Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T01:04:12.6359415Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T01:34:22.3121609Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T11:31:50.4839427Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T12:01:52.351088Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T13:32:05.2247556Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T14:03:14.4780149Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T08:32:50.3948172Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T09:02:55.5715622Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T12:04:11.1148789Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T12:34:16.2421832Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T00:33:53.0032926Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T01:04:01.6208084Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T00:34:43.5365356Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T01:04:48.6960028Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T18:02:19.1927855Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T18:32:24.1143939Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T10:00:20.4040778Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T10:30:23.0965233Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T11:00:25.3401569Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T11:30:33.0880072Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T08:31:40.994852Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T09:01:46.9969442Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T12:32:45.8388833Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T13:02:49.2213606Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T00:00:10.3423819Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T00:30:17.4703533Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T00:02:06.9123012Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T00:32:10.8078836Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T03:03:15.6441916Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T03:33:26.4972892Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T07:04:11.9028766Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T07:34:14.8724109Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T12:31:03.6591995Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T13:01:12.2549038Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T21:32:35.2560952Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T22:02:43.2511754Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T13:00:57.2164407Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T13:31:00.9554406Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T20:32:18.5476045Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T21:02:22.8119699Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T04:00:47.8668552Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T04:30:51.8483481Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T08:01:38.1800742Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T08:31:40.6408379Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T06:34:58.4404031Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T07:00:01.0982262Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      }
+    ],
+    "EndState": "Healthy"
+  },
+  {
+    "Entity": "catalog-api",
+    "StartState": "Unknown",
+    "Transitions": [
+      {
+        "occurredAt": "2026-10-24T20:37:24.7438365Z",
+        "previousState": "Unknown",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T03:05:16.6209722Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T03:15:17.9886752Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T03:05:35.3740821Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T03:15:36.5923926Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T14:05:28.4043013Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T14:35:34.1953504Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T03:05:35.4355211Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T03:15:36.7284058Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-28T03:05:23.2735529Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-28T03:15:24.6621346Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T03:05:45.4328947Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T03:15:46.6975464Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T03:05:04.7211048Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T03:15:06.0404188Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T03:05:16.2966245Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T03:15:17.7041946Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:05:39.469084Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:15:40.6432195Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T03:05:59.2188753Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T03:15:00.6858165Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T14:05:30.8672591Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T14:35:35.1841406Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T03:05:18.3867367Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T03:15:19.818645Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T03:05:28.0312367Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T03:15:29.3300351Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T03:05:56.2481241Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T03:15:57.4743961Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T03:05:06.3634552Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T03:15:07.7053196Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T03:05:31.2051306Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T03:15:32.4613245Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T03:05:34.2380025Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T03:15:35.7898375Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T03:05:57.6802442Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T03:15:58.8484072Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T14:05:38.0164148Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T14:35:42.1245606Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T03:05:29.6093806Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T03:15:31.0203254Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T03:05:08.3492261Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T03:15:09.8622298Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T03:05:41.1204549Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T03:15:42.3724998Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T03:05:46.6308133Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T03:15:48.1756125Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T03:05:03.9513857Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T03:15:05.1830857Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T03:05:22.2716296Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T03:15:23.423629Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T03:05:38.2715038Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T03:15:39.6076986Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T14:05:22.798997Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T14:35:27.6183683Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T03:05:13.7762265Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T03:15:15.0530864Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T03:05:54.5114946Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T03:15:56.1669083Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T03:05:38.5058023Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T03:15:39.9148451Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T03:05:29.4745251Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T03:15:31.099966Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T03:05:13.915015Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T03:15:15.062662Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T03:05:34.5593567Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T03:15:36.1143643Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T03:05:54.375521Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T03:15:55.7578734Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T14:05:32.8726062Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "SignalTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T14:35:37.5591321Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "SignalTransition"
+      }
+    ],
+    "EndState": "Healthy"
+  },
+  {
+    "Entity": "checkout",
+    "StartState": "Unknown",
+    "Transitions": [
+      {
+        "occurredAt": "2026-10-24T20:37:31.3670854Z",
+        "previousState": "Unknown",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-24T20:38:28.2180454Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-24T20:40:11.240442Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T01:33:23.3128197Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T02:03:33.2210054Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T03:05:16.6350945Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T03:15:17.9948966Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T14:49:28.6139962Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T14:50:35.3116581Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T15:04:44.8969382Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T15:05:51.9296086Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T16:33:12.3458206Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T17:03:16.1201956Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T03:05:35.3899483Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T03:15:36.5990836Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T14:05:28.4206785Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T15:02:23.4872784Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T03:05:35.457264Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T03:15:36.7405794Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T12:33:06.8986525Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T13:03:13.7862428Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-28T03:05:23.2972963Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-28T03:15:24.6841233Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T01:03:25.8779705Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T01:33:37.760852Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T03:05:45.4448911Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T03:15:46.7046486Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T15:33:27.7678544Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T16:03:39.319057Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T19:04:45.8525616Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T20:00:02.3861599Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T21:04:50.7032115Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T21:34:53.885781Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T03:05:04.7382968Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T03:15:06.0564131Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T09:00:54.2581657Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T09:30:56.4923024Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T14:34:37.477835Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T15:04:42.5479287Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T18:04:48.5492943Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T18:34:55.0114293Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T19:33:23.2597636Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T20:03:27.2848532Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T03:05:16.312559Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T03:15:17.7111274Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T07:33:12.9692164Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T08:03:16.2975618Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T13:02:09.7069857Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T13:32:13.9712802Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T17:00:17.7790174Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T17:30:20.8998482Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T21:34:43.6898749Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T22:02:46.9687617Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T22:04:17.864494Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T22:35:01.9508234Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:04:27.8379255Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:05:39.4765096Z",
+        "previousState": "Degraded",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:15:40.6500895Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:34:33.9864862Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T04:34:52.1602228Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T05:04:56.8465433Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T07:47:49.6677472Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T07:57:49.4290085Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T12:31:12.5009597Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T13:03:20.4328479Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T21:04:05.8570607Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T21:34:10.2697161Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T03:05:59.2163307Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T03:15:00.6814749Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T11:47:18.0623205Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T11:52:42.8991471Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T14:05:30.8669009Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T14:35:35.1826354Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T15:01:19.0469711Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T15:31:24.6217505Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T16:01:31.73721Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T20:45:39.5755898Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T20:55:39.3724802Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T20:56:30.5703706Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T21:26:30.3420033Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T21:34:54.1268634Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T22:04:57.9799668Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T05:31:26.1432123Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T06:01:29.2054873Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T07:31:24.7173211Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T08:01:29.6310629Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T12:32:28.0243602Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T13:02:38.2893126Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T13:32:43.2231326Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T14:02:48.9378061Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T22:32:49.7974891Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T23:02:53.9610206Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T01:03:14.220341Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T01:33:19.3001521Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T02:33:37.7678825Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T03:03:47.2293903Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T03:30:20.5399274Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T04:00:24.8083023Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T12:02:26.5671598Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T13:00:55.4054895Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T23:34:51.0034323Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T00:04:56.5905193Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T04:02:03.3734475Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T04:32:07.3563489Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T04:34:48.3027186Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T05:34:56.8626967Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T06:02:36.5396288Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T06:32:38.9740331Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T23:33:21.7978385Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T00:03:26.0965427Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T07:04:43.8469981Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T07:35:07.6279743Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T08:33:47.3002758Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T09:01:11.923807Z",
+        "previousState": "Degraded",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T09:31:14.212209Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T12:04:41.9325565Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T12:34:47.2401137Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T22:02:03.6929028Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T22:32:09.5001638Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T01:04:16.1119173Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T01:34:37.6316741Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T07:34:35.1970665Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T08:04:38.0004679Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T10:04:03.8017355Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T11:30:09.2749061Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T01:01:59.927598Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T01:32:04.6188525Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T02:03:20.4242447Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T02:33:35.2126516Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T03:34:13.6183063Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T04:04:18.5737251Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T01:03:57.0631911Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T01:34:05.1688799Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T08:30:06.8306567Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T09:00:12.2755546Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T00:33:34.8964468Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T01:03:39.8851002Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T05:01:15.9779763Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T05:31:19.4799323Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T07:01:48.2891942Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T07:31:58.4258548Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T12:36:37.6005937Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T13:01:43.1995196Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T21:33:16.9849224Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T22:03:21.5228358Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T22:33:27.3304091Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T23:03:33.094261Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T03:04:40.397787Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T03:34:42.0668968Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T13:32:08.4580392Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T14:02:22.6885599Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T18:33:17.4464735Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T19:03:32.7622276Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T04:31:47.1856886Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T05:01:54.1865782Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T16:34:32.9207418Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T17:04:35.0974856Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T05:32:01.6993333Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T06:02:11.3827782Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T09:03:02.5660566Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T09:33:06.6912283Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T11:02:23.4823547Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T11:32:29.8651705Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T23:30:52.6163522Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T00:02:04.326438Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T23:30:05.6160081Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T00:00:14.7234936Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T06:33:32.4290594Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T07:03:49.9152699Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T09:34:31.2339438Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T10:04:35.2202363Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T09:02:21.5967291Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T09:32:25.0230795Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T15:30:15.3056233Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T16:00:24.2176296Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T00:32:24.1732523Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T01:02:32.4391315Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T01:32:37.1779899Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T02:02:41.8268156Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T03:00:38.8994234Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T03:30:44.6607548Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T06:01:02.506015Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T06:31:08.003318Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T20:30:14.9665299Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T21:00:17.5240657Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T02:00:22.9222902Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T02:30:25.7873776Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T10:01:57.0416078Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T10:32:02.3142871Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T00:01:06.0592951Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T00:31:14.5788282Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T05:03:12.4404303Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T05:33:24.8678732Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T11:35:10.4912356Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T11:50:10.2301098Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T13:32:59.6296716Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T14:30:12.9291015Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T19:34:48.1268193Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T20:04:53.9947214Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T20:32:01.0348525Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T21:02:06.5046075Z",
+        "previousState": "Degraded",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T21:32:10.8195338Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T09:03:09.4115295Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T09:33:18.1667573Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T19:03:58.4782412Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T20:00:59.0522505Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T21:53:40.3141344Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T22:13:40.0616059Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T07:03:23.0848468Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T07:33:28.8698609Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T16:33:05.5975811Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T17:03:08.1515377Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T20:31:52.2672506Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T21:01:56.1990199Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T02:01:45.1107918Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T02:31:48.9463033Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      }
+    ],
+    "EndState": "Healthy"
+  },
+  {
+    "Entity": "example-shop",
+    "StartState": "Unknown",
+    "Transitions": [
+      {
+        "occurredAt": "2026-10-24T20:37:30.8988026Z",
+        "previousState": "Unknown",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-24T20:38:28.2226545Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-24T20:40:11.2451487Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T01:33:23.318672Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T02:03:33.2248168Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T03:05:16.6347225Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T03:15:18.0046795Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T14:49:28.6186962Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T14:50:35.3364286Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T15:04:44.9034262Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T15:05:51.9343663Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T16:33:12.3539624Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-25T17:03:16.1231621Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T03:05:35.390318Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T03:15:36.6071642Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T14:05:28.4207864Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-26T15:02:23.4922379Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T03:05:35.4572655Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T03:15:36.7462953Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T12:33:06.9044253Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-27T13:03:13.7912119Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-28T03:05:23.2967549Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-28T03:15:24.6900811Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T01:03:25.9177686Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T01:33:37.7938255Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T03:05:45.4455157Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T03:15:46.7135018Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T15:33:27.7742619Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T16:03:39.3225622Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T19:04:45.8590827Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T20:00:02.3964268Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T21:04:50.7087827Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-29T21:34:53.8771254Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T03:05:04.7374616Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T03:15:06.0628358Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T09:00:54.2643366Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T09:30:56.5044218Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T14:34:37.4851611Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T15:04:42.5548438Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T18:04:48.5465339Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T18:34:55.0165258Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T19:33:23.2666874Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-30T20:03:27.2954099Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T03:05:16.3132512Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T03:15:17.7200038Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T07:33:12.9762116Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T08:03:16.3045866Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T13:02:09.7131013Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T13:32:13.981603Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T17:00:17.7872572Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T17:30:21.2866702Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T21:34:43.6972186Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T22:02:46.9758867Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T22:04:17.8709296Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-10-31T22:35:01.9556296Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:04:27.845901Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:05:39.4765097Z",
+        "previousState": "Degraded",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:15:40.6561286Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T03:34:33.989564Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T04:34:52.166335Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T05:04:56.849462Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T07:47:49.6714857Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T07:57:49.430206Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T12:31:12.5066232Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T13:03:20.4378085Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T21:04:05.8620216Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-01T21:34:10.2740991Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T03:05:59.2177615Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T03:15:00.6901946Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T11:47:18.066729Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T11:52:42.9039377Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T14:05:30.8676442Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T14:35:35.2014214Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T15:01:19.0514837Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T15:31:24.6260041Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T16:01:31.741924Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T20:45:39.5774708Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T20:55:39.3797169Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T20:55:39.3887547Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T20:56:30.5710305Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T21:26:30.3500944Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T21:26:30.3595302Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T21:34:54.127413Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-02T22:04:57.9886374Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T03:05:18.4003062Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T03:15:19.825022Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T03:15:19.8341175Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T05:31:26.1418821Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T06:01:29.2098036Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T06:01:29.2199511Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T07:31:24.724531Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T08:01:29.6351797Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T12:32:28.0303348Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T13:02:38.2989926Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T13:32:43.2296597Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T14:02:48.95519Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T22:32:49.8035983Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-03T23:02:53.9644265Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T01:03:14.2284097Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T01:33:19.3050851Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T02:33:37.7733923Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T03:03:47.2328018Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T03:05:28.0355297Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T03:15:29.3319447Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T03:15:29.3469293Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T03:30:20.5428736Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T04:00:24.811618Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T12:02:26.5769125Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T13:00:55.4125193Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-04T23:34:51.0087195Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T00:04:56.5939064Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T03:05:56.2629239Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T03:15:57.4800505Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T03:15:57.4901565Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T04:02:03.3806205Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T04:32:07.3682019Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T04:34:48.3060509Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T05:34:56.8666225Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T06:02:36.5505833Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T06:32:38.9838701Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-05T23:33:21.8052045Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T00:03:26.0997614Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T03:05:06.3775035Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T03:15:07.7123725Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T03:15:07.7205608Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T07:04:43.8534326Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T07:35:07.6320198Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T08:33:47.3068135Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T09:01:11.9284885Z",
+        "previousState": "Degraded",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T09:31:14.2163257Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T12:04:41.9396364Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T12:34:47.2485348Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T22:02:03.7001346Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-06T22:32:09.5034683Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T01:04:16.1183995Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T01:34:37.6354456Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T03:05:31.2213783Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T03:15:32.4756467Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T03:15:32.4851346Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T07:34:35.2040454Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T08:04:38.0145738Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T10:04:03.8080187Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T11:30:09.2862386Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-07T11:30:09.2952801Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T01:01:59.9375321Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T01:32:04.624325Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T02:03:20.4326043Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T02:33:35.2245221Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T03:05:34.2574735Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T03:15:35.8132665Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T03:15:35.8235738Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T03:34:13.6224907Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-08T04:04:18.5781216Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T01:03:57.0836487Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T01:34:05.1916462Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T03:05:57.7010416Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T03:15:58.8577146Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T03:15:58.8672572Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T08:30:06.8380716Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T09:00:12.2901281Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T09:00:12.3101627Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T14:05:38.0310514Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-09T14:35:42.1388727Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T00:33:34.9024648Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T01:03:39.9181116Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T03:05:29.6261799Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T03:15:31.0285087Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-10T03:15:31.0370145Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T03:05:08.3641716Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T03:15:09.8696425Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T03:15:09.8783289Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T05:01:15.9848903Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T05:31:19.4870731Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T07:01:48.2971582Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T07:31:58.433296Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T12:36:37.6119526Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T13:01:43.2113586Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T21:33:16.9975418Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T22:03:21.5296871Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T22:33:27.3385206Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-11T23:03:33.1024344Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T03:04:40.4047675Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T03:05:41.1318642Z",
+        "previousState": "Degraded",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T03:15:42.380336Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T03:34:42.0712847Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T13:32:08.4647711Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T14:02:22.6952881Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T18:33:17.4517368Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-12T19:03:32.7689072Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T03:05:46.6480286Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T03:15:48.1855579Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T03:15:48.2013352Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T04:31:47.1926023Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T05:01:54.2048279Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T16:34:32.9286065Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-13T17:04:35.1044891Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T03:05:03.9660807Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T03:15:05.2167005Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T03:15:05.225519Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T05:32:01.7061393Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T06:02:11.390008Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T09:03:02.5735354Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T09:33:06.6984936Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T11:02:23.4883894Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T11:32:29.8789883Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-14T23:30:52.6241614Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T00:02:04.3340416Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T03:05:22.2848469Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T03:15:23.4320229Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T03:15:23.4462791Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-15T23:30:05.6228078Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T00:00:14.7349333Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T00:00:14.7451827Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T03:05:38.286392Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T03:15:39.6151679Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T03:15:39.6242497Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T06:33:32.4362957Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T07:03:49.9222362Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T09:34:31.241833Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T10:04:35.2273207Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T14:05:22.8408857Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-16T14:35:27.6406459Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T03:05:13.7908895Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T03:15:15.0615404Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T03:15:15.0708983Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T09:02:21.6054753Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T09:32:25.0373797Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T15:30:15.3132462Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-17T16:00:24.2251997Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T00:32:24.1809972Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T01:02:32.4461261Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T01:32:37.1850086Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T02:02:41.8353586Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T03:00:38.9054591Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T03:05:54.5200462Z",
+        "previousState": "Degraded",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T03:15:56.1757241Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T03:30:44.7045391Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T06:01:02.5126822Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T06:31:08.0182383Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T20:30:14.9726153Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-18T21:00:17.5278937Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T02:00:22.9205883Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T02:30:25.8039419Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T03:05:38.5133243Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T03:15:39.9391985Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T10:01:57.0454652Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-19T10:32:02.3494079Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T00:01:06.0637107Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T00:31:14.5828694Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T03:05:29.483144Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T03:15:31.1075088Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T03:15:31.116957Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T05:03:12.4460048Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T05:33:24.8721405Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T11:35:10.4971433Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T11:50:10.2407029Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T11:50:10.2505842Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T13:32:59.6340686Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T14:30:12.9336058Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T19:34:48.1311768Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T20:04:53.9996632Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T20:32:01.0390875Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T21:02:06.5257701Z",
+        "previousState": "Degraded",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-20T21:32:10.823624Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T03:05:13.9285423Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T03:15:15.0768493Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T03:15:15.0927466Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T09:03:09.417272Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T09:33:18.1772877Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T09:33:18.1857502Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T19:03:58.4825552Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T20:00:59.0668932Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T21:53:40.3181667Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T22:13:40.0726291Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-21T22:13:40.0820998Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T03:05:34.5666644Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T03:15:36.1228237Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T03:15:36.1321392Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T07:03:23.089087Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T07:33:28.8801368Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T07:33:28.8906519Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T16:33:05.6018497Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T17:03:08.1553425Z",
+        "previousState": "Unhealthy",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T20:31:52.2711977Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T21:01:56.2094853Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-22T21:01:56.2191591Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T02:01:45.1152836Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T02:31:48.9512487Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T03:05:54.3839199Z",
+        "previousState": "Healthy",
+        "newState": "Unhealthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T03:15:55.7660548Z",
+        "previousState": "Unhealthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T03:15:55.7868422Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T14:05:32.8802037Z",
+        "previousState": "Healthy",
+        "newState": "Degraded",
+        "reason": "ChildEntityTransition"
+      },
+      {
+        "occurredAt": "2026-11-23T14:35:37.5730187Z",
+        "previousState": "Degraded",
+        "newState": "Healthy",
+        "reason": "ChildEntityTransition"
+      }
+    ],
+    "EndState": "Healthy"
+  }
+]

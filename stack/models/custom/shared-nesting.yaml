@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../plugin/schemas/healthmodel-v1.json
+# Two sites that nest the same model (shared-checks): opened in a graph, that model is drawn in full once and the
+# other site shows one card marked Shared. Format: docs/health-models/custom/reference.md.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: shared-nesting
+entities:
+  - name: shared-nesting
+    displayName: Shared nesting
+  - name: north
+    displayName: North site
+    nests: { model: shared-checks }
+  - name: south
+    displayName: South site
+    nests: { model: shared-checks }
+  - name: east
+    displayName: East site
+    nests: { model: shared-checks }
+relationships:
+  - { parent: shared-nesting, child: north }
+  - { parent: shared-nesting, child: south }
+  - { parent: shared-nesting, child: east }

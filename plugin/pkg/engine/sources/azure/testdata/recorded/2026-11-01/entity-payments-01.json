@@ -1,0 +1,44 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/payments",
+  "name": "payments",
+  "type": "Microsoft.CloudHealth/healthmodels/entities",
+  "systemData": {
+    "createdBy": "user@example.com",
+    "createdByType": "User",
+    "createdAt": "2026-10-24T20:37:15.8871336Z",
+    "lastModifiedBy": "user@example.com",
+    "lastModifiedByType": "User",
+    "lastModifiedAt": "2026-10-24T20:37:15.9527254Z"
+  },
+  "properties": {
+    "provisioningState": "Succeeded",
+    "displayName": "Payments",
+    "canvasPosition": {
+      "x": -700.0,
+      "y": 500.0
+    },
+    "icon": {
+      "iconName": "SystemComponent"
+    },
+    "impact": "Standard",
+    "signalGroups": {
+      "azureResource": {
+        "authenticationSetting": "model-identity",
+        "azureResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop-payments"
+      },
+      "external": {
+        "signals": [
+          {
+            "signalKind": "External",
+            "name": "nestedhealthmodel-00000000-0000-0000-0000-000000000004",
+            "status": {
+              "healthState": "Unknown",
+              "reportedAt": "2026-11-23T16:56:34.709853+00:00"
+            }
+          }
+        ]
+      }
+    },
+    "healthState": "Unknown"
+  }
+}

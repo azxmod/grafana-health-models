@@ -1,0 +1,36 @@
+{
+  "model": {
+    "datasource": {
+      "type": "azxmod-healthmodels-datasource",
+      "uid": "${ds}"
+    },
+    "description": "Every entity's health state over the time range, under its parents. A click opens the entity. Needs ds and model.",
+    "fieldConfig": {
+      "defaults": {},
+      "overrides": []
+    },
+    "links": [],
+    "options": {
+      "drawer": true,
+      "linkUrl": "/d/azxmod-healthmodels-model/health-model?${ds:queryparam}\u0026${model:queryparam}\u0026var-entity=${__entity}\u0026${__url_time_range}",
+      "nestedLinkUrl": "/d/azxmod-healthmodels-model/health-model?${ds:queryparam}\u0026var-model=${__model}\u0026${__url_time_range}",
+      "view": "timeline"
+    },
+    "targets": [
+      {
+        "datasource": {
+          "type": "azxmod-healthmodels-datasource",
+          "uid": "${ds}"
+        },
+        "modelId": "${model}",
+        "queryType": "modelTimeline",
+        "refId": "A"
+      }
+    ],
+    "title": "Timeline",
+    "transformations": [],
+    "type": "azxmod-healthmodels-panel"
+  },
+  "name": "Health model timeline",
+  "uid": "azxmod-healthmodels-timeline"
+}

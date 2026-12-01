@@ -1,0 +1,23 @@
+# Settings as code: teams' and models' settings, applied on start and again when a file changes (~10 s). Every *.yaml
+# in this folder is read. The local teams (scripts/dev/teams.sh) and the e2e tests change the same settings through the
+# pages, which refuse what a file sets, so this folder ships no active entry: copy the lines below into a file of your own.
+#
+# yaml-language-server: $schema=../../plugin/schemas/settings-v1.json
+#
+# teams:
+#   - name: Customers team                 # the Grafana team's name
+#     emailMembers: false
+#     email: [customers@example.com]
+#     workflow: $DEMO_WORKFLOW_URL         # a secret: read from the environment (the ini key demo_workflow_url)
+#     follows:
+#       - model: online-shop
+#         filter: unhealthy                # all | unhealthy | commitments
+#
+# models:
+#   - name: online-shop                    # one model by its name; tenant, subscription, resourceGroup, source narrow it
+#     owner: Application team
+#     teams:
+#       - team: Platform team
+#         actsOn: [Order queue, Cache]     # entities by name, or all
+#   - match: "testdata-*"                  # a pattern: many models at once; a name entry wins over it
+#     notifications: false

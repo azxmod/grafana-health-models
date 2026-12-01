@@ -1,0 +1,99 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/storage",
+  "name": "storage",
+  "type": "Microsoft.CloudHealth/healthmodels/entities",
+  "systemData": {
+    "createdBy": "user@example.com",
+    "createdByType": "User",
+    "createdAt": "2026-10-24T20:37:30.14624Z",
+    "lastModifiedBy": "user@example.com",
+    "lastModifiedByType": "User",
+    "lastModifiedAt": "2026-10-31T19:37:46.5944284Z"
+  },
+  "properties": {
+    "provisioningState": "Succeeded",
+    "displayName": "Storage account",
+    "canvasPosition": {
+      "x": 0.0,
+      "y": 750.0
+    },
+    "icon": {
+      "iconName": "Resource"
+    },
+    "impact": "Standard",
+    "signalGroups": {
+      "azureResource": {
+        "authenticationSetting": "model-identity",
+        "azureResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Storage/storageAccounts/stexampleshop",
+        "azureResourceKind": "StorageV2",
+        "signals": [
+          {
+            "signalKind": "AzureResourceMetric",
+            "displayName": "Transactions (5 min)",
+            "dataUnit": "Count",
+            "evaluationRules": {
+              "degradedRule": {
+                "operator": "GreaterThan",
+                "threshold": 100.0
+              },
+              "unhealthyRule": {
+                "operator": "GreaterThan",
+                "threshold": 500.0
+              }
+            },
+            "name": "transactions",
+            "signalDefinitionName": "storage-transactions",
+            "status": {
+              "healthState": "Unknown",
+              "reportedAt": "2026-11-23T16:57:14.0748117+00:00"
+            }
+          }
+        ],
+        "resourceHealth": {
+          "enabled": "Enabled",
+          "signalName": "ResourceHealth-00000000-0000-0000-0000-000000000005",
+          "status": {
+            "healthState": "Healthy",
+            "reportedAt": "2026-11-23T16:52:45.5383266+00:00",
+            "additionalContext": "Not Applicable",
+            "availabilityState": "Available",
+            "category": "Not Applicable",
+            "summary": "There aren't any known Azure platform problems affecting this storage account.",
+            "reasonType": "",
+            "reasonChronicity": "Persistent",
+            "availabilityReportedTime": "2026-11-23T16:52:45.4421451+00:00"
+          }
+        }
+      },
+      "azureLogAnalytics": {
+        "authenticationSetting": "model-identity",
+        "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+        "signals": [
+          {
+            "signalKind": "LogAnalyticsQuery",
+            "displayName": "Failed blob reads (5 min)",
+            "dataUnit": "Count",
+            "evaluationRules": {
+              "degradedRule": {
+                "operator": "GreaterThan",
+                "threshold": 5.0
+              },
+              "unhealthyRule": {
+                "operator": "GreaterThan",
+                "threshold": 20.0
+              }
+            },
+            "name": "failed-reads",
+            "signalDefinitionName": "storage-failed-reads",
+            "status": {
+              "healthState": "Healthy",
+              "value": 0.0,
+              "reportedAt": "2026-11-23T16:56:27.500301+00:00"
+            }
+          }
+        ]
+      }
+    },
+    "healthState": "Healthy"
+  }
+}

@@ -1,0 +1,13 @@
+# Prometheus for the custom example model: scrapes the metrics generator (generator.py) every 15 s, and the app's own
+# metrics (the images drawn: azxmod_render_*) from Grafana's plugin metrics endpoint
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+scrape_configs:
+  - job_name: custom-demo
+    static_configs:
+      - targets: ["custom-demo:9188"]
+  - job_name: azxmod-app
+    metrics_path: /metrics/plugins/azxmod-healthmodels-app
+    static_configs:
+      - targets: ["grafana:3000"]

@@ -1,0 +1,31 @@
+{
+ "name": "h3",
+ "view": "dash",
+ "nodes": [
+  {"id":"root","title":"aae oooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e1","title":"aaf ooooooooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e2","title":"aag ooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e3","title":"aaj ooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"n1","title":"aai oo","state":"Healthy","kind":"nested","parentKey":"e2","model":"m1xxxxx"},
+  {"id":"n2","title":"aab oooooooooo","state":"Healthy","kind":"nested","parentKey":"e2","model":"m1xxxxx"},
+  {"id":"n3","title":"aah ooooooooo","state":"Healthy","kind":"nested","parentKey":"e2","model":"m1xxxxx"},
+  {"id":"n4","title":"aad ooooooooooo","state":"Healthy","kind":"nested","parentKey":"e2","model":"m1xxxxx"},
+  {"id":"n5","title":"aaa ooooooo","state":"Healthy","kind":"nested","parentKey":"e3","model":"m2xxxxxxxx"},
+  {"id":"n6","title":"aac ooo","state":"Healthy","kind":"nested","parentKey":"n2","model":"m3xxxxxxxxxxxx"},
+  {"id":"n7","title":"aai oo","state":"Healthy","kind":"nested","parentKey":"n3","model":"m3xxxxxxxxxxxx"},
+  {"id":"n8","title":"aaa ooooooo","state":"Healthy","kind":"nested","parentKey":"n4","model":"m4xxxxxxxxxxxxxx"}
+ ],
+ "edges": [
+  ["root","e1"],
+  ["e1","e2"],
+  ["e1","e3"],
+  ["e2","n1"],
+  ["n1","n2"],
+  ["n1","n3"],
+  ["n1","n4"],
+  ["e3","n5"],
+  ["n2","n6"],
+  ["n3","n7"],
+  ["n4","n8"]
+ ]
+}

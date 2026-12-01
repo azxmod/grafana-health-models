@@ -1,0 +1,112 @@
+{
+  "value": [
+    {
+      "name": "example-shop",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "properties": {
+        "displayName": "example-shop",
+        "impact": "Standard",
+        "signalGroups": {
+          "dependencies": {
+            "aggregationType": "WorstOf"
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "name": "web",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "properties": {
+        "displayName": "web",
+        "impact": "Standard",
+        "signalGroups": {
+          "dependencies": {
+            "aggregationType": "WorstOf"
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "name": "orders-api",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "properties": {
+        "displayName": "Orders API",
+        "impact": "Standard",
+        "signalGroups": {
+          "azureLogAnalytics": {
+            "authenticationSetting": "model-identity",
+            "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+            "signals": [
+              {
+                "signalKind": "LogAnalyticsQuery",
+                "queryText": "print score = 1",
+                "timeGrain": "PT30M",
+                "valueColumnName": "score",
+                "displayName": "Simulated incidents",
+                "refreshInterval": "PT5M",
+                "dataUnit": "Count",
+                "name": "simulated-incidents",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 975.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 993.0
+                  }
+                }
+              }
+            ]
+          },
+          "dependencies": {
+            "aggregationType": "MinHealthy",
+            "unit": "Percentage",
+            "degradedThreshold": 100,
+            "unhealthyThreshold": 50
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "name": "cache",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "properties": {
+        "displayName": "cache",
+        "impact": "Standard",
+        "signalGroups": {
+          "azureLogAnalytics": {
+            "authenticationSetting": "model-identity",
+            "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+            "signals": [
+              {
+                "signalKind": "LogAnalyticsQuery",
+                "queryText": "print score = 1",
+                "timeGrain": "PT30M",
+                "valueColumnName": "score",
+                "displayName": "Hit ratio",
+                "refreshInterval": "PT5M",
+                "dataUnit": "Count",
+                "name": "hit-ratio",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 975.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 993.0
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Healthy"
+      }
+    }
+  ]
+}

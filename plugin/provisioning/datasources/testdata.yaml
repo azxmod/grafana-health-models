@@ -1,0 +1,7 @@
+apiVersion: 1
+
+datasources:
+  # Grafana's built-in TestData datasource, the signals of the sample custom health models
+  - name: TestData
+    type: grafana-testdata-datasource
+    uid: testdata

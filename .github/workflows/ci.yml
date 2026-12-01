@@ -1,0 +1,201 @@
+# The checks a change must pass (scripts/dev/check.sh runs the same ones locally). The Playwright tests run only when
+# started manually (Actions → CI → Run workflow): while the plugin is in beta they run locally with
+# scripts/test/ci-e2e.sh before a change is handed over, not on every pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Which jobs the pull request's diff needs (scripts/dev/check.sh --changed-jobs holds the one mapping from paths to
+  # jobs). Pushes to main and manual runs run every job. A job that is not needed shows as skipped, which passes.
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      frontend: ${{ steps.jobs.outputs.frontend }}
+      backend: ${{ steps.jobs.outputs.backend }}
+      build: ${{ steps.jobs.outputs.build }}
+      generated: ${{ steps.jobs.outputs.generated }}
+      custom_demo: ${{ steps.jobs.outputs.custom_demo }}
+      e2e: ${{ steps.jobs.outputs.e2e }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: jobs
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then base="origin/$BASE"; else base=all; fi
+          ./scripts/dev/check.sh --changed-jobs "$base" | tee -a "$GITHUB_OUTPUT"
+
+  frontend:
+    name: Frontend
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: plugin/.nvmrc
+          cache: npm
+          cache-dependency-path: plugin/package-lock.json
+      - run: npm ci
+        working-directory: plugin
+      - run: ./scripts/dev/check.sh --only typecheck,lint,prettier,jest
+      - run: npm run build
+        working-directory: plugin
+
+  backend:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    name: Go
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: plugin/go.mod
+          cache-dependency-path: |
+            plugin/go.sum
+            plugin/dashboards/go.sum
+      - run: ./scripts/dev/check.sh --only go-vet,go-test
+
+  # Both backends (the app's and the datasource's) for the Docker image's platform, in a job of its own so Playwright
+  # does not wait for vet and the tests
+  build:
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+    name: Backend build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: plugin/go.mod
+          cache-dependency-path: |
+            plugin/go.sum
+            plugin/dashboards/go.sum
+      - run: ./scripts/dev/check.sh --only backend-build
+
+  generated:
+    needs: changes
+    if: needs.changes.outputs.generated == 'true'
+    name: Generated files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: plugin/go.mod
+          cache-dependency-path: |
+            plugin/go.sum
+            plugin/dashboards/go.sum
+      # the icons are generated from the SVGs in @grafana/ui's bundle
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: plugin/.nvmrc
+          cache: npm
+          cache-dependency-path: plugin/package-lock.json
+      - run: npm ci
+        working-directory: plugin
+      - run: ./scripts/dev/check.sh --only dashboards,schema
+
+  custom-demo:
+    needs: changes
+    if: needs.changes.outputs.custom_demo == 'true'
+    name: Custom demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ./scripts/dev/check.sh --only custom-demo
+
+  e2e:
+    name: Playwright
+    # Builds what it runs against itself: nothing passes between jobs through artifact storage
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' && needs.changes.outputs.e2e == 'true'
+    runs-on: ubuntu-latest
+    # About 120 tests at two workers: 15 minutes when nothing stalls
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The fake chat channel, which ci-e2e.sh builds, and the plugin's backends
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: plugin/go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: plugin/.nvmrc
+          cache: npm
+          cache-dependency-path: plugin/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: plugin
+      - run: ./scripts/dev/check.sh --only backend-build
+      # The browser build this Playwright expects is kept between runs by the cache, keyed on the Playwright version (from
+      # the lock file); its system libraries are installed with it
+      - id: versions
+        run: |
+          echo "playwright=$(node -p "require('./plugin/package-lock.json').packages['node_modules/@playwright/test'].version")" >> "$GITHUB_OUTPUT"
+          echo "grafana=$(sed -n 's|^ *image: grafana/grafana:\(.*\)$|\1|p' docker-compose.yml | head -n 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ runner.arch }}-${{ steps.versions.outputs.playwright }}
+      # Grafana's release archive, which ci-e2e.sh runs (E2E_GRAFANA_CACHE defaults to this folder)
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/azxmod-e2e
+          key: grafana-${{ runner.os }}-${{ runner.arch }}-${{ steps.versions.outputs.grafana }}
+      # Grafana and the fake chat channel (the custom TestData models and the Configuration page don't
+      # need Prometheus), started, tested and removed by the script that also runs the tests locally the same way. It starts
+      # Grafana first and installs the packages and the browser (E2E_SETUP) while Grafana boots.
+      - name: Run Playwright tests
+        run: ./scripts/test/ci-e2e.sh
+        env:
+          E2E_SETUP: npm ci && npx playwright install --with-deps chromium
+          # Grafana from its release archive, as a process: the runner has Docker, but the job needs no images
+          E2E_GRAFANA: archive
+      # The traces and page snapshots of the retries (playwright.config.ts) and Grafana's whole log: what a failed test saw
+      # A report that can't be stored (artifact quota) must not fail the run
+      - if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results
+          path: |
+            plugin/test-results
+            plugin/playwright-report
+          retention-days: 7

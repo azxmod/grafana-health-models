@@ -1,0 +1,28 @@
+# Grafana with AzX Health Models and two sample custom health models on the TestData datasource, from scratch: no
+# secrets, no Azure, no Teams. Needs plugin/dist (the build of the plugin for this machine's architecture).
+#   docker compose up -d      then open http://localhost:3000 (anonymous Admin; login admin/admin)
+#   docker compose down -v    removes it, with its data
+name: azx-health-models-review
+services:
+  grafana:
+    image: grafana/grafana:13.3.1
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_SERVER_ROOT_URL: http://localhost:${GRAFANA_PORT:-3000}/
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: azxmod-healthmodels-app,azxmod-healthmodels-datasource,azxmod-healthmodels-panel
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_SECURITY_SECRET_KEY: reviewer-setup-not-a-secret
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./dist:/var/lib/grafana/plugins/azxmod-healthmodels-app
+      - ./provisioning/grafana.ini:/etc/grafana/grafana.ini:ro
+      - ./provisioning/plugins:/etc/grafana/provisioning/plugins:ro
+      - ./provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./provisioning/custom-models:/etc/grafana/custom-models:ro
+
+volumes:
+  grafana-data:

@@ -1,0 +1,37 @@
+{
+  "model": {
+    "datasource": {
+      "type": "azxmod-healthmodels-datasource",
+      "uid": "${ds}"
+    },
+    "description": "Each commitment's worst state per day; a wrench marks maintenance days. A click opens the entity. Needs ds and model.",
+    "fieldConfig": {
+      "defaults": {},
+      "overrides": []
+    },
+    "links": [],
+    "options": {
+      "display": "dailyStatus",
+      "linkUrl": "/d/azxmod-healthmodels-model/health-model?${ds:queryparam}\u0026${model:queryparam}\u0026var-entity=${__entity}\u0026${__url_time_range}",
+      "nestedLinkUrl": "/d/azxmod-healthmodels-model/health-model?${ds:queryparam}\u0026var-model=${__model}\u0026${__url_time_range}",
+      "rows": "commitments",
+      "view": "timeline"
+    },
+    "targets": [
+      {
+        "datasource": {
+          "type": "azxmod-healthmodels-datasource",
+          "uid": "${ds}"
+        },
+        "modelId": "${model}",
+        "queryType": "dailyStatus",
+        "refId": "A"
+      }
+    ],
+    "title": "Daily status",
+    "transformations": [],
+    "type": "azxmod-healthmodels-panel"
+  },
+  "name": "Health model daily status",
+  "uid": "azxmod-healthmodels-daily-status"
+}

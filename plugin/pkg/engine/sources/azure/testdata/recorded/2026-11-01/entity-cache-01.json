@@ -1,0 +1,59 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/cache",
+  "name": "cache",
+  "type": "Microsoft.CloudHealth/healthmodels/entities",
+  "systemData": {
+    "createdBy": "user@example.com",
+    "createdByType": "User",
+    "createdAt": "2026-10-24T20:37:30.1408127Z",
+    "lastModifiedBy": "user@example.com",
+    "lastModifiedByType": "User",
+    "lastModifiedAt": "2026-10-24T20:37:30.1905002Z"
+  },
+  "properties": {
+    "provisioningState": "Succeeded",
+    "displayName": "Cache",
+    "canvasPosition": {
+      "x": 525.0,
+      "y": 750.0
+    },
+    "icon": {
+      "iconName": "Resource"
+    },
+    "impact": "Suppressed",
+    "signalGroups": {
+      "azureLogAnalytics": {
+        "authenticationSetting": "model-identity",
+        "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+        "signals": [
+          {
+            "signalKind": "LogAnalyticsQuery",
+            "queryText": "print score = hash(strcat(\"cache\", tostring(bin(now(), 30m))), 1000)",
+            "timeGrain": "PT30M",
+            "valueColumnName": "score",
+            "displayName": "Simulated incidents",
+            "refreshInterval": "PT5M",
+            "dataUnit": "Count",
+            "evaluationRules": {
+              "degradedRule": {
+                "operator": "GreaterThan",
+                "threshold": 975.0
+              },
+              "unhealthyRule": {
+                "operator": "GreaterThan",
+                "threshold": 993.0
+              }
+            },
+            "name": "simulated-incidents",
+            "status": {
+              "healthState": "Healthy",
+              "value": 92.0,
+              "reportedAt": "2026-11-23T16:57:03.1891809+00:00"
+            }
+          }
+        ]
+      }
+    },
+    "healthState": "Healthy"
+  }
+}

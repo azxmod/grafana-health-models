@@ -1,0 +1,56 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/catalog-api",
+  "name": "catalog-api",
+  "type": "Microsoft.CloudHealth/healthmodels/entities",
+  "systemData": {
+    "createdBy": "user@example.com",
+    "createdByType": "User",
+    "createdAt": "2026-10-24T20:37:20.3596513Z",
+    "lastModifiedBy": "user@example.com",
+    "lastModifiedByType": "User",
+    "lastModifiedAt": "2026-10-31T19:37:46.7761901Z"
+  },
+  "properties": {
+    "provisioningState": "Succeeded",
+    "displayName": "Catalog API",
+    "canvasPosition": {
+      "x": 350.0,
+      "y": 500.0
+    },
+    "icon": {
+      "iconName": "SystemComponent"
+    },
+    "impact": "Standard",
+    "signalGroups": {
+      "azureMonitorWorkspace": {
+        "authenticationSetting": "model-identity",
+        "azureMonitorWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Monitor/accounts/amw-example-shop",
+        "signals": [
+          {
+            "signalKind": "PrometheusMetricsQuery",
+            "displayName": "p95 latency",
+            "dataUnit": "MilliSeconds",
+            "evaluationRules": {
+              "degradedRule": {
+                "operator": "GreaterThan",
+                "threshold": 500.0
+              },
+              "unhealthyRule": {
+                "operator": "GreaterThan",
+                "threshold": 2000.0
+              }
+            },
+            "name": "p95-latency",
+            "signalDefinitionName": "catalog-p95-latency",
+            "status": {
+              "healthState": "Healthy",
+              "value": 120.0,
+              "reportedAt": "2026-11-23T16:56:58.4565024+00:00"
+            }
+          }
+        ]
+      }
+    },
+    "healthState": "Healthy"
+  }
+}

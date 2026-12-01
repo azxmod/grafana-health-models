@@ -1,0 +1,187 @@
+# The project name keeps the volumes (Grafana's database, the state file) when the folder is renamed; a second
+# Grafana next to this one (a clone with its own .env) sets COMPOSE_PROJECT_NAME, which takes precedence
+name: grafana-health-models
+services:
+  grafana:
+    image: grafana/grafana:13.3.1
+    # GRAFANA_INSTANCE, GRAFANA_PORT, MAILPIT_PORT and SECRETS_DIR are set only in the .env of a second Grafana next to
+    # this one (a clone of the repository), so the two don't share ports, containers or volumes
+    container_name: grafana-health-models${GRAFANA_INSTANCE:-}
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    extra_hosts:
+      # The managed identity mock (scripts/dev/msimock.sh) listens on the host's loopback, which a container reaches
+      # as host.docker.internal on Docker Desktop for macOS only (it is built in there). On Linux this line would
+      # point at the docker0 gateway, which a loopback-bound mock doesn't serve: local sign-in is macOS-only.
+      - "host.docker.internal:host-gateway"
+    environment:
+      # The address on the host, so the links on the cards point at this Grafana (a second Grafana's is on another port;
+      # its .env sets GRAFANA_URL). The plugins call Grafana at its own port inside the container
+      # (the plugins' grafanaUrl setting)
+      GF_SERVER_ROOT_URL: ${GRAFANA_URL:-http://localhost:3000}/
+      # Local only: anyone who reaches the port is an Admin (the Playwright tests and the browser sessions rely on it).
+      # The plugin's POST resources therefore refuse what a form on another site could send (pkg/app/csrf.go)
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      # Sign-in with Entra ID (GRAFANA_AZUREAD_* in .env, an app registration); off without them.
+      # App roles Admin / Editor / Viewer set the Grafana role; without one, Viewer. Anonymous access stays on locally.
+      GF_AUTH_AZUREAD_ENABLED: ${GRAFANA_AZUREAD_CLIENT_ID:+true}
+      GF_AUTH_AZUREAD_NAME: Entra ID
+      GF_AUTH_AZUREAD_ALLOW_SIGN_UP: "true"
+      GF_AUTH_AZUREAD_CLIENT_AUTHENTICATION: client_secret_post
+      GF_AUTH_AZUREAD_CLIENT_ID: ${GRAFANA_AZUREAD_CLIENT_ID:-}
+      GF_AUTH_AZUREAD_CLIENT_SECRET: ${GRAFANA_AZUREAD_CLIENT_SECRET:-}
+      GF_AUTH_AZUREAD_SCOPES: openid email profile
+      GF_AUTH_AZUREAD_AUTH_URL: https://login.microsoftonline.com/${GRAFANA_AZUREAD_TENANT_ID:-common}/oauth2/v2.0/authorize
+      GF_AUTH_AZUREAD_TOKEN_URL: https://login.microsoftonline.com/${GRAFANA_AZUREAD_TENANT_ID:-common}/oauth2/v2.0/token
+      GF_AUTH_AZUREAD_ALLOWED_ORGANIZATIONS: ${GRAFANA_AZUREAD_TENANT_ID:-}
+      GF_AUTH_AZUREAD_USE_PKCE: "true"
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: azxmod-healthmodels-app,azxmod-healthmodels-datasource,azxmod-healthmodels-panel
+      # Grafana otherwise downloads and updates about twenty plugins in the background after it starts, and every page
+      # then loads the drilldown apps among them. scripts/test/ci-e2e.sh turns that off.
+      GF_PLUGINS_PREINSTALL_DISABLED: ${GF_PLUGINS_PREINSTALL_DISABLED:-false}
+      # The storage account for the cards' graph images (the app plugin's settings, provisioned from these; private
+      # container, read-only SAS links valid for 365 days, blobs deleted after 365 days by its lifecycle rule), from .env
+      GF_EXTERNAL_IMAGE_STORAGE_AZURE_BLOB_ACCOUNT_NAME: ${GF_EXTERNAL_IMAGE_STORAGE_AZURE_BLOB_ACCOUNT_NAME:-}
+      GF_EXTERNAL_IMAGE_STORAGE_AZURE_BLOB_ACCOUNT_KEY: ${GF_EXTERNAL_IMAGE_STORAGE_AZURE_BLOB_ACCOUNT_KEY:-}
+      GF_EXTERNAL_IMAGE_STORAGE_AZURE_BLOB_CONTAINER_NAME: ${GF_EXTERNAL_IMAGE_STORAGE_AZURE_BLOB_CONTAINER_NAME:-}
+      # The Teams bot (the app plugin's settings; each team's channel is on its Team page)
+      GRAFANA_TEAMS_BOT_APP_ID: ${GRAFANA_TEAMS_BOT_APP_ID:-}
+      GRAFANA_TEAMS_BOT_APP_SECRET: ${GRAFANA_TEAMS_BOT_APP_SECRET:-}
+      GRAFANA_TEAMS_BOT_TENANT_ID: ${GRAFANA_TEAMS_BOT_TENANT_ID:-}
+      GRAFANA_TEAMS_TENANT_ID: ${GRAFANA_TEAMS_TENANT_ID:-}
+      # Encrypts the teams' Workflow links in the state file (scripts/dev/start.sh makes one in .env when it is missing)
+      GRAFANA_STATE_ENCRYPTION_KEY: ${GRAFANA_STATE_ENCRYPTION_KEY:-}
+      # Grafana's own secret_key, for the secrets in its database (scripts/dev/start.sh makes one in .env). Without
+      # one (CI, which keeps nothing) it is Grafana's public built-in default, spelled out because an empty value
+      # would override it
+      GF_SECURITY_SECRET_KEY: ${GF_SECURITY_SECRET_KEY:-SW2YcwTIb9zpOOhoPsMm}
+      # The other app plugin settings the provisioning file reads (empty: the default)
+      # The plugin's own database (empty engine: SQLite, the file GRAFANA_DB_PATH, in the data volume by default)
+      GRAFANA_DB_ENGINE: ${GRAFANA_DB_ENGINE:-}
+      GRAFANA_DB_PATH: ${GRAFANA_DB_PATH:-/var/lib/grafana/healthmodels.db}
+      GRAFANA_DB_HOST: ${GRAFANA_DB_HOST:-}
+      GRAFANA_DB_PORT: ${GRAFANA_DB_PORT:-}
+      GRAFANA_DB_NAME: ${GRAFANA_DB_NAME:-}
+      GRAFANA_DB_USER: ${GRAFANA_DB_USER:-}
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD:-}
+      GRAFANA_DB_SSL_MODE: ${GRAFANA_DB_SSL_MODE:-}
+      # The plugin's own email (the teams' email addresses): locally to Mailpit, nothing leaves the machine
+      GRAFANA_SMTP_HOST: ${GRAFANA_SMTP_HOST-mailpit}
+      GRAFANA_SMTP_PORT: ${GRAFANA_SMTP_PORT-1025}
+      GRAFANA_SMTP_FROM: ${GRAFANA_SMTP_FROM-health-models@health-models.local}
+      GRAFANA_SMTP_FROM_NAME: ${GRAFANA_SMTP_FROM_NAME:-}
+      GRAFANA_SMTP_USER: ${GRAFANA_SMTP_USER:-}
+      GRAFANA_SMTP_PASSWORD: ${GRAFANA_SMTP_PASSWORD:-}
+      GRAFANA_SMTP_TLS: ${GRAFANA_SMTP_TLS-none}
+      GRAFANA_RENDERING_ENABLED: ${GRAFANA_RENDERING_ENABLED:-}
+      GRAFANA_RENDERING_IMAGE_THEME: ${GRAFANA_RENDERING_IMAGE_THEME:-}
+      GRAFANA_TEAMS_IMAGES: ${GRAFANA_TEAMS_IMAGES:-}
+      GRAFANA_SLACK_BOT_TOKEN: ${GRAFANA_SLACK_BOT_TOKEN:-}
+      GRAFANA_SLACK_IMAGES: ${GRAFANA_SLACK_IMAGES:-}
+      GRAFANA_EMAIL_IMAGES: ${GRAFANA_EMAIL_IMAGES:-}
+      GRAFANA_DIRECTORY_TENANT_ID: ${GRAFANA_DIRECTORY_TENANT_ID:-}
+      GRAFANA_DIRECTORY_AUTH: ${GRAFANA_DIRECTORY_AUTH:-}
+      GRAFANA_DIRECTORY_CLIENT_ID: ${GRAFANA_DIRECTORY_CLIENT_ID:-}
+      GRAFANA_DIRECTORY_IDENTITY_CLIENT_ID: ${GRAFANA_DIRECTORY_IDENTITY_CLIENT_ID:-}
+      GRAFANA_DIRECTORY_CLIENT_SECRET: ${GRAFANA_DIRECTORY_CLIENT_SECRET:-}
+      GRAFANA_DIRECTORY_CLIENT_CERTIFICATE: ${GRAFANA_DIRECTORY_CLIENT_CERTIFICATE:-}
+      GRAFANA_AZURE_MONITOR_DATASOURCE: ${GRAFANA_AZURE_MONITOR_DATASOURCE:-}
+      GRAFANA_INTERNAL_URL: http://localhost:3000/
+      GRAFANA_HISTORY_RETENTION: ${GRAFANA_HISTORY_RETENTION:-}
+      GRAFANA_RECORDS_RETENTION: ${GRAFANA_RECORDS_RETENTION:-}
+      GRAFANA_TIMELINE_RETENTION: ${GRAFANA_TIMELINE_RETENTION:-}
+      GRAFANA_FLAPPING_CHANGES: ${GRAFANA_FLAPPING_CHANGES:-}
+      GRAFANA_REOPEN_WITHIN: ${GRAFANA_REOPEN_WITHIN:-}
+      GRAFANA_NESTING_DEPTH: ${GRAFANA_NESTING_DEPTH:-}
+      # Local only: the managed identity endpoint backed by az login (plugin/tools/msimock, scripts/dev/msimock.sh) on
+      # the host's loopback, and the file with its secret (in the mounted secrets directory); grafana.ini hands both to
+      # the datasource. Not in the examples' image.
+      GRAFANA_MSIMOCK_ENDPOINT: http://host.docker.internal:${MSIMOCK_PORT:-9777}/msi/token
+      GRAFANA_MSIMOCK_SECRET_FILE: /etc/grafana/secrets/msimock-${MSIMOCK_PORT:-9777}.secret
+      # A secret a settings file refers to ($DEMO_WORKFLOW_URL) reaches the plugin through the ini key demo_workflow_url
+      DEMO_WORKFLOW_URL: ${DEMO_WORKFLOW_URL:-}
+      # Local testing only: with GRAFANA_TEAMS_FAKE=1 in .env (a worktree's .env has it) the cards go to the fakechat
+      # service below instead of Teams, whatever the Teams settings are
+      GRAFANA_TEAMS_FAKE_SERVICE_URL: ${GRAFANA_TEAMS_FAKE:+http://fakechat:9199/teams/}
+      # Email: locally to Mailpit (a mail catcher, inbox at http://localhost:8025), so nothing leaves the machine.
+      # For real delivery set GF_SMTP_HOST/USER/PASSWORD in .env to an SMTP relay.
+      GF_SMTP_ENABLED: "true"
+      GF_SMTP_HOST: ${GF_SMTP_HOST:-mailpit:1025}
+      GF_SMTP_USER: ${GF_SMTP_USER:-}
+      GF_SMTP_PASSWORD: ${GF_SMTP_PASSWORD:-}
+      GF_SMTP_FROM_ADDRESS: ${GF_SMTP_FROM_ADDRESS:-grafana@health-models.local}
+      GF_SMTP_FROM_NAME: Azure health models
+      GRAFANA_ALERT_EMAILS: ${GRAFANA_ALERT_EMAILS:-alerts@health-models.local}
+    depends_on:
+      - mailpit
+    volumes:
+      # Grafana's database (users, service accounts, preferences), kept when the container is recreated
+      - grafana-data:/var/lib/grafana
+      - ./stack/grafana/grafana.ini:/etc/grafana/grafana.ini:ro
+      - ./stack/grafana/provisioning:/etc/grafana/provisioning:ro
+      # The app plugin with the datasource and panel nested in it, built by `npm run build` (or `npm run dev`)
+      # and `mage -v build:linuxARM64` in plugin/
+      - ./plugin/dist:/var/lib/grafana/plugins/azxmod-healthmodels-app:ro
+      # Directory mount: the managed identity endpoint's secret file (scripts/dev/msimock.sh)
+      - ${SECRETS_DIR:-./.secrets}:/etc/grafana/secrets:ro
+      # Custom health models (the datasource's custom_models_dir in grafana.ini); a directory mount, so edits show
+      - ./stack/models/custom:/etc/grafana/custom-models:ro
+      # Settings files (the app's settings_dir in grafana.ini): a directory mount, so edits show
+      - ./stack/settings:/etc/grafana/settings:ro
+
+  # Mail catcher for testing email notifications: receives everything on port 1025, inbox at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.31.6
+    container_name: grafana-health-models-mailpit${GRAFANA_INSTANCE:-}
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
+
+  # The custom example model's data (stack/models/custom/online-shop.yaml): a simulated web shop's metrics
+  # (stack/models/demo/generator.py; change a service's state with ./scripts/test/custom-demo.sh) and the Prometheus that scrapes
+  # them every 15 s, provisioned in Grafana as "Custom demo Prometheus" (uid custom-demo-prometheus)
+  custom-demo:
+    build: ./stack/models/demo
+    container_name: grafana-health-models-custom-demo${GRAFANA_INSTANCE:-}
+    ports:
+      - "${CUSTOM_DEMO_PORT:-9188}:9188"
+
+  # The fake chat channel (plugin/pkg/engine/channels/teams/teamsfake): answers the Teams bot's calls and records them at
+  # http://localhost:${FAKECHAT_PORT}/_fake/activities. Used by the Grafana only with GRAFANA_TEAMS_FAKE=1 in .env;
+  # ./scripts/test/ and plugin/e2e read it.
+  fakechat:
+    build:
+      context: ./plugin
+      dockerfile: pkg/cmd/fakechat/Dockerfile
+    container_name: grafana-health-models-fakechat${GRAFANA_INSTANCE:-}
+    ports:
+      - "${FAKECHAT_PORT:-9199}:9199"
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: grafana-health-models-prometheus${GRAFANA_INSTANCE:-}
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      # As long as Azure keeps health model history
+      - --storage.tsdb.retention.time=30d
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    depends_on:
+      - custom-demo
+    volumes:
+      - ./stack/models/demo/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+# Grafana's database with the plugin's state file, and the custom demo's metrics. This Grafana's are external:
+# scripts/dev/start.sh creates them once, and no compose command deletes them (not even `down -v`); start.sh also
+# backs them up to .data/backup/. A second Grafana's (GRAFANA_VOLUMES_EXTERNAL=false in its .env)
+# belong to its compose project, so `docker compose down -v` there removes them.
+volumes:
+  grafana-data:
+    name: ${COMPOSE_PROJECT_NAME:-grafana-health-models}_grafana-data
+    external: ${GRAFANA_VOLUMES_EXTERNAL:-true}
+  prometheus-data:
+    name: ${COMPOSE_PROJECT_NAME:-grafana-health-models}_prometheus-data
+    external: ${GRAFANA_VOLUMES_EXTERNAL:-true}

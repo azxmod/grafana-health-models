@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../../plugin/schemas/healthmodel-v1.json
+# A tiny custom health model on Grafana's TestData datasource (stack/grafana/provisioning/datasources/testdata.yaml), so
+# custom models show up locally without anything else running. Format: docs/health-models/custom/reference.md.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: testdata-demo
+entities:
+  # The root entity has the model's name
+  - name: testdata-demo
+    displayName: TestData demo
+    icon: SystemComponent
+  - name: random-walk
+    displayName: Random walk
+    icon: Resource
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals:
+      - name: value
+        displayName: Random walk value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: random_walk, seriesCount: 1, min: 0, max: 100 }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 80 }
+          unhealthyRule: { operator: GreaterThan, threshold: 95 }
+      - name: errors
+        displayName: Errors
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: csv_metric_values, stringInput: "0,1,0,3,0" }
+        dataUnit: Count
+        reducer: max
+        evaluationRules:
+          unhealthyRule: { operator: GreaterThanOrEqual, threshold: 5 }
+relationships:
+  - { parent: testdata-demo, child: random-walk }

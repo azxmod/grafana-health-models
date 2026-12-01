@@ -1,0 +1,443 @@
+{
+  "entityName": "cache",
+  "history": [
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-23T07:00:01.0982262+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-23T06:34:58.4404031+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-21T08:31:40.6408379+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-21T08:01:38.1800742+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-21T04:30:51.8483481+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-21T04:00:47.8668552+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-18T21:02:22.8119699+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-18T20:32:18.5476045+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-18T13:31:00.9554406+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-18T13:00:57.2164407+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-17T22:02:43.2511754+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-17T21:32:35.2560952+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-17T13:01:12.2549038+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-17T12:31:03.6591995+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-17T07:34:14.8724109+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-17T07:04:11.9028766+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-17T03:33:26.4972892+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-17T03:03:15.6441916+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-16T00:32:10.8078836+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-16T00:02:06.9123012+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-15T00:30:17.4703533+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-15T00:00:10.3423819+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-14T13:02:49.2213606+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-14T12:32:45.8388833+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-14T09:01:46.9969442+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-14T08:31:40.994852+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-12T11:30:33.0880072+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-12T11:00:25.3401569+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Unhealthy",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-12T10:30:23.0965233+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Unhealthy",
+      "occurredAt": "2026-11-12T10:00:20.4040778+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Unhealthy",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-11T18:32:24.1143939+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Unhealthy",
+      "occurredAt": "2026-11-11T18:02:19.1927855+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-10T01:04:48.6960028+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-10T00:34:43.5365356+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-09T01:04:01.6208084+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-09T00:33:53.0032926+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-07T12:34:16.2421832+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-07T12:04:11.1148789+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-06T09:02:55.5715622+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-06T08:32:50.3948172+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-05T14:03:14.4780149+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-05T13:32:05.2247556+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Unhealthy",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-05T12:01:52.351088+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Unhealthy",
+      "occurredAt": "2026-11-05T11:31:50.4839427+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Unhealthy",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-05T01:34:22.3121609+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Unhealthy",
+      "occurredAt": "2026-11-05T01:04:12.6359415+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-04T23:33:27.6844942+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-04T23:03:25.7680483+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-04T12:31:02.020237+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-04T12:00:53.7165225+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-04T08:30:16.5601401+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-04T08:00:02.8656705+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-03T19:32:18.213059+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-03T19:02:14.7117737+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-03T05:03:41.2128644+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-03T04:33:34.8019569+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-03T00:02:23.5245469+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-02T23:32:18.4770402+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-11-01T06:04:39.3637349+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-11-01T05:34:34.0597153+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-10-28T07:32:17.4894766+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-10-28T07:02:07.8009897+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-10-27T07:32:49.4051836+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-10-27T07:02:44.8856331+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-10-27T05:02:18.4362678+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-10-27T04:32:12.9931531+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Unhealthy",
+      "newState": "Healthy",
+      "occurredAt": "2026-10-26T17:04:43.3406338+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Unhealthy",
+      "occurredAt": "2026-10-26T16:34:36.3184349+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Unhealthy",
+      "newState": "Healthy",
+      "occurredAt": "2026-10-25T12:03:22.3966665+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Unhealthy",
+      "occurredAt": "2026-10-25T11:33:18.6759517+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Degraded",
+      "newState": "Healthy",
+      "occurredAt": "2026-10-25T09:04:37.8094188+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Healthy",
+      "newState": "Degraded",
+      "occurredAt": "2026-10-25T08:34:31.8249758+00:00",
+      "reason": "SignalTransition"
+    },
+    {
+      "previousState": "Unknown",
+      "newState": "Healthy",
+      "occurredAt": "2026-10-24T20:38:25.3325003+00:00",
+      "reason": "SignalTransition"
+    }
+  ]
+}

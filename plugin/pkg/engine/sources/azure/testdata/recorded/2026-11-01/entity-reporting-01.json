@@ -1,0 +1,26 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/reporting",
+  "name": "reporting",
+  "type": "Microsoft.CloudHealth/healthmodels/entities",
+  "systemData": {
+    "createdBy": "user@example.com",
+    "createdByType": "User",
+    "createdAt": "2026-10-24T20:37:30.1032022Z",
+    "lastModifiedBy": "user@example.com",
+    "lastModifiedByType": "User",
+    "lastModifiedAt": "2026-11-23T16:57:11.5411505Z"
+  },
+  "properties": {
+    "provisioningState": "Succeeded",
+    "displayName": "Sales reporting",
+    "canvasPosition": {
+      "x": 350.0,
+      "y": 250.0
+    },
+    "icon": {
+      "iconName": "UserFlow"
+    },
+    "impact": "Limited",
+    "healthState": "Healthy"
+  }
+}

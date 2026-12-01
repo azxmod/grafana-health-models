@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../plugin/schemas/healthmodel-v1.json
+# A small model on TestData that three entities of shared-nesting nest: a graph that opens nested entities draws it
+# once and marks the other places Shared. Format: docs/health-models/custom/reference.md.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: shared-checks
+entities:
+  - name: shared-checks
+    displayName: Shared checks
+  - name: reachable
+    displayName: Reachable
+    signals: &ok
+      - name: value
+        displayName: Value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: csv_metric_values, stringInput: "10,10,10" }
+        dataUnit: Percent
+        reducer: last
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 50 }
+          unhealthyRule: { operator: GreaterThan, threshold: 90 }
+  - name: slow
+    displayName: Slow
+    signals:
+      - name: value
+        displayName: Value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: csv_metric_values, stringInput: "70,70,70" }
+        dataUnit: Percent
+        reducer: last
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 50 }
+          unhealthyRule: { operator: GreaterThan, threshold: 90 }
+  - name: down
+    displayName: Down
+    signals:
+      - name: value
+        displayName: Value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: csv_metric_values, stringInput: "95,95,95" }
+        dataUnit: Percent
+        reducer: last
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 50 }
+          unhealthyRule: { operator: GreaterThan, threshold: 90 }
+relationships:
+  - { parent: shared-checks, child: reachable }
+  - { parent: shared-checks, child: slow }
+  - { parent: shared-checks, child: down }
