@@ -38,7 +38,7 @@
     "css-loader": "^7.1.0",
     "diagnostics-webpack-plugin": "^1.1.4",
     "eslint": "^9.32.0",
-    "eslint-config-prettier": "^10.1.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-jsdoc": "^65.5.6",
     "eslint-plugin-react": "^7.37.0",
     "eslint-plugin-react-hooks": "^7.1.0",
