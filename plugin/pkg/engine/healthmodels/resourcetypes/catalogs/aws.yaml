@@ -1,0 +1,32 @@
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: ResourceTypes
+name: aws
+types:
+  - {type: "AWS::Lambda::Function", name: Lambda function, icon: bolt}
+  - {type: "AWS::S3::Bucket", name: S3 bucket, icon: database}
+  - {type: "AWS::RDS::DBInstance", name: RDS instance, icon: database}
+  - {type: "AWS::RDS::DBCluster", name: RDS cluster, icon: database}
+  - {type: "AWS::DynamoDB::Table", name: DynamoDB table, icon: database}
+  - {type: "AWS::SQS::Queue", name: SQS queue, icon: envelope}
+  - {type: "AWS::SNS::Topic", name: SNS topic, icon: envelope}
+  - {type: "AWS::Kinesis::Stream", name: Kinesis stream, icon: envelope}
+  - {type: "AWS::Events::EventBus", name: EventBridge bus, icon: envelope}
+  - {type: "AWS::ECS::Cluster", name: ECS cluster, icon: layer-group}
+  - {type: "AWS::ECS::Service", name: ECS service, icon: layer-group}
+  - {type: "AWS::EKS::Cluster", name: EKS cluster, icon: layer-group}
+  - {type: "AWS::EC2::Instance", name: EC2 instance, icon: monitor}
+  - {type: "AWS::AutoScaling::AutoScalingGroup", name: Auto Scaling group, icon: monitor}
+  - {type: "AWS::ElasticLoadBalancingV2::LoadBalancer", name: Load balancer, icon: sitemap}
+  - {type: "AWS::ElasticLoadBalancingV2::TargetGroup", name: Target group, icon: sitemap}
+  - {type: "AWS::ApiGateway::RestApi", name: API Gateway REST API, icon: exchange-alt}
+  - {type: "AWS::ApiGatewayV2::Api", name: API Gateway HTTP API, icon: exchange-alt}
+  - {type: "AWS::CloudFront::Distribution", name: CloudFront distribution, icon: compass}
+  - {type: "AWS::Route53::HostedZone", name: Route 53 hosted zone, icon: compass}
+  - {type: "AWS::ElastiCache::CacheCluster", name: ElastiCache cluster, icon: bolt}
+  - {type: "AWS::KMS::Key", name: KMS key, icon: key-skeleton-alt}
+  - {type: "AWS::SecretsManager::Secret", name: Secret, icon: key-skeleton-alt}
+  - {type: "AWS::WAFv2::WebACL", name: WAF web ACL, icon: shield}
+  - {type: "AWS::EC2::SecurityGroup", name: Security group, icon: shield}
+  - {type: "AWS::ECR::Repository", name: ECR repository, icon: cube}
+  - {type: "AWS::StepFunctions::StateMachine", name: Step Functions state machine, icon: sitemap}
+  - {type: "AWS::CloudWatch::Alarm", name: CloudWatch alarm, icon: bell}

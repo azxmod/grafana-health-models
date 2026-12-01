@@ -1,0 +1,40 @@
+{
+  "value": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop-payments/relationships/root-fraud",
+      "name": "root-fraud",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:13.1462366Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:13.303931Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "example-shop-payments",
+        "childEntityName": "fraud"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop-payments/relationships/root-gateway",
+      "name": "root-gateway",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:13.1552421Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:13.3009772Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "example-shop-payments",
+        "childEntityName": "gateway"
+      }
+    }
+  ]
+}

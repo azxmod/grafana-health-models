@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 24 24">
+<!-- Full-bleed square (Teams rounds the corners itself); everything stays inside the central 15×15 (120×120 px).
+     AzX over a pulse line that runs from Unhealthy to Healthy (the health model's colors). -->
+<defs><linearGradient id="health" x1="4.6" x2="19.4" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C50F1F"/><stop offset=".5" stop-color="#FFB900"/><stop offset="1" stop-color="#13A10E"/></linearGradient></defs>
+<rect width="24" height="24" fill="#000"/>
+<text x="12" y="13.4" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-weight="800" font-size="7.6" letter-spacing="-.4" fill="#F8F6F0">AzX</text>
+<path d="M4.6 17.2h4.2l1.2-1.9 1.6 3.6 1.4-2.6.8.9h5.6" fill="none" stroke="url(#health)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

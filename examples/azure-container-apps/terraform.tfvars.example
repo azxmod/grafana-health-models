@@ -1,0 +1,50 @@
+# Copy to terraform.tfvars (gitignored)
+resource_group_name     = "rg-<name>"
+registry_name           = "<existing registry>"
+registry_resource_group = "<its resource group>"
+database_server_name    = "db-<globally-unique>"
+allowed_ip_ranges = {
+  vpn = "203.0.113.10/32"
+}
+# Resource groups or subscriptions with the health models Grafana may read
+health_model_scopes = ["/subscriptions/<id>/resourceGroups/<rg>"]
+# location = "uksouth"
+# name     = "grafana-hm"
+
+# PostgreSQL Flexible Server instead of MySQL
+# database_type = "postgresql"
+
+# Another deployment in the subscription already created the custom roles
+# create_custom_roles    = false
+# history_reader_role_id = "/subscriptions/<id>/providers/Microsoft.Authorization/roleDefinitions/<guid>"
+
+# The Teams bot that posts the cards (teams-app/README.md)
+# teams_bot = { app_id = "<bot app ID>", tenant_id = "<tenant ID>" }
+# No secret goes in this file. Terraform writes the generated ones into the Key Vault; the ones you own (the Teams
+# bot's secret, the images storage key) you put there with az keyvault secret set (README.md) and list here once they are in.
+# secrets_in_vault = ["teams-bot-app-secret", "slack-bot-token", "alert-images-account-key"]
+# A Key Vault of your own (RBAC authorization) instead of the one this creates (kv-<name>)
+# key_vault_id   = "/subscriptions/<id>/resourceGroups/<rg>/providers/Microsoft.KeyVault/vaults/<name>"
+# key_vault_name = "kv-<globally-unique>"
+# Basic auth for Grafana's /metrics: the user name (default metrics); the password is generated (Key Vault secret metrics-password)
+# metrics_username = "metrics"
+# The cards' graph images: a storage account with a private container (the app links them with read-only SAS links)
+# Or let Terraform create the account (private container, blobs deleted after 365 days, key into the vault)
+# More than one Grafana replica needs Redis for Grafana's alerting HA (docs/install/replicas.md):
+# replicas              = 2
+# create_alerting_redis = true   # an Azure Cache for Redis, about $40 a month; or alerting_redis = { address = "host:6380" }
+#
+# create_alert_images = true
+# alert_images = { account = "<storage account>", container = "<private container>" }
+# Heartbeat emails when Grafana's alerting stops or a Teams post fails
+# alert_emails = ["someone@example.com"]
+# The Azure Monitor datasource (its UID in Grafana) the signals link to in Explore
+# azure_monitor_datasource = "<datasource UID>"
+# The theme of the cards' images: dark (default), light, or both (twice the images)
+# image_theme = "dark"
+# How the Teams cards and the emails carry the image: embedded (default) or linked (needs the alert images storage)
+# teams_images = "embedded"
+# slack_images = "embedded"
+# email_images = "embedded"
+# Let the card's Acknowledge button acknowledge Azure alerts (needs the tenant owner's approval)
+# allow_acknowledge = true

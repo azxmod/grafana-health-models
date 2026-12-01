@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../plugin/schemas/healthmodel-v1.json
+# Customer portal: three commitments that all depend on one entity nesting the storefront's app service, so an alert on
+# that entity (storefront-app in the storefront model) has several commitments above it. Signals stay healthy on TestData.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: portal
+entities:
+  - name: portal
+    displayName: Customer portal
+  - name: sign-in
+    displayName: Sign in
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals: &ok
+      - name: value
+        displayName: Value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: csv_metric_values, stringInput: "10,10,10" }
+        dataUnit: Percent
+        reducer: last
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 50 }
+          unhealthyRule: { operator: GreaterThan, threshold: 90 }
+  - name: account
+    displayName: Account pages
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals: *ok
+  - name: billing
+    displayName: Billing
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals: *ok
+  - name: identity
+    displayName: Identity provider
+    nests: { model: storefront, entity: storefront-app }
+relationships:
+  - { parent: portal, child: sign-in }
+  - { parent: portal, child: account }
+  - { parent: portal, child: billing }
+  - { parent: sign-in, child: identity }
+  - { parent: account, child: identity }
+  - { parent: billing, child: identity }

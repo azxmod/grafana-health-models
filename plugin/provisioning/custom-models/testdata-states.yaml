@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../schemas/healthmodel-v1.json
+# A custom health model on Grafana's TestData datasource whose entities stay in one health state each: Healthy,
+# Degraded, Unhealthy and Unknown. It shows every state on the boards and the graph. It has no owner, so it posts
+# nothing. Format: the custom model reference in the repository docs.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: testdata-states
+entities:
+  - name: testdata-states
+    displayName: TestData states
+    icon: SystemComponent
+  - name: healthy
+    displayName: Always healthy
+    icon: Resource
+    signals:
+      - name: value
+        displayName: Value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: csv_metric_values, stringInput: "10,10,10" }
+        dataUnit: Percent
+        reducer: last
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 50 }
+          unhealthyRule: { operator: GreaterThan, threshold: 90 }
+  - name: degraded
+    displayName: Always degraded
+    icon: Resource
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals:
+      - name: value
+        displayName: Value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: csv_metric_values, stringInput: "70,70,70" }
+        dataUnit: Percent
+        reducer: last
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 50 }
+          unhealthyRule: { operator: GreaterThan, threshold: 90 }
+  - name: unhealthy
+    displayName: Always unhealthy
+    icon: Resource
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals:
+      - name: value
+        displayName: Value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: csv_metric_values, stringInput: "95,95,95" }
+        dataUnit: Percent
+        reducer: last
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 50 }
+          unhealthyRule: { operator: GreaterThan, threshold: 90 }
+  - name: unknown
+    displayName: Always unknown
+    icon: Resource
+    signals:
+      - name: value
+        displayName: Value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: no_data_points }
+        dataUnit: Percent
+        evaluationRules:
+          unhealthyRule: { operator: GreaterThan, threshold: 90 }
+relationships:
+  - { parent: testdata-states, child: healthy }
+  - { parent: testdata-states, child: degraded }
+  - { parent: testdata-states, child: unhealthy }
+  - { parent: testdata-states, child: unknown }

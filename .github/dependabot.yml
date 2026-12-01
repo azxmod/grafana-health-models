@@ -1,0 +1,53 @@
+# Weekly update pull requests. CI runs on each; an Azure SDK update also runs against example-shop before a release
+# (docs/contributing/design/azure-source.md, "Upgrading the API version").
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directories: [/plugin, /dashboards]
+    schedule:
+      interval: weekly
+    groups:
+      azure-sdk:
+        patterns: ['github.com/Azure/*']
+      grafana:
+        patterns: ['github.com/grafana/*']
+  - package-ecosystem: npm
+    directory: /plugin
+    schedule:
+      interval: weekly
+    groups:
+      grafana:
+        patterns: ['@grafana/*']
+    # Grafana shares these with plugins at runtime (the bundle keeps them external, .config/bundler/externals.ts):
+    # react-router v6 (react-router-dom builds on it), React, rxjs and Emotion. Their major versions follow the Grafana
+    # the plugin builds against (the @grafana/* packages' peer and own dependencies); raise them by hand with Grafana.
+    ignore:
+      - dependency-name: react-router-dom
+        update-types: ['version-update:semver-major']
+      - dependency-name: react
+        update-types: ['version-update:semver-major']
+      - dependency-name: react-dom
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react-dom'
+        update-types: ['version-update:semver-major']
+      - dependency-name: rxjs
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@emotion/css'
+        update-types: ['version-update:semver-major']
+      # TypeScript follows the plugin template (create-plugin, .config/) and its tooling (typescript-eslint); raise it
+      # by hand when the template moves.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+  # The Dockerfiles' base images. Grafana's own image stays at the version the @grafana/* packages build against.
+  - package-ecosystem: docker
+    directories: [/stack/models/demo, /examples/image, /plugin/pkg/cmd/fakechat]
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: grafana/grafana
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

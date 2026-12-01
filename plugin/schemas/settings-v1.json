@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healthmodels.azxmod.github.io/v1/settings.schema.json",
+  "properties": {
+    "teams": {
+      "items": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "emailMembers": {
+            "type": "boolean"
+          },
+          "email": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "teamsChannel": {
+            "type": "string"
+          },
+          "workflow": {
+            "type": "string",
+            "pattern": "^\\$[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "slackChannel": {
+            "type": "string"
+          },
+          "contactPoint": {
+            "type": "string"
+          },
+          "defaultModels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "group": {
+            "type": "string"
+          },
+          "follows": {
+            "items": {
+              "properties": {
+                "model": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tenant": {
+                  "type": "string"
+                },
+                "subscription": {
+                  "type": "string"
+                },
+                "resourceGroup": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "azure",
+                    "custom"
+                  ]
+                },
+                "entities": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": "array",
+                      "minItems": 1
+                    }
+                  ]
+                },
+                "filter": {
+                  "type": "string",
+                  "enum": [
+                    "all",
+                    "unhealthy",
+                    "commitments"
+                  ]
+                },
+                "channel": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "model"
+              ]
+            },
+            "type": "array"
+          },
+          "mentions": {
+            "items": {
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tagId": {
+                  "type": "string"
+                },
+                "chat": {
+                  "type": "string",
+                  "enum": [
+                    "teams",
+                    "slack"
+                  ]
+                },
+                "models": {
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "tenant": {
+                            "type": "string"
+                          },
+                          "subscription": {
+                            "type": "string"
+                          },
+                          "resourceGroup": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string",
+                            "enum": [
+                              "azure",
+                              "custom"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "name"
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "array"
+                },
+                "match": {
+                  "type": "string"
+                },
+                "unhealthy": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "once",
+                    "every"
+                  ]
+                },
+                "degraded": {
+                  "type": "string",
+                  "enum": [
+                    "off",
+                    "once",
+                    "every"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "tag"
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name"
+        ]
+      },
+      "type": "array"
+    },
+    "models": {
+      "items": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "match": {
+            "type": "string"
+          },
+          "tenant": {
+            "type": "string"
+          },
+          "subscription": {
+            "type": "string"
+          },
+          "resourceGroup": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "azure",
+              "custom"
+            ]
+          },
+          "owner": {
+            "type": "string"
+          },
+          "notifications": {
+            "type": "boolean"
+          },
+          "alertsSource": {
+            "type": "string",
+            "enum": [
+              "azure",
+              "grafana"
+            ]
+          },
+          "teams": {
+            "items": {
+              "properties": {
+                "team": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "actsOn": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": "array",
+                      "minItems": 1
+                    }
+                  ]
+                },
+                "follows": {
+                  "oneOf": [
+                    {
+                      "const": "all"
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": "array",
+                      "minItems": 1
+                    }
+                  ]
+                },
+                "filter": {
+                  "type": "string",
+                  "enum": [
+                    "all",
+                    "unhealthy",
+                    "commitments"
+                  ]
+                },
+                "channel": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "team"
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "additionalProperties": false,
+  "type": "object",
+  "title": "AzX Health Models settings file",
+  "description": "Teams' and models' settings as code: applied on start and when a file changes. A field set here is read-only on the pages."
+}

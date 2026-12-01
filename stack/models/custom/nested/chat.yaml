@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../../../plugin/schemas/healthmodel-v1.json
+# Website chat: from its endpoint to the model host; also nests the storefront's app and two user flows.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: chat
+entities:
+  - name: chat
+    displayName: Chat
+  - name: chat-endpoint
+    displayName: Chat endpoint
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="chat-endpoint",code="500"}[1m])) / sum(rate(shop_requests_total{service="chat-endpoint"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="chat-endpoint"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1500 }
+          unhealthyRule: { operator: GreaterThan, threshold: 6000 }
+  - name: chat-gateway
+    displayName: AI gateway
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="chat-gateway",code="500"}[1m])) / sum(rate(shop_requests_total{service="chat-gateway"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="chat-gateway"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 300 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1200 }
+  - name: chat-model
+    displayName: AI service
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="chat-model",code="500"}[1m])) / sum(rate(shop_requests_total{service="chat-model"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="chat-model"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 3750 }
+          unhealthyRule: { operator: GreaterThan, threshold: 15000 }
+  - name: website
+    displayName: Website
+    nests: { model: storefront, entity: storefront-app }
+  - name: product-search
+    displayName: Product search
+    nests: { model: product-search }
+  - name: stock-lookup
+    displayName: Stock lookup
+    nests: { model: stock-lookup }
+relationships:
+  - { parent: chat, child: chat-endpoint }
+  - { parent: chat-endpoint, child: chat-gateway }
+  - { parent: chat-gateway, child: chat-model }
+  - { parent: chat, child: website }
+  - { parent: chat, child: product-search }
+  - { parent: chat, child: stock-lookup }

@@ -1,0 +1,27 @@
+# The Slack app for AzX Health Models: a bot that posts the alert cards, updates them in place and replies in their
+# thread. Make it with Create New App > From an app manifest (slack-app/README.md). It has no events, no
+# interactivity and no slash commands, so Slack never calls Grafana: the card's buttons are links.
+display_information:
+  name: AzX Health Models
+  description: Health model alert cards from Grafana, updated in place until the commitment recovers.
+  background_color: "#1f2937"
+features:
+  bot_user:
+    display_name: AzX Health Models
+    always_online: false
+oauth_config:
+  scopes:
+    bot:
+      # post and update the cards, reply in their thread
+      - chat:write
+      # upload the graph image (Images: Embedded)
+      - files:write
+      # list the user groups a team can mention
+      - usergroups:read
+      # check that the app is in a team's channel (public and private)
+      - channels:read
+      - groups:read
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

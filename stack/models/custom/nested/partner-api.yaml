@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../../../plugin/schemas/healthmodel-v1.json
+# Partner order placing; nests one entity of order-services and all of catalog-services.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: partner-api
+entities:
+  - name: partner-api
+    displayName: Partner API
+  - name: partner-calls
+    displayName: Partner calls
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="partner-calls",code="500"}[1m])) / sum(rate(shop_requests_total{service="partner-calls"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="partner-calls"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 500 }
+          unhealthyRule: { operator: GreaterThan, threshold: 2000 }
+  - name: partner-app
+    displayName: App service
+    resourceType: Microsoft.Web/sites
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="partner-app",code="500"}[1m])) / sum(rate(shop_requests_total{service="partner-app"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="partner-app"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 375 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1500 }
+  - name: orders
+    displayName: Orders
+    nests: { model: order-services, entity: orders }
+  - name: catalog
+    displayName: Catalog services
+    nests: { model: catalog-services }
+relationships:
+  - { parent: partner-api, child: partner-calls }
+  - { parent: partner-calls, child: partner-app }
+  - { parent: partner-app, child: orders }
+  - { parent: partner-app, child: catalog }

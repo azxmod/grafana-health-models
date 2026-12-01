@@ -1,0 +1,11 @@
+apiVersion: 1
+
+datasources:
+  # Evaluates the custom health models in /etc/grafana/custom-models
+  - name: AzX Health Models
+    type: azxmod-healthmodels-datasource
+    uid: azxmod-healthmodels-datasource
+    isDefault: true
+    jsonData:
+      checkInterval: 10s
+      grafanaUrl: http://localhost:3000/

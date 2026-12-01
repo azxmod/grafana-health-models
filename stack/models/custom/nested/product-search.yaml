@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../../../plugin/schemas/healthmodel-v1.json
+# Product search: its own requests, the gateway's part for it and the storefront's app service.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: product-search
+entities:
+  - name: product-search
+    displayName: Product search
+  - name: searches
+    displayName: Product search requests
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="search-requests",code="500"}[1m])) / sum(rate(shop_requests_total{service="search-requests"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="search-requests"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 625 }
+          unhealthyRule: { operator: GreaterThan, threshold: 2500 }
+  - name: gateway
+    displayName: Gateway
+    nests: { model: gateway, entity: gateway-search }
+  - name: website
+    displayName: Website
+    nests: { model: storefront, entity: storefront-app }
+relationships:
+  - { parent: product-search, child: searches }
+  - { parent: searches, child: gateway }
+  - { parent: searches, child: website }

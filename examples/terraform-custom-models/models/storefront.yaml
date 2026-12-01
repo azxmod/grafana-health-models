@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../plugin/schemas/healthmodel-v1.json
+# A custom health model kept in the repository and sent to the plugin by Terraform (main.tf). The same file format as
+# the models folder's: docs/reference/custom-model-fields.md. The signals query Grafana's TestData datasource; change
+# the datasource to yours.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: tf-storefront
+entities:
+  - name: tf-storefront
+    displayName: Storefront (Terraform)
+    icon: SystemComponent
+  - name: web
+    displayName: Web
+    icon: Resource
+    healthObjective: 99
+    alerts: { unhealthy: { severity: Sev1 } }
+    signals:
+      - name: latency
+        displayName: Latency
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: random_walk, seriesCount: 1, min: 0, max: 0.5 }
+        dataUnit: Seconds
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 0.8 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1 }
+relationships:
+  - { parent: tf-storefront, child: web }

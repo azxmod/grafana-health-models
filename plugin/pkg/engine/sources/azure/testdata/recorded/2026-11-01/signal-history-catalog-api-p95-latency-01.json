@@ -1,0 +1,1491 @@
+{
+  "entityName": "catalog-api",
+  "signalName": "p95-latency",
+  "history": [
+    {
+      "occurredAt": "2026-11-23T16:56:58.4565024+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:55:58.3339382+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:54:58.2551216+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:53:58.0951205+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:52:58.0011962+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:51:57.7851617+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:50:57.7146588+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:49:57.5945798+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:48:57.4383773+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:47:57.2624521+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:46:57.1731502+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:45:57.0060178+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:44:56.9413333+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:43:56.7927124+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:42:56.5086801+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:41:56.2282328+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:40:56.1605734+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:39:55.9940526+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:38:55.8916179+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:37:55.7645838+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:36:55.5235883+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:35:55.3425109+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:34:55.2546072+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:33:55.0646817+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:32:54.9844525+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:31:54.8602092+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:30:54.7742525+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:29:54.5930408+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:28:54.4288893+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:27:54.2569038+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:26:54.1375308+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:25:54.0148517+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:24:53.8856535+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:23:53.7091441+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:22:53.6120958+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:21:53.4757694+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:20:53.3532488+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:19:53.2651041+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:18:53.1852098+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:17:52.9578849+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:16:52.8689354+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:15:52.698642+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:14:52.6316504+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:13:52.5127852+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:12:52.3691552+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:11:52.1769267+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:10:52.0863215+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:09:51.8428116+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:08:51.6947021+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:07:51.5310731+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:06:51.4539576+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:05:51.1883688+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:04:51.0473489+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:03:50.916761+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:02:50.8023894+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:01:50.6215714+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T16:00:50.522115+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:59:50.3780755+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:58:50.2753971+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:57:49.5698774+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:56:49.4832488+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:55:49.3420321+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:54:49.1655951+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:53:49.0308778+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:52:48.9222898+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:51:48.7728461+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:50:48.6712373+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:49:48.5663964+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:48:48.483463+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:47:48.2849123+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:46:48.0948647+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:45:47.9786705+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:44:47.8621726+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:43:47.7203493+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:42:47.5274341+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:41:47.3902897+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:40:47.2712856+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:39:47.1373584+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:38:47.004626+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:37:46.782212+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:36:46.6776251+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:35:46.5446329+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:34:46.4617145+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:33:46.3219097+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:32:46.2016417+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:31:46.0403927+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:30:45.9251352+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:29:45.8166179+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:28:45.7341111+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:27:45.592021+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:26:45.5050421+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:25:45.3018341+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:24:45.177106+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:23:45.0464834+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:22:44.9256081+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:21:44.6170987+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:20:44.4665539+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:19:44.3744323+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:18:44.30174+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:17:44.0371225+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:16:43.933547+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:15:43.8047713+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:14:43.6067067+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:13:43.5032543+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:12:43.1924504+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:11:42.9858418+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:10:42.9063585+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:09:42.7371893+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:08:42.5831876+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:07:42.4146317+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:06:42.1160155+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:05:41.8432736+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:04:41.7227511+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:03:41.6061042+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:02:41.5173105+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:01:41.375109+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T15:00:41.2304488+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:59:41.0906718+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:58:40.9314934+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:57:40.5892179+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:56:40.4215967+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:55:40.3014415+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:54:40.1329414+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:53:39.8914862+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:52:39.7717548+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:51:39.6299684+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:50:39.5462573+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:49:39.2924717+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:48:39.1998712+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:47:39.1098857+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:46:38.9985533+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:45:38.8429297+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:44:38.7154814+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:43:38.6148924+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:42:38.2407606+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:41:38.1361314+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:40:38.0046796+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:39:37.8067596+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:38:37.687269+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:37:37.5607274+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:36:37.4658809+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:35:37.3433101+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:34:37.2447873+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:33:37.1071671+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:32:37.0328074+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:31:36.8675814+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:30:36.7626067+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:29:36.608651+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:28:36.5143828+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:27:36.2515151+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:26:36.0485867+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:25:35.8346689+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:24:35.7174598+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:23:35.5776689+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:22:35.4684285+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:21:35.2963092+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:20:35.2114148+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:19:34.9554285+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:18:34.8524967+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:17:34.7023506+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:16:34.5984295+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:15:34.3532278+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:14:34.2433912+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:13:34.0011551+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:12:33.7834657+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:11:33.6020654+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:10:33.5021931+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:09:33.33947+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:08:33.1769018+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:07:32.9703555+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:06:32.7965448+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:05:32.6210083+00:00",
+      "value": 900.0,
+      "healthState": "Degraded"
+    },
+    {
+      "occurredAt": "2026-11-23T14:04:32.548304+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:03:32.4227899+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:02:32.2699337+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:01:32.1257493+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T14:00:31.9995574+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:59:31.8814912+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:58:31.7764596+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:57:31.5367819+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:56:31.4302414+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:55:31.3190124+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:54:31.2241329+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:53:30.8806426+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:52:30.7580111+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:51:30.6001782+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:50:30.4797418+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:49:30.3432779+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:48:30.2440056+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:47:30.1050438+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:46:30.007916+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:45:29.8441625+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:44:29.774717+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:43:29.6550013+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:42:29.5151888+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:41:29.3320872+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:40:29.2578581+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:39:29.150634+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:38:29.0629738+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:37:27.8820377+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:36:27.6986499+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:35:27.4624405+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:34:27.2419477+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:33:27.068376+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:32:26.9507715+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:31:26.7156147+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:30:26.5785854+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:29:26.4153901+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:28:26.291023+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:27:25.9379853+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:26:25.7680064+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:25:25.5944966+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:24:25.4460608+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:23:25.3038592+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:22:25.1982334+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:21:24.9479941+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:20:24.8572833+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:19:24.6841405+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:18:24.5414642+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:17:24.2225243+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:16:24.0782303+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:15:23.8801553+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:14:23.7111329+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:13:23.4604654+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:12:23.2440589+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:11:22.9946591+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:10:22.9045039+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:09:22.7608424+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:08:22.5947822+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:07:22.4308697+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:06:22.3455376+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:05:22.1930695+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:04:22.079319+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:03:21.9488779+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:02:21.8752068+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:01:21.7237313+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T13:00:21.5944366+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:59:21.3999705+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:58:21.2569129+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:57:20.965797+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:56:20.881317+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:55:20.6919526+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:54:20.5983552+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:53:20.4498993+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:52:20.3404658+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:51:20.2186004+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:50:20.0652386+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:49:19.9401451+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:48:19.8343506+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:47:19.6811499+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:46:19.5502067+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:45:19.4029616+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:44:19.3256656+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:43:19.0215335+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:42:18.8708626+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:41:18.7256355+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:40:18.6355367+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:39:18.4764121+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:38:18.3866745+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:37:18.2302529+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:36:18.0910545+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:35:17.9916979+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:34:17.8906987+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:33:17.7663033+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:32:17.61483+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:31:17.3274531+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:30:17.2304188+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:29:17.0303132+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:28:16.8951978+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:27:16.6116653+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:26:16.5155262+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:25:16.3798277+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:24:16.2969805+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:23:16.1412814+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:22:16.0515185+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:21:15.9486995+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:20:15.8739067+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:19:15.7264198+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:18:15.6420796+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:17:15.5219725+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:16:15.430637+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:15:15.3073324+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:14:15.1347623+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:13:14.9809469+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:12:14.8652757+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:11:14.7007039+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:10:14.5251808+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:09:14.2821824+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:08:14.1983625+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:07:14.053186+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:06:13.7728911+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:05:13.6338266+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:04:13.5319814+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:03:13.3691405+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:02:13.2712618+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:01:12.9862033+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    },
+    {
+      "occurredAt": "2026-11-23T12:00:12.8765531+00:00",
+      "value": 120.0,
+      "healthState": "Healthy"
+    }
+  ]
+}

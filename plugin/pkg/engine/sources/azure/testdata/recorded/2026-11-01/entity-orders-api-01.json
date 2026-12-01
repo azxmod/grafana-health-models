@@ -1,0 +1,59 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/orders-api",
+  "name": "orders-api",
+  "type": "Microsoft.CloudHealth/healthmodels/entities",
+  "systemData": {
+    "createdBy": "user@example.com",
+    "createdByType": "User",
+    "createdAt": "2026-10-24T20:37:30.0614589Z",
+    "lastModifiedBy": "user@example.com",
+    "lastModifiedByType": "User",
+    "lastModifiedAt": "2026-10-24T20:37:30.1137708Z"
+  },
+  "properties": {
+    "provisioningState": "Succeeded",
+    "displayName": "Orders API",
+    "canvasPosition": {
+      "x": -350.0,
+      "y": 500.0
+    },
+    "icon": {
+      "iconName": "SystemComponent"
+    },
+    "impact": "Standard",
+    "signalGroups": {
+      "azureLogAnalytics": {
+        "authenticationSetting": "model-identity",
+        "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+        "signals": [
+          {
+            "signalKind": "LogAnalyticsQuery",
+            "queryText": "print score = hash(strcat(\"orders-api\", tostring(bin(now(), 30m))), 1000)",
+            "timeGrain": "PT30M",
+            "valueColumnName": "score",
+            "displayName": "Simulated incidents",
+            "refreshInterval": "PT5M",
+            "dataUnit": "Count",
+            "evaluationRules": {
+              "degradedRule": {
+                "operator": "GreaterThan",
+                "threshold": 975.0
+              },
+              "unhealthyRule": {
+                "operator": "GreaterThan",
+                "threshold": 993.0
+              }
+            },
+            "name": "simulated-incidents",
+            "status": {
+              "healthState": "Healthy",
+              "value": 361.0,
+              "reportedAt": "2026-11-23T16:54:23.0838809+00:00"
+            }
+          }
+        ]
+      }
+    },
+    "healthState": "Healthy"
+  }
+}

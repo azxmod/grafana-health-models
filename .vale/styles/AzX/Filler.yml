@@ -1,0 +1,27 @@
+# The filler and hype words of the docs-style skill.
+extends: existence
+message: "Leave out '%s': say what happens, or give the number or the setting."
+level: error
+ignorecase: true
+tokens:
+  - just
+  - simply
+  - easily
+  - very
+  - really
+  - actually
+  - basically
+  - obviously
+  - please
+  - powerful
+  - seamless(?:ly)?
+  - robust
+  - cutting-edge
+  - game-changer
+  - leverage
+  - utilize
+  - delve
+  - in order to
+  - furthermore
+  - moreover
+  - in conclusion

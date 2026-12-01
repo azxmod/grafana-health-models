@@ -1,0 +1,17 @@
+apiVersion: 1
+datasources:
+  - name: AzX Health Models
+    type: azxmod-healthmodels-datasource
+    uid: azxmod-healthmodels-datasource
+    isDefault: true
+    jsonData:
+      # Managed identity, as in Azure; locally the endpoint is tools/msimock, backed by your az login
+      azureCredentials:
+        authType: msi
+      # How often the alert rules check Azure and the Teams bot its open cards (10s, 30s, 1m, 5m). The app reads it from here. Locally 10s, so a
+      # test alert's card comes within seconds (Azure in Grafana uses 30s or more).
+      checkInterval: 10s
+      # The address the plugin calls Grafana at: the same as the app's grafanaUrl (GRAFANA_INTERNAL_URL)
+      grafanaUrl: $GRAFANA_INTERNAL_URL
+      # The UID of Grafana's Azure Monitor datasource the signals link to in Explore (none: no links)
+      azureMonitorDatasource: $GRAFANA_AZURE_MONITOR_DATASOURCE

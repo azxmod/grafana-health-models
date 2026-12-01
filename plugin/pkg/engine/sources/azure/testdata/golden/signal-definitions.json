@@ -1,0 +1,47 @@
+[
+  {
+    "Signal": "catalog-api/p95-latency",
+    "Kind": "PrometheusMetricsQuery",
+    "Definition": "catalog-p95-latency",
+    "Query": {
+      "queryText": "120 + 2880 * (hour() == bool 3) * (minute() \u003c bool 10) + 780 * (day_of_week() == bool 1) * (hour() == bool 14) * (minute() \u003c bool 30)",
+      "valueColumnName": "",
+      "timeGrain": "PT5M",
+      "metricNamespace": "",
+      "metricName": "",
+      "aggregationType": "",
+      "dimensionFilter": "",
+      "refreshInterval": "PT1M"
+    }
+  },
+  {
+    "Signal": "storage/transactions",
+    "Kind": "AzureResourceMetric",
+    "Definition": "storage-transactions",
+    "Query": {
+      "queryText": "",
+      "valueColumnName": "",
+      "timeGrain": "PT5M",
+      "metricNamespace": "Microsoft.Storage/storageAccounts",
+      "metricName": "Transactions",
+      "aggregationType": "Total",
+      "dimensionFilter": "",
+      "refreshInterval": "PT1M"
+    }
+  },
+  {
+    "Signal": "storage/failed-reads",
+    "Kind": "LogAnalyticsQuery",
+    "Definition": "storage-failed-reads",
+    "Query": {
+      "queryText": "StorageBlobLogs | where StatusCode == 404 | summarize failed = count()",
+      "valueColumnName": "failed",
+      "timeGrain": "PT5M",
+      "metricNamespace": "",
+      "metricName": "",
+      "aggregationType": "",
+      "dimensionFilter": "",
+      "refreshInterval": "PT1M"
+    }
+  }
+]

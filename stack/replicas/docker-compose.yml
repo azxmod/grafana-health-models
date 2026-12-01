@@ -1,0 +1,96 @@
+# Two Grafana replicas on one database, as in Container Apps with two replicas: the root compose file's Grafana is
+# replica A, `grafana2` is replica B, a load balancer (nginx) answers on GRAFANA_PORT and sends each request to either.
+# Grafana's own data and the plugin's database are in one PostgreSQL (two databases), Grafana's alerting HA runs over
+# Redis, as in examples/azure-container-apps. Used by scripts/test/replicas.sh; the ports come from there.
+#
+#   docker compose -f docker-compose.yml -f stack/replicas/docker-compose.yml up -d
+name: ${COMPOSE_PROJECT_NAME:-grafana-health-models}
+services:
+  postgres:
+    image: postgres:17
+    container_name: grafana-health-models-postgres${GRAFANA_INSTANCE:-}
+    environment:
+      POSTGRES_PASSWORD: replicas
+      POSTGRES_USER: grafana
+      POSTGRES_DB: grafana
+    volumes:
+      - ./stack/replicas/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grafana -d healthmodels"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7
+    container_name: grafana-health-models-redis${GRAFANA_INSTANCE:-}
+
+  grafana:
+    ports: !override
+      - "${REPLICA_A_PORT:-3101}:3000"
+    environment: &replica-env
+      GF_DATABASE_TYPE: postgres
+      GF_DATABASE_HOST: postgres:5432
+      GF_DATABASE_NAME: grafana
+      GF_DATABASE_USER: grafana
+      GF_DATABASE_PASSWORD: replicas
+      GF_DATABASE_SSL_MODE: disable
+      GF_UNIFIED_ALERTING_HA_REDIS_ADDRESS: redis:6379
+      # Alerting HA peers by name: replica B is named to sort first, so it sends the notifications, while replica A (the
+      # first to start) usually holds the plugin's state: the notification comes to a replica without it
+      GF_UNIFIED_ALERTING_HA_REDIS_PEER_NAME: replica-b
+      GRAFANA_DB_ENGINE: postgres
+      GRAFANA_DB_HOST: postgres
+      GRAFANA_DB_PORT: "5432"
+      GRAFANA_DB_NAME: healthmodels
+      GRAFANA_DB_USER: grafana
+      GRAFANA_DB_PASSWORD: replicas
+      GRAFANA_DB_SSL_MODE: disable
+      # The address the cards' links use: the load balancer's, as in the examples. Each replica's alert contact point posts
+      # to the plugin of its own replica (GRAFANA_INTERNAL_URL), whose notifications the one holding the state handles
+      GF_SERVER_ROOT_URL: ${GRAFANA_URL:-http://localhost:3000}/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      mailpit:
+        condition: service_started
+
+  grafana2:
+    extends:
+      file: ./docker-compose.yml
+      service: grafana
+    container_name: grafana-health-models-b${GRAFANA_INSTANCE:-}
+    ports: !override
+      - "${REPLICA_B_PORT:-3102}:3000"
+    environment:
+      <<: *replica-env
+      GF_UNIFIED_ALERTING_HA_REDIS_PEER_NAME: replica-a
+    volumes:
+      # Its own data directory (Grafana's database is in PostgreSQL); the rest as replica A
+      - grafana2-data:/var/lib/grafana
+      - ./plugin/dist:/var/lib/grafana/plugins/azxmod-healthmodels-app:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      mailpit:
+        condition: service_started
+
+  # The load balancer: GRAFANA_PORT, round robin over both replicas (Container Apps' ingress does the same)
+  lb:
+    image: nginx:1.27
+    container_name: grafana-health-models-lb${GRAFANA_INSTANCE:-}
+    ports:
+      - "${GRAFANA_PORT:-3000}:80"
+    volumes:
+      - ./stack/replicas/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - grafana
+      - grafana2
+
+volumes:
+  grafana2-data:
+    name: ${COMPOSE_PROJECT_NAME:-grafana-health-models}_grafana2-data

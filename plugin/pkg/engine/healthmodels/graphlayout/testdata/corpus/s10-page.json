@@ -1,0 +1,24 @@
+{
+ "name": "s10",
+ "view": "page",
+ "ownLabel": "m0xxxxxxxxxxxxxxxxxxxxxxx",
+ "nodes": [
+  {"id":"e1","title":"aae ooooooooooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e2","title":"aab","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e3","title":"aac oooooooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e4","title":"aad oooooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"n1","title":"aaa ooooooo","state":"Healthy","kind":"nested","parentKey":"e1","model":"m1xxxxxxxxxxxx"},
+  {"id":"n2","title":"aac oooooooooooo","state":"Healthy","kind":"nested","parentKey":"e2","model":"m2xxxxxxxxxxxx"},
+  {"id":"p1","title":"aad oooooooooo","state":"Healthy","kind":"parent","parentKey":"up1","model":"m3xxxxxxxxxxxxx"},
+  {"id":"p2","title":"aad oooooooooo","state":"Healthy","kind":"parent","parentKey":"up2","model":"m4xxxxxxxxxxxxxxxxxxxx"}
+ ],
+ "edges": [
+  ["e3","e1"],
+  ["e3","e2"],
+  ["e4","e3"],
+  ["e1","n1"],
+  ["e2","n2"],
+  ["p1","e4"],
+  ["p2","e4"]
+ ]
+}

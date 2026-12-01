@@ -1,0 +1,100 @@
+[
+  {
+    "name": "catalog-api-cache",
+    "properties": {
+      "parentEntityName": "catalog-api",
+      "childEntityName": "cache"
+    }
+  },
+  {
+    "name": "catalog-api-storage",
+    "properties": {
+      "parentEntityName": "catalog-api",
+      "childEntityName": "storage"
+    }
+  },
+  {
+    "name": "checkout-orders-api",
+    "properties": {
+      "parentEntityName": "checkout",
+      "childEntityName": "orders-api"
+    }
+  },
+  {
+    "name": "checkout-payments",
+    "properties": {
+      "parentEntityName": "checkout",
+      "childEntityName": "payments"
+    }
+  },
+  {
+    "name": "checkout-web",
+    "properties": {
+      "parentEntityName": "checkout",
+      "childEntityName": "web"
+    }
+  },
+  {
+    "name": "orders-api-queue",
+    "properties": {
+      "parentEntityName": "orders-api",
+      "childEntityName": "queue"
+    }
+  },
+  {
+    "name": "orders-api-storage",
+    "properties": {
+      "parentEntityName": "orders-api",
+      "childEntityName": "storage"
+    }
+  },
+  {
+    "name": "reporting-search",
+    "properties": {
+      "parentEntityName": "reporting",
+      "childEntityName": "search"
+    }
+  },
+  {
+    "name": "reporting-storage",
+    "properties": {
+      "parentEntityName": "reporting",
+      "childEntityName": "storage"
+    }
+  },
+  {
+    "name": "root-checkout",
+    "properties": {
+      "parentEntityName": "example-shop",
+      "childEntityName": "checkout"
+    }
+  },
+  {
+    "name": "root-reporting",
+    "properties": {
+      "parentEntityName": "example-shop",
+      "childEntityName": "reporting"
+    }
+  },
+  {
+    "name": "root-search",
+    "properties": {
+      "parentEntityName": "example-shop",
+      "childEntityName": "search"
+    }
+  },
+  {
+    "name": "search-catalog-api",
+    "properties": {
+      "parentEntityName": "search",
+      "childEntityName": "catalog-api"
+    }
+  },
+  {
+    "name": "search-web",
+    "properties": {
+      "parentEntityName": "search",
+      "childEntityName": "web"
+    }
+  }
+]

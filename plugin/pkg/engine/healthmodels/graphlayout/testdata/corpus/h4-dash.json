@@ -1,0 +1,37 @@
+{
+ "name": "h4",
+ "view": "dash",
+ "nodes": [
+  {"id":"root","title":"aae ooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e1","title":"aac oooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e2","title":"aaj oooooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e3","title":"aak ooooooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e4","title":"aam oooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e5","title":"aag oooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e6","title":"aab ooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e7","title":"aai oooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e8","title":"aah ooooooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e9","title":"aad ooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e10","title":"aaf ooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e11","title":"aal ooooooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e12","title":"aaa o","state":"Healthy","kind":"own","parentKey":""}
+ ],
+ "edges": [
+  ["root","e1"],
+  ["root","e2"],
+  ["root","e3"],
+  ["e3","e2"],
+  ["e1","e4"],
+  ["e1","e5"],
+  ["e1","e7"],
+  ["e2","e4"],
+  ["e2","e6"],
+  ["e3","e11"],
+  ["e5","e11"],
+  ["e5","e10"],
+  ["e6","e11"],
+  ["e6","e12"],
+  ["e7","e8"],
+  ["e7","e9"]
+ ]
+}

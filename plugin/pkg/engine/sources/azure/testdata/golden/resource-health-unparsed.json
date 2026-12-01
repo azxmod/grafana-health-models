@@ -1,0 +1,9 @@
+[
+  ".value[].id",
+  ".value[].location",
+  ".value[].name",
+  ".value[].properties.category",
+  ".value[].properties.context",
+  ".value[].properties.reportedTime",
+  ".value[].type"
+]

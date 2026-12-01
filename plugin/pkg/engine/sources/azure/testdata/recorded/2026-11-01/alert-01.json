@@ -1,0 +1,32 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/providers/Microsoft.AlertsManagement/alerts/00000000-0000-0000-0000-000000000007",
+  "name": "Entity Product search in health model example-shop is Unhealthy",
+  "type": "Microsoft.AlertsManagement/alerts",
+  "properties": {
+    "essentials": {
+      "actionStatus": {
+        "isSuppressed": false
+      },
+      "alertState": "New",
+      "description": "Customers can't search for products.",
+      "lastModifiedDateTime": "2026-11-23T03:15:55.764866Z",
+      "lastModifiedUserName": "System",
+      "monitorCondition": "Resolved",
+      "monitorService": "Health Model",
+      "severity": "Sev2",
+      "signalType": "Health",
+      "sourceCreatedId": "example-shop-a5dwcqhahzfycxcu_search_Unhealthy_1795403154383",
+      "startDateTime": "2026-11-23T03:05:54.3832308Z",
+      "targetResource": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop",
+      "targetResourceGroup": "rg-test",
+      "targetResourceName": "example-shop",
+      "targetResourceType": "microsoft.cloudhealth/healthmodels",
+      "monitorConditionResolvedDateTime": "2026-11-23T03:15:55.8423005Z"
+    },
+    "context": {
+      "entityName": "search",
+      "entityDisplayName": "Product search",
+      "linkToHealthTimeline": "https://portal.azure.com/#@/resource/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/timeline"
+    }
+  }
+}

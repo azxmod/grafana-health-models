@@ -1,0 +1,1802 @@
+{
+ "h1-dash": {
+  "cards": 58,
+  "links": 57,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.298,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 160,
+  "joggedGroups": 17,
+  "misplacedGroups": 3,
+  "linkLength": 15209.829,
+  "scale": 0.349,
+  "with": {
+   "width": 3987.807,
+   "height": 1200,
+   "scales": {
+    "1200x434": 0.299,
+    "1200x580": 0.299,
+    "1400x650": 0.349
+   }
+  },
+  "without": {
+   "width": 3063.799,
+   "height": 248,
+   "scales": {
+    "1200x434": 0.389,
+    "1200x580": 0.389,
+    "1400x650": 0.453
+   }
+  },
+  "total": 158.656
+ },
+ "h1-image": {
+  "cards": 58,
+  "links": 57,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 1,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 15.791,
+  "bendsAvg": 1.298,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 160,
+  "joggedGroups": 17,
+  "misplacedGroups": 3,
+  "linkLength": 13961.829,
+  "scale": 0.503,
+  "with": {
+   "width": 3987.807,
+   "height": 1056,
+   "scales": {
+    "1200x434": 0.299,
+    "1200x580": 0.299,
+    "1400x650": 0.349
+   }
+  },
+  "without": {
+   "width": 3063.799,
+   "height": 248,
+   "scales": {
+    "1200x434": 0.389,
+    "1200x580": 0.389,
+    "1400x650": 0.453
+   }
+  },
+  "total": 249.703
+ },
+ "h1-page": {
+  "cards": 14,
+  "links": 13,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.385,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 4304,
+  "scale": 0.602,
+  "with": {
+   "width": 1968,
+   "height": 392,
+   "scales": {
+    "1200x434": 0.602,
+    "1200x580": 0.602,
+    "1400x650": 0.703
+   }
+  },
+  "without": {
+   "width": 1670,
+   "height": 248,
+   "scales": {
+    "1200x434": 0.708,
+    "1200x580": 0.708,
+    "1400x650": 0.826
+   }
+  },
+  "total": 29.337
+ },
+ "h2-dash": {
+  "cards": 15,
+  "links": 14,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 28,
+  "bendsAvg": 1.571,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 40,
+  "joggedGroups": 2,
+  "misplacedGroups": 0,
+  "linkLength": 3513,
+  "scale": 1,
+  "with": {
+   "width": 1348,
+   "height": 512,
+   "scales": {
+    "1200x434": 0.81,
+    "1200x580": 0.875,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 1284,
+   "height": 384,
+   "scales": {
+    "1200x434": 0.917,
+    "1200x580": 0.917,
+    "1400x650": 1
+   }
+  },
+  "total": 13.227
+ },
+ "h2-image": {
+  "cards": 15,
+  "links": 14,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 18,
+  "bendsAvg": 1.571,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 40,
+  "joggedGroups": 2,
+  "misplacedGroups": 0,
+  "linkLength": 3393,
+  "scale": 1.479,
+  "with": {
+   "width": 1348,
+   "height": 488,
+   "scales": {
+    "1200x434": 0.848,
+    "1200x580": 0.875,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 1284,
+   "height": 384,
+   "scales": {
+    "1200x434": 0.917,
+    "1200x580": 0.917,
+    "1400x650": 1
+   }
+  },
+  "total": 13.107
+ },
+ "h2-page": {
+  "cards": 19,
+  "links": 18,
+  "crossings": 16,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 28,
+  "bendsAvg": 1.556,
+  "bendsMax": 2,
+  "parallelRuns": 1,
+  "collinear": 0,
+  "jogMax": 80,
+  "joggedGroups": 2,
+  "misplacedGroups": 0,
+  "linkLength": 6376,
+  "scale": 0.59,
+  "with": {
+   "width": 1734,
+   "height": 712,
+   "scales": {
+    "1200x434": 0.59,
+    "1200x580": 0.683,
+    "1400x650": 0.796
+   }
+  },
+  "without": {
+   "width": 1215,
+   "height": 408,
+   "scales": {
+    "1200x434": 0.969,
+    "1200x580": 0.969,
+    "1400x650": 1
+   }
+  },
+  "total": 208.559
+ },
+ "h3-dash": {
+  "cards": 12,
+  "links": 11,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 0.545,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1764,
+  "scale": 0.774,
+  "with": {
+   "width": 796,
+   "height": 816,
+   "scales": {
+    "1200x434": 0.517,
+    "1200x580": 0.69,
+    "1400x650": 0.774
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 15.71
+ },
+ "h3-image": {
+  "cards": 12,
+  "links": 11,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 0.545,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1644,
+  "scale": 1.799,
+  "with": {
+   "width": 796,
+   "height": 768,
+   "scales": {
+    "1200x434": 0.548,
+    "1200x580": 0.732,
+    "1400x650": 0.821
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 4.28
+ },
+ "h3-page": {
+  "cards": 7,
+  "links": 6,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 63.246,
+  "bendsAvg": 0.667,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 788,
+  "scale": 0.61,
+  "with": {
+   "width": 512,
+   "height": 688,
+   "scales": {
+    "1200x434": 0.61,
+    "1200x580": 0.815,
+    "1400x650": 0.913
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 23.31
+ },
+ "h4-dash": {
+  "cards": 13,
+  "links": 16,
+  "crossings": 2,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 28,
+  "bendsAvg": 1.375,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 3154.4,
+  "scale": 1,
+  "with": {
+   "width": 1036.8,
+   "height": 472,
+   "scales": {
+    "1200x434": 0.875,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 1084.8,
+   "height": 520,
+   "scales": {
+    "1200x434": 0.798,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 28.279
+ },
+ "h4-image": {
+  "cards": 13,
+  "links": 16,
+  "crossings": 2,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 18,
+  "bendsAvg": 1.375,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 3154.4,
+  "scale": 1.868,
+  "with": {
+   "width": 1036.8,
+   "height": 472,
+   "scales": {
+    "1200x434": 0.875,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 1084.8,
+   "height": 520,
+   "scales": {
+    "1200x434": 0.798,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 28.279
+ },
+ "h4-page": {
+  "cards": 13,
+  "links": 16,
+  "crossings": 2,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 28,
+  "bendsAvg": 1.375,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 3154.4,
+  "scale": 0.822,
+  "with": {
+   "width": 1084.8,
+   "height": 504,
+   "scales": {
+    "1200x434": 0.822,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 1084.8,
+   "height": 520,
+   "scales": {
+    "1200x434": 0.798,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 37.181
+ },
+ "s01-dash": {
+  "cards": 15,
+  "links": 14,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.429,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 30,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 2463,
+  "scale": 0.666,
+  "with": {
+   "width": 970,
+   "height": 952,
+   "scales": {
+    "1200x434": 0.445,
+    "1200x580": 0.594,
+    "1400x650": 0.666
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 27.45
+ },
+ "s01-image": {
+  "cards": 15,
+  "links": 14,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.429,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 30,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 2343,
+  "scale": 1.529,
+  "with": {
+   "width": 970,
+   "height": 904,
+   "scales": {
+    "1200x434": 0.468,
+    "1200x580": 0.625,
+    "1400x650": 0.7
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 10.629
+ },
+ "s01-page": {
+  "cards": 7,
+  "links": 6,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 63.246,
+  "bendsAvg": 0.667,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 788,
+  "scale": 0.61,
+  "with": {
+   "width": 512,
+   "height": 688,
+   "scales": {
+    "1200x434": 0.61,
+    "1200x580": 0.815,
+    "1400x650": 0.913
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 23.31
+ },
+ "s02-dash": {
+  "cards": 2,
+  "links": 1,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 0,
+  "bendsAvg": 0,
+  "bendsMax": 0,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 72,
+  "scale": 1,
+  "with": {
+   "width": 180,
+   "height": 200,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 228,
+   "height": 248,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 0.072
+ },
+ "s02-image": {
+  "cards": 2,
+  "links": 1,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 0,
+  "bendsAvg": 0,
+  "bendsMax": 0,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 72,
+  "scale": 6.17,
+  "with": {
+   "width": 180,
+   "height": 200,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 228,
+   "height": 248,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 0.072
+ },
+ "s02-page": {
+  "cards": 4,
+  "links": 3,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 70.767,
+  "bendsAvg": 1.333,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 548,
+  "scale": 1,
+  "with": {
+   "width": 496,
+   "height": 392,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 228,
+   "height": 248,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 5.548
+ },
+ "s03-dash": {
+  "cards": 30,
+  "links": 29,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 30.667,
+  "bendsAvg": 1.172,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 87.9,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 7120.192,
+  "scale": 0.568,
+  "with": {
+   "width": 1757.2,
+   "height": 1120,
+   "scales": {
+    "1200x434": 0.379,
+    "1200x580": 0.507,
+    "1400x650": 0.568
+   }
+  },
+  "without": {
+   "width": 1789.2,
+   "height": 408,
+   "scales": {
+    "1200x434": 0.662,
+    "1200x580": 0.662,
+    "1400x650": 0.772
+   }
+  },
+  "total": 42.018
+ },
+ "s03-image": {
+  "cards": 30,
+  "links": 29,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 24,
+  "bendsAvg": 1.172,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 87.9,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 6880.192,
+  "scale": 1.123,
+  "with": {
+   "width": 1757.2,
+   "height": 1048,
+   "scales": {
+    "1200x434": 0.405,
+    "1200x580": 0.541,
+    "1400x650": 0.606
+   }
+  },
+  "without": {
+   "width": 1789.2,
+   "height": 384,
+   "scales": {
+    "1200x434": 0.662,
+    "1200x580": 0.662,
+    "1400x650": 0.772
+   }
+  },
+  "total": 20.187
+ },
+ "s03-page": {
+  "cards": 14,
+  "links": 13,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.231,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 4776,
+  "scale": 0.59,
+  "with": {
+   "width": 1656,
+   "height": 712,
+   "scales": {
+    "1200x434": 0.59,
+    "1200x580": 0.714,
+    "1400x650": 0.833
+   }
+  },
+  "without": {
+   "width": 1656,
+   "height": 384,
+   "scales": {
+    "1200x434": 0.714,
+    "1200x580": 0.714,
+    "1400x650": 0.833
+   }
+  },
+  "total": 29.985
+ },
+ "s04-dash": {
+  "cards": 77,
+  "links": 76,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.5,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 239.255,
+  "joggedGroups": 14,
+  "misplacedGroups": 2,
+  "linkLength": 23232.956,
+  "scale": 0.279,
+  "with": {
+   "width": 4992.633,
+   "height": 1336,
+   "scales": {
+    "1200x434": 0.239,
+    "1200x580": 0.239,
+    "1400x650": 0.279
+   }
+  },
+  "without": {
+   "width": 4367.734,
+   "height": 248,
+   "scales": {
+    "1200x434": 0.273,
+    "1200x580": 0.273,
+    "1400x650": 0.319
+   }
+  },
+  "total": 148.705
+ },
+ "s04-image": {
+  "cards": 77,
+  "links": 76,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 1,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 9,
+  "bendsAvg": 1.5,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 239.255,
+  "joggedGroups": 14,
+  "misplacedGroups": 2,
+  "linkLength": 21576.956,
+  "scale": 0.4,
+  "with": {
+   "width": 4992.633,
+   "height": 1192,
+   "scales": {
+    "1200x434": 0.239,
+    "1200x580": 0.239,
+    "1400x650": 0.279
+   }
+  },
+  "without": {
+   "width": 4367.734,
+   "height": 248,
+   "scales": {
+    "1200x434": 0.273,
+    "1200x580": 0.273,
+    "1400x650": 0.319
+   }
+  },
+  "total": 240.993
+ },
+ "s04-page": {
+  "cards": 22,
+  "links": 21,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.619,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 11760,
+  "scale": 0.33,
+  "with": {
+   "width": 3608,
+   "height": 392,
+   "scales": {
+    "1200x434": 0.33,
+    "1200x580": 0.33,
+    "1400x650": 0.385
+   }
+  },
+  "without": {
+   "width": 3608,
+   "height": 248,
+   "scales": {
+    "1200x434": 0.33,
+    "1200x580": 0.33,
+    "1400x650": 0.385
+   }
+  },
+  "total": 51.097
+ },
+ "s05-dash": {
+  "cards": 20,
+  "links": 22,
+  "crossings": 1,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 26.4,
+  "bendsAvg": 1.455,
+  "bendsMax": 2,
+  "parallelRuns": 1,
+  "collinear": 0,
+  "jogMax": 32,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 4322,
+  "scale": 0.956,
+  "with": {
+   "width": 1440,
+   "height": 648,
+   "scales": {
+    "1200x434": 0.646,
+    "1200x580": 0.82,
+    "1400x650": 0.956
+   }
+  },
+  "without": {
+   "width": 1448,
+   "height": 384,
+   "scales": {
+    "1200x434": 0.815,
+    "1200x580": 0.815,
+    "1400x650": 0.951
+   }
+  },
+  "total": 33.071
+ },
+ "s05-image": {
+  "cards": 20,
+  "links": 22,
+  "crossings": 1,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 14.4,
+  "bendsAvg": 1.455,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 32,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 4202,
+  "scale": 1.384,
+  "with": {
+   "width": 1440,
+   "height": 624,
+   "scales": {
+    "1200x434": 0.67,
+    "1200x580": 0.82,
+    "1400x650": 0.956
+   }
+  },
+  "without": {
+   "width": 1448,
+   "height": 384,
+   "scales": {
+    "1200x434": 0.815,
+    "1200x580": 0.815,
+    "1400x650": 0.951
+   }
+  },
+  "total": 22.766
+ },
+ "s05-page": {
+  "cards": 20,
+  "links": 22,
+  "crossings": 15,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 1,
+  "minClearance": 6,
+  "bendsAvg": 2.091,
+  "bendsMax": 4,
+  "parallelRuns": 1,
+  "collinear": 0,
+  "jogMax": 48,
+  "joggedGroups": 5,
+  "misplacedGroups": 0,
+  "linkLength": 6871.5,
+  "scale": 0.59,
+  "with": {
+   "width": 1472,
+   "height": 712,
+   "scales": {
+    "1200x434": 0.59,
+    "1200x580": 0.788,
+    "1400x650": 0.883
+   }
+  },
+  "without": {
+   "width": 1408,
+   "height": 408,
+   "scales": {
+    "1200x434": 0.838,
+    "1200x580": 0.838,
+    "1400x650": 0.978
+   }
+  },
+  "total": 202.461
+ },
+ "s06-dash": {
+  "cards": 4,
+  "links": 4,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 37.947,
+  "bendsAvg": 2,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 696,
+  "scale": 1,
+  "with": {
+   "width": 384,
+   "height": 336,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 432,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 7.696
+ },
+ "s06-image": {
+  "cards": 4,
+  "links": 4,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 37.947,
+  "bendsAvg": 2,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 696,
+  "scale": 3.839,
+  "with": {
+   "width": 384,
+   "height": 336,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 432,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 7.696
+ },
+ "s06-page": {
+  "cards": 6,
+  "links": 6,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 12,
+  "bendsAvg": 2.333,
+  "bendsMax": 4,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1320,
+  "scale": 0.753,
+  "with": {
+   "width": 464,
+   "height": 552,
+   "scales": {
+    "1200x434": 0.753,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 432,
+   "height": 408,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 22.646
+ },
+ "s07-dash": {
+  "cards": 10,
+  "links": 9,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36.014,
+  "bendsAvg": 0.889,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1208,
+  "scale": 0.666,
+  "with": {
+   "width": 606,
+   "height": 952,
+   "scales": {
+    "1200x434": 0.445,
+    "1200x580": 0.594,
+    "1400x650": 0.666
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 21.575
+ },
+ "s07-image": {
+  "cards": 10,
+  "links": 9,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36.014,
+  "bendsAvg": 0.889,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1136,
+  "scale": 1.529,
+  "with": {
+   "width": 606,
+   "height": 904,
+   "scales": {
+    "1200x434": 0.468,
+    "1200x580": 0.625,
+    "1400x650": 0.7
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 4.803
+ },
+ "s07-page": {
+  "cards": 8,
+  "links": 7,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 63.246,
+  "bendsAvg": 1.143,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1168,
+  "scale": 0.61,
+  "with": {
+   "width": 512,
+   "height": 688,
+   "scales": {
+    "1200x434": 0.61,
+    "1200x580": 0.815,
+    "1400x650": 0.913
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 25.119
+ },
+ "s08-dash": {
+  "cards": 5,
+  "links": 6,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.333,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1248,
+  "scale": 1,
+  "with": {
+   "width": 588,
+   "height": 336,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 636,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 6.248
+ },
+ "s08-image": {
+  "cards": 5,
+  "links": 6,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.333,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1248,
+  "scale": 3.239,
+  "with": {
+   "width": 588,
+   "height": 336,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 636,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 6.248
+ },
+ "s08-page": {
+  "cards": 9,
+  "links": 10,
+  "crossings": 2,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 1,
+  "notNested": 0,
+  "cardsOffGroup": 2,
+  "nearCard": 0,
+  "minClearance": 20,
+  "bendsAvg": 2.6,
+  "bendsMax": 4,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 3464,
+  "scale": 0.753,
+  "with": {
+   "width": 1064,
+   "height": 552,
+   "scales": {
+    "1200x434": 0.753,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 636,
+   "height": 408,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 345.59
+ },
+ "s09-dash": {
+  "cards": 11,
+  "links": 10,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.6,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 24,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 2332,
+  "scale": 1,
+  "with": {
+   "width": 1116,
+   "height": 512,
+   "scales": {
+    "1200x434": 0.81,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 1164,
+   "height": 248,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 10.532
+ },
+ "s09-image": {
+  "cards": 11,
+  "links": 10,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.6,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 24,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 2260,
+  "scale": 1.739,
+  "with": {
+   "width": 1116,
+   "height": 488,
+   "scales": {
+    "1200x434": 0.848,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 1164,
+   "height": 248,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 10.46
+ },
+ "s09-page": {
+  "cards": 10,
+  "links": 9,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36,
+  "bendsAvg": 1.778,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 53.333,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 2274.667,
+  "scale": 0.753,
+  "with": {
+   "width": 1124,
+   "height": 552,
+   "scales": {
+    "1200x434": 0.753,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "without": {
+   "width": 1124,
+   "height": 248,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 26.268
+ },
+ "s10-dash": {
+  "cards": 10,
+  "links": 9,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36.014,
+  "bendsAvg": 0.889,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1208,
+  "scale": 0.666,
+  "with": {
+   "width": 606,
+   "height": 952,
+   "scales": {
+    "1200x434": 0.445,
+    "1200x580": 0.594,
+    "1400x650": 0.666
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 21.575
+ },
+ "s10-image": {
+  "cards": 10,
+  "links": 9,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 36.014,
+  "bendsAvg": 0.889,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1136,
+  "scale": 1.529,
+  "with": {
+   "width": 606,
+   "height": 904,
+   "scales": {
+    "1200x434": 0.468,
+    "1200x580": 0.625,
+    "1400x650": 0.7
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 4.803
+ },
+ "s10-page": {
+  "cards": 8,
+  "links": 7,
+  "crossings": 0,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 63.246,
+  "bendsAvg": 1.143,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 1168,
+  "scale": 0.61,
+  "with": {
+   "width": 512,
+   "height": 688,
+   "scales": {
+    "1200x434": 0.61,
+    "1200x580": 0.815,
+    "1400x650": 0.913
+   }
+  },
+  "without": {
+   "width": 512,
+   "height": 384,
+   "scales": {
+    "1200x434": 1,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 25.119
+ },
+ "s11-dash": {
+  "cards": 27,
+  "links": 29,
+  "crossings": 1,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 26.4,
+  "bendsAvg": 1.448,
+  "bendsMax": 2,
+  "parallelRuns": 1,
+  "collinear": 0,
+  "jogMax": 32,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 6997.417,
+  "scale": 0.699,
+  "with": {
+   "width": 1980,
+   "height": 816,
+   "scales": {
+    "1200x434": 0.517,
+    "1200x580": 0.599,
+    "1400x650": 0.699
+   }
+  },
+  "without": {
+   "width": 1390,
+   "height": 408,
+   "scales": {
+    "1200x434": 0.849,
+    "1200x580": 0.849,
+    "1400x650": 0.99
+   }
+  },
+  "total": 48.612
+ },
+ "s11-image": {
+  "cards": 27,
+  "links": 29,
+  "crossings": 1,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 14.4,
+  "bendsAvg": 1.448,
+  "bendsMax": 2,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 32,
+  "joggedGroups": 3,
+  "misplacedGroups": 0,
+  "linkLength": 6685.417,
+  "scale": 1.001,
+  "with": {
+   "width": 1980,
+   "height": 768,
+   "scales": {
+    "1200x434": 0.548,
+    "1200x580": 0.599,
+    "1400x650": 0.699
+   }
+  },
+  "without": {
+   "width": 1390,
+   "height": 384,
+   "scales": {
+    "1200x434": 0.849,
+    "1200x580": 0.849,
+    "1400x650": 0.99
+   }
+  },
+  "total": 25.23
+ },
+ "s11-page": {
+  "cards": 16,
+  "links": 15,
+  "crossings": 20,
+  "throughCard": 0,
+  "outlineBroken": 0,
+  "siblingOverlaps": 0,
+  "notNested": 0,
+  "cardsOffGroup": 0,
+  "nearCard": 0,
+  "minClearance": 12,
+  "bendsAvg": 2.933,
+  "bendsMax": 4,
+  "parallelRuns": 0,
+  "collinear": 0,
+  "jogMax": 0,
+  "joggedGroups": 0,
+  "misplacedGroups": 0,
+  "linkLength": 7435,
+  "scale": 0.554,
+  "with": {
+   "width": 1137,
+   "height": 760,
+   "scales": {
+    "1200x434": 0.554,
+    "1200x580": 0.74,
+    "1400x650": 0.829
+   }
+  },
+  "without": {
+   "width": 840,
+   "height": 432,
+   "scales": {
+    "1200x434": 0.952,
+    "1200x580": 1,
+    "1400x650": 1
+   }
+  },
+  "total": 240.556
+ }
+}

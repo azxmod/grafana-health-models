@@ -1,0 +1,19 @@
+{
+ "name": "s08",
+ "view": "dash",
+ "nodes": [
+  {"id":"e1","title":"aaa ooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e2","title":"aab ooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e3","title":"aad oo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e4","title":"aae ooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"root","title":"aac oooooooooo","state":"Healthy","kind":"own","parentKey":""}
+ ],
+ "edges": [
+  ["e2","e1"],
+  ["e3","e1"],
+  ["e4","e1"],
+  ["root","e2"],
+  ["root","e3"],
+  ["root","e4"]
+ ]
+}

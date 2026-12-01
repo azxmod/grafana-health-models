@@ -1,0 +1,21 @@
+{
+  "value": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Storage/storageAccounts/stexampleshop/providers/Microsoft.ResourceHealth/availabilityStatuses/current",
+      "name": "current",
+      "type": "Microsoft.ResourceHealth/AvailabilityStatuses",
+      "location": "northeurope",
+      "properties": {
+        "availabilityState": "Available",
+        "title": "Available",
+        "summary": "There aren't any known Azure platform problems affecting this storage account.",
+        "reasonType": "",
+        "category": "Not Applicable",
+        "context": "Not Applicable",
+        "occuredTime": "2026-10-24T21:07:56Z",
+        "reasonChronicity": "Transient",
+        "reportedTime": "2026-11-23T16:57:29.4891876Z"
+      }
+    }
+  ]
+}

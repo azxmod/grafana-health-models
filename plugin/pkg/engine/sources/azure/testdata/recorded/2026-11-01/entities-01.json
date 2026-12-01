@@ -1,0 +1,552 @@
+{
+  "value": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/cache",
+      "name": "cache",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.1408127Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.1905002Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Cache",
+        "canvasPosition": {
+          "x": 525.0,
+          "y": 750.0
+        },
+        "icon": {
+          "iconName": "Resource"
+        },
+        "impact": "Suppressed",
+        "signalGroups": {
+          "azureLogAnalytics": {
+            "authenticationSetting": "model-identity",
+            "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+            "signals": [
+              {
+                "signalKind": "LogAnalyticsQuery",
+                "queryText": "print score = hash(strcat(\"cache\", tostring(bin(now(), 30m))), 1000)",
+                "timeGrain": "PT30M",
+                "valueColumnName": "score",
+                "displayName": "Simulated incidents",
+                "refreshInterval": "PT5M",
+                "dataUnit": "Count",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 975.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 993.0
+                  }
+                },
+                "name": "simulated-incidents",
+                "status": {
+                  "healthState": "Healthy",
+                  "value": 92.0,
+                  "reportedAt": "2026-11-23T16:57:03.1891809+00:00"
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/catalog-api",
+      "name": "catalog-api",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:20.3596513Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-31T19:37:46.7761901Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Catalog API",
+        "canvasPosition": {
+          "x": 350.0,
+          "y": 500.0
+        },
+        "icon": {
+          "iconName": "SystemComponent"
+        },
+        "impact": "Standard",
+        "signalGroups": {
+          "azureMonitorWorkspace": {
+            "authenticationSetting": "model-identity",
+            "azureMonitorWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Monitor/accounts/amw-example-shop",
+            "signals": [
+              {
+                "signalKind": "PrometheusMetricsQuery",
+                "displayName": "p95 latency",
+                "dataUnit": "MilliSeconds",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 500.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 2000.0
+                  }
+                },
+                "name": "p95-latency",
+                "signalDefinitionName": "catalog-p95-latency",
+                "status": {
+                  "healthState": "Healthy",
+                  "value": 120.0,
+                  "reportedAt": "2026-11-23T16:56:58.4565024+00:00"
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/checkout",
+      "name": "checkout",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.046567Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-11-21T22:18:44.079763Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Checkout",
+        "canvasPosition": {
+          "x": -350.0,
+          "y": 250.0
+        },
+        "icon": {
+          "iconName": "UserFlow"
+        },
+        "healthObjective": 99.5,
+        "impact": "Standard",
+        "healthState": "Healthy",
+        "alerts": {
+          "unhealthy": {
+            "severity": "Sev1",
+            "description": "Customers can't complete their orders."
+          },
+          "degraded": {
+            "severity": "Sev2",
+            "description": "Checkout is slow or failing for some customers."
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/example-shop",
+      "name": "example-shop",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "lastModifiedAt": "2026-10-24T20:37:11.0363158Z"
+      },
+      "properties": {
+        "displayName": "example-shop",
+        "canvasPosition": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "impact": "Standard",
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/orders-api",
+      "name": "orders-api",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.0614589Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.1137708Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Orders API",
+        "canvasPosition": {
+          "x": -350.0,
+          "y": 500.0
+        },
+        "icon": {
+          "iconName": "SystemComponent"
+        },
+        "impact": "Standard",
+        "signalGroups": {
+          "azureLogAnalytics": {
+            "authenticationSetting": "model-identity",
+            "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+            "signals": [
+              {
+                "signalKind": "LogAnalyticsQuery",
+                "queryText": "print score = hash(strcat(\"orders-api\", tostring(bin(now(), 30m))), 1000)",
+                "timeGrain": "PT30M",
+                "valueColumnName": "score",
+                "displayName": "Simulated incidents",
+                "refreshInterval": "PT5M",
+                "dataUnit": "Count",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 975.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 993.0
+                  }
+                },
+                "name": "simulated-incidents",
+                "status": {
+                  "healthState": "Healthy",
+                  "value": 361.0,
+                  "reportedAt": "2026-11-23T16:54:23.0838809+00:00"
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/payments",
+      "name": "payments",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:15.8871336Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:15.9527254Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Payments",
+        "canvasPosition": {
+          "x": -700.0,
+          "y": 500.0
+        },
+        "icon": {
+          "iconName": "SystemComponent"
+        },
+        "impact": "Standard",
+        "signalGroups": {
+          "azureResource": {
+            "authenticationSetting": "model-identity",
+            "azureResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop-payments"
+          },
+          "external": {
+            "signals": [
+              {
+                "signalKind": "External",
+                "name": "nestedhealthmodel-00000000-0000-0000-0000-000000000004",
+                "status": {
+                  "healthState": "Unknown",
+                  "reportedAt": "2026-11-23T16:56:34.709853+00:00"
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Unknown"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/queue",
+      "name": "queue",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.0621426Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.1169629Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Order queue",
+        "canvasPosition": {
+          "x": -525.0,
+          "y": 750.0
+        },
+        "icon": {
+          "iconName": "Resource"
+        },
+        "impact": "Standard",
+        "signalGroups": {
+          "azureLogAnalytics": {
+            "authenticationSetting": "model-identity",
+            "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+            "signals": [
+              {
+                "signalKind": "LogAnalyticsQuery",
+                "queryText": "print score = hash(strcat(\"queue\", tostring(bin(now(), 30m))), 1000)",
+                "timeGrain": "PT30M",
+                "valueColumnName": "score",
+                "displayName": "Simulated incidents",
+                "refreshInterval": "PT5M",
+                "dataUnit": "Count",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 975.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 993.0
+                  }
+                },
+                "name": "simulated-incidents",
+                "status": {
+                  "healthState": "Healthy",
+                  "value": 345.0,
+                  "reportedAt": "2026-11-23T16:56:45.4175309+00:00"
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/reporting",
+      "name": "reporting",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.1032022Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-11-23T16:57:11.5411505Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Sales reporting",
+        "canvasPosition": {
+          "x": 350.0,
+          "y": 250.0
+        },
+        "icon": {
+          "iconName": "UserFlow"
+        },
+        "impact": "Limited",
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/search",
+      "name": "search",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.0590685Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-11-21T22:18:44.1885281Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Product search",
+        "canvasPosition": {
+          "x": 0.0,
+          "y": 250.0
+        },
+        "icon": {
+          "iconName": "UserFlow"
+        },
+        "healthObjective": 99.0,
+        "impact": "Standard",
+        "healthState": "Healthy",
+        "alerts": {
+          "unhealthy": {
+            "severity": "Sev2",
+            "description": "Customers can't search for products."
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/storage",
+      "name": "storage",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.14624Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-31T19:37:46.5944284Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Storage account",
+        "canvasPosition": {
+          "x": 0.0,
+          "y": 750.0
+        },
+        "icon": {
+          "iconName": "Resource"
+        },
+        "impact": "Standard",
+        "signalGroups": {
+          "azureResource": {
+            "authenticationSetting": "model-identity",
+            "azureResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Storage/storageAccounts/stexampleshop",
+            "azureResourceKind": "StorageV2",
+            "signals": [
+              {
+                "signalKind": "AzureResourceMetric",
+                "displayName": "Transactions (5 min)",
+                "dataUnit": "Count",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 100.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 500.0
+                  }
+                },
+                "name": "transactions",
+                "signalDefinitionName": "storage-transactions",
+                "status": {
+                  "healthState": "Unknown",
+                  "reportedAt": "2026-11-23T16:57:14.0748117+00:00"
+                }
+              }
+            ],
+            "resourceHealth": {
+              "enabled": "Enabled",
+              "signalName": "ResourceHealth-00000000-0000-0000-0000-000000000005",
+              "status": {
+                "healthState": "Healthy",
+                "reportedAt": "2026-11-23T16:52:45.5383266+00:00",
+                "additionalContext": "Not Applicable",
+                "availabilityState": "Available",
+                "category": "Not Applicable",
+                "summary": "There aren't any known Azure platform problems affecting this storage account.",
+                "reasonType": "",
+                "reasonChronicity": "Persistent",
+                "availabilityReportedTime": "2026-11-23T16:52:45.4421451+00:00"
+              }
+            }
+          },
+          "azureLogAnalytics": {
+            "authenticationSetting": "model-identity",
+            "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+            "signals": [
+              {
+                "signalKind": "LogAnalyticsQuery",
+                "displayName": "Failed blob reads (5 min)",
+                "dataUnit": "Count",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 5.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 20.0
+                  }
+                },
+                "name": "failed-reads",
+                "signalDefinitionName": "storage-failed-reads",
+                "status": {
+                  "healthState": "Healthy",
+                  "value": 0.0,
+                  "reportedAt": "2026-11-23T16:56:27.500301+00:00"
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/web",
+      "name": "web",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.1944026Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.3539308Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Web frontend",
+        "canvasPosition": {
+          "x": 0.0,
+          "y": 500.0
+        },
+        "icon": {
+          "iconName": "SystemComponent"
+        },
+        "impact": "Standard",
+        "signalGroups": {
+          "azureLogAnalytics": {
+            "authenticationSetting": "model-identity",
+            "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+            "signals": [
+              {
+                "signalKind": "LogAnalyticsQuery",
+                "queryText": "print score = hash(strcat(\"web\", tostring(bin(now(), 30m))), 1000)",
+                "timeGrain": "PT30M",
+                "valueColumnName": "score",
+                "displayName": "Simulated incidents",
+                "refreshInterval": "PT5M",
+                "dataUnit": "Count",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 975.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 993.0
+                  }
+                },
+                "name": "simulated-incidents",
+                "status": {
+                  "healthState": "Healthy",
+                  "value": 273.0,
+                  "reportedAt": "2026-11-23T16:56:28.3699086+00:00"
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Healthy"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": {
+    "datasource": {
+      "type": "azxmod-healthmodels-datasource",
+      "uid": "${ds}"
+    },
+    "description": "The model's entities and how their health rolls up. A click opens the entity's details. Needs the variables ds and model.",
+    "fieldConfig": {
+      "defaults": {},
+      "overrides": []
+    },
+    "links": [],
+    "options": {
+      "drawer": true,
+      "linkUrl": "/d/azxmod-healthmodels-model/health-model?${ds:queryparam}\u0026${model:queryparam}\u0026var-entity=${__entity}\u0026${__url_time_range}",
+      "nestedLinkUrl": "/d/azxmod-healthmodels-model/health-model?${ds:queryparam}\u0026var-model=${__model}\u0026${__url_time_range}"
+    },
+    "targets": [
+      {
+        "datasource": {
+          "type": "azxmod-healthmodels-datasource",
+          "uid": "${ds}"
+        },
+        "modelId": "${model}",
+        "queryType": "graph",
+        "refId": "A"
+      }
+    ],
+    "title": "Health model",
+    "transformations": [],
+    "type": "azxmod-healthmodels-panel"
+  },
+  "name": "Health model graph",
+  "uid": "azxmod-healthmodels-graph"
+}

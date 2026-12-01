@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../plugin/schemas/healthmodel-v1.json
+# A custom health model that nests an Azure Monitor health model, the test model example-shop, by its name (source: azure):
+# its root's state is the entity's, and its graph opens under the entity. Without that model in the Azure source (no
+# Azure login, another tenant) the entity is Unknown and Diagnostics says why. It has no owner, so it posts nothing.
+# Format: docs/reference/custom-model-fields.md.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: azure-nesting
+entities:
+  - name: azure-nesting
+    displayName: Shop with its Azure model
+    icon: SystemComponent
+  - name: tickets
+    displayName: Ticket queue
+    icon: Resource
+    signals:
+      - name: open
+        displayName: Open tickets
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query: { scenarioId: csv_metric_values, stringInput: "3,3,3" }
+        reducer: last
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 10 }
+          unhealthyRule: { operator: GreaterThan, threshold: 20 }
+  - name: azure-shop
+    displayName: Azure shop
+    icon: Cloud
+    nests: { source: azure, model: example-shop }
+relationships:
+  - { parent: azure-nesting, child: tickets }
+  - { parent: azure-nesting, child: azure-shop }

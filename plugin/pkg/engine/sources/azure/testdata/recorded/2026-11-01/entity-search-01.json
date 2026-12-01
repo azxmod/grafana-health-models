@@ -1,0 +1,33 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/search",
+  "name": "search",
+  "type": "Microsoft.CloudHealth/healthmodels/entities",
+  "systemData": {
+    "createdBy": "user@example.com",
+    "createdByType": "User",
+    "createdAt": "2026-10-24T20:37:30.0590685Z",
+    "lastModifiedBy": "user@example.com",
+    "lastModifiedByType": "User",
+    "lastModifiedAt": "2026-11-21T22:18:44.1885281Z"
+  },
+  "properties": {
+    "provisioningState": "Succeeded",
+    "displayName": "Product search",
+    "canvasPosition": {
+      "x": 0.0,
+      "y": 250.0
+    },
+    "icon": {
+      "iconName": "UserFlow"
+    },
+    "healthObjective": 99.0,
+    "impact": "Standard",
+    "healthState": "Healthy",
+    "alerts": {
+      "unhealthy": {
+        "severity": "Sev2",
+        "description": "Customers can't search for products."
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Enables the AzX Health Models app (its datasource and panel load with it). No secrets, no Azure, no Teams.
+apiVersion: 1
+
+apps:
+  - type: azxmod-healthmodels-app
+    org_id: 1
+    disabled: false
+    jsonData:
+      # The address the plugin calls Grafana at, inside the container
+      grafanaUrl: http://localhost:3000/
+      # The plugin's own database: a SQLite file in Grafana's data folder
+      database:
+        engine: sqlite
+        sqlitePath: /var/lib/grafana/healthmodels.db

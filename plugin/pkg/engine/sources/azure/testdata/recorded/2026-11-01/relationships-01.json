@@ -1,0 +1,256 @@
+{
+  "value": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/catalog-api-cache",
+      "name": "catalog-api-cache",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:31.202818Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:31.2654244Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "catalog-api",
+        "childEntityName": "cache"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/catalog-api-storage",
+      "name": "catalog-api-storage",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.7489581Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.8063878Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "catalog-api",
+        "childEntityName": "storage"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/checkout-orders-api",
+      "name": "checkout-orders-api",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:31.1720534Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:31.2552338Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "checkout",
+        "childEntityName": "orders-api"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/checkout-payments",
+      "name": "checkout-payments",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.7340271Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.8016151Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "checkout",
+        "childEntityName": "payments"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/checkout-web",
+      "name": "checkout-web",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.8270865Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.9192385Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "checkout",
+        "childEntityName": "web"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/orders-api-queue",
+      "name": "orders-api-queue",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:31.2020829Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:31.2661882Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "orders-api",
+        "childEntityName": "queue"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/orders-api-storage",
+      "name": "orders-api-storage",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.9297512Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:31.016422Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "orders-api",
+        "childEntityName": "storage"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/reporting-search",
+      "name": "reporting-search",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-11-02T17:58:03.4149727Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-11-02T17:58:03.6682065Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "reporting",
+        "childEntityName": "search"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/reporting-storage",
+      "name": "reporting-storage",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.7340672Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.8371529Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "reporting",
+        "childEntityName": "storage"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/root-checkout",
+      "name": "root-checkout",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:31.1931213Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:31.2645263Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "example-shop",
+        "childEntityName": "checkout"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/root-reporting",
+      "name": "root-reporting",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:31.2139116Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:31.2877591Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "example-shop",
+        "childEntityName": "reporting"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/root-search",
+      "name": "root-search",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.7399905Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.8467891Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "example-shop",
+        "childEntityName": "search"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/search-catalog-api",
+      "name": "search-catalog-api",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.7256805Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.838416Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "search",
+        "childEntityName": "catalog-api"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/relationships/search-web",
+      "name": "search-web",
+      "type": "Microsoft.CloudHealth/healthmodels/relationships",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:30.9433183Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:30.996266Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "parentEntityName": "search",
+        "childEntityName": "web"
+      }
+    }
+  ]
+}

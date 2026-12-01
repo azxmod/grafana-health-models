@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (gitignored). Use a new resource group that holds nothing else.
+resource_group_name  = "rg-<name>"
+storage_account_name = "st<globally-unique>"
+# location           = "northeurope"
+# model_name         = "example-shop"
+# manage_resource_group = false           # when the resource group exists already
+# model_tags         = { "environment" = "test" }
+# catalog_latency_ms = 3000   # Prometheus signal: 600 Degraded, 3000 Unhealthy

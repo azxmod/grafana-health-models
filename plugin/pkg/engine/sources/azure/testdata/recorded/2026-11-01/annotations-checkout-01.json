@@ -1,0 +1,14 @@
+{
+  "entityName": "checkout",
+  "annotations": [
+    {
+      "annotationId": "00000000-0000-0000-0000-000000000006",
+      "createdAt": "2026-10-25T15:46:47.3458169+00:00",
+      "annotationDetails": {
+        "kind": "deploy",
+        "version": "1.2.3"
+      },
+      "description": "Test note: deploy 1.2.3"
+    }
+  ]
+}

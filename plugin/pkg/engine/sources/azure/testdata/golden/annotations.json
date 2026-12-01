@@ -1,0 +1,13 @@
+[
+  {
+    "Time": "2026-10-25T15:46:47.3458169Z",
+    "TimeEnd": "0001-01-01T00:00:00Z",
+    "Entity": "checkout",
+    "Title": "Checkout",
+    "Text": "Test note: deploy 1.2.3",
+    "Tags": {
+      "kind": "deploy",
+      "version": "1.2.3"
+    }
+  }
+]

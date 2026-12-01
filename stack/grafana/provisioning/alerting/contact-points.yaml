@@ -1,0 +1,13 @@
+# Email (locally to Mailpit, see docker-compose.yml). No rule of the app uses it: point a rule at it with
+# notification_settings, or pick it as a team's contact point in the team's settings.
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: Email
+    receivers:
+      - uid: email-health-models
+        type: email
+        settings:
+          addresses: "${GRAFANA_ALERT_EMAILS}"
+          singleEmail: true
+        disableResolveMessage: false

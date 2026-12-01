@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../../plugin/schemas/healthmodel-v1.json
+# The nested demo set (stack/models/custom/nested/): a commitments model whose entities each nest the model of a user
+# flow, and models that nest other models whole or one entity of them, three levels deep. The data is the
+# simulated services in stack/models/demo/ (./scripts/test/custom-demo.sh set <service> degraded|unhealthy); the
+# services are named in each model's signals. Make `order-baskets` unhealthy and it rolls up through
+# order-services and the gateway to Checkout here.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: commitments
+entities:
+  - name: commitments
+    displayName: Commitments
+  - name: chat
+    displayName: Chat
+    icon: UserFlow
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    nests: { model: chat }
+  - name: partner-api
+    displayName: Partner API
+    icon: UserFlow
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    nests: { model: partner-api }
+  - name: product-search
+    displayName: Product search
+    icon: UserFlow
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    nests: { model: product-search }
+  - name: stock-lookup
+    displayName: Stock lookup
+    icon: UserFlow
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    nests: { model: stock-lookup }
+  - name: checkout
+    displayName: Checkout
+    icon: UserFlow
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    nests: { model: checkout }
+relationships:
+  - { parent: commitments, child: chat }
+  - { parent: commitments, child: partner-api }
+  - { parent: commitments, child: product-search }
+  - { parent: commitments, child: stock-lookup }
+  - { parent: commitments, child: checkout }

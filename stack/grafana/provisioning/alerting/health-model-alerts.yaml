@@ -1,0 +1,34 @@
+# The health model alerts are delivered by Grafana as our own Teams card.
+#
+# The alert rules are the app's (plugin/pkg/features/install rules.go): it creates them in its folder through Grafana's API,
+# locked (provisioned), with the datasource's checkInterval. This file only deletes what was provisioned before.
+#
+# Delivery: a webhook contact point calls the app, which posts our Adaptive Card with the health graph focused on the
+# alerted entity, one card per commitment (grouped by model and entity). The app makes that contact point itself, with
+# the app's own service account token (pkg/features/install webhook.go), so no password is in a file. The app draws the
+# graph image itself.
+apiVersion: 1
+
+# Removes the old rules, the "Microsoft Teams" contact point (Grafana's own Teams message) and the message templates.
+# The app's rules route themselves (notification_settings), so the default policy is enough.
+# Also removes "Microsoft Teams (card)", the contact point that signed in with the admin login.
+# "Enriched email" (removed in favor of the app's own email) is not deleted here: a team's enriched rule may still use
+# it, and Grafana refuses to start when a provisioned delete hits a contact point in use. Clear the team's contact point
+# in its settings (the rule goes with it), then delete the contact point in Alerting.
+deleteRules:
+  - orgId: 1
+    uid: azure-health-model-alerts
+  - orgId: 1
+    uid: azure-health-model-errors
+deleteContactPoints:
+  - orgId: 1
+    uid: teams-health-models
+  - orgId: 1
+    uid: teams-card-health-models
+deleteTemplates:
+  - orgId: 1
+    name: health-models
+  - orgId: 1
+    name: health-models-card
+  - orgId: 1
+    name: azxmod-enriched

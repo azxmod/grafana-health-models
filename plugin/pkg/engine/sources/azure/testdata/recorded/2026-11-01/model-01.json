@@ -1,0 +1,23 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop",
+  "name": "example-shop",
+  "type": "microsoft.cloudhealth/healthmodels",
+  "location": "northeurope",
+  "tags": {},
+  "systemData": {
+    "createdBy": "user@example.com",
+    "createdByType": "User",
+    "createdAt": "2026-10-24T20:37:09.5880728Z",
+    "lastModifiedBy": "user@example.com",
+    "lastModifiedByType": "User",
+    "lastModifiedAt": "2026-10-24T20:37:09.5880728Z"
+  },
+  "identity": {
+    "principalId": "00000000-0000-0000-0000-000000000003",
+    "tenantId": "00000000-0000-0000-0000-000000000002",
+    "type": "SystemAssigned"
+  },
+  "properties": {
+    "provisioningState": "Succeeded"
+  }
+}
