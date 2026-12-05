@@ -1,0 +1,254 @@
+# yaml-language-server: $schema=../../../plugin/schemas/healthmodel-v1.json
+# The custom example model: the Azure test model's "Online shop" (stack/models/azure/) on Prometheus, with the same shape:
+# three commitments (Checkout with a health objective, Sales reporting linked to Product search; scripts/dev/teams.sh sets the
+# owners: the Application team the model itself, the Platform team storage, queue and cache), a shared
+# child (Storage), a suppressed entity (Cache) and a Limited one (Sales reporting). Payments is a plain entity here
+# (a nested model in Azure).
+#
+# Its data is the simulated web shop in stack/models/demo/ (Prometheus "Custom demo Prometheus", uid
+# custom-demo-prometheus): ./scripts/test/custom-demo.sh set <service> degraded|unhealthy changes a service's metrics
+# within ~30 s. Each service's latency thresholds are 2.5x (Degraded) and 10x (Unhealthy) its healthy p95; error
+# rates are Degraded above 1 % and Unhealthy above 5 %.
+#
+# Format: docs/reference/custom-model-fields.md.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: online-shop
+entities:
+  - name: online-shop
+    displayName: Online shop
+
+  # Commitments
+  - name: checkout
+    displayName: Checkout
+    icon: UserFlow
+    healthObjective: 99.5
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals:
+      - name: error-rate
+        displayName: Checkout errors
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="checkout",code="500"}[1m])) / sum(rate(shop_requests_total{service="checkout"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: Checkout p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="checkout"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 625 }
+          unhealthyRule: { operator: GreaterThan, threshold: 2500 }
+  - name: search
+    displayName: Product search
+    icon: UserFlow
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals:
+      - name: error-rate
+        displayName: Search errors
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="search",code="500"}[1m])) / sum(rate(shop_requests_total{service="search"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: Search p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="search"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 375 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1500 }
+  - name: reporting
+    displayName: Sales reporting
+    icon: UserFlow
+    impact: Limited
+    healthObjective: 95
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals:
+      - name: p95-latency
+        displayName: Report p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="reporting"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT5M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1000 }
+          unhealthyRule: { operator: GreaterThan, threshold: 4000 }
+
+  # Services
+  - name: web
+    displayName: Web frontend
+    resourceType: Microsoft.Web/sites
+    signals:
+      - name: http-5xx-rate
+        displayName: HTTP 5xx rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="web",code="500"}[1m])) / sum(rate(shop_requests_total{service="web"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="web"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 200 }
+          unhealthyRule: { operator: GreaterThan, threshold: 800 }
+  - name: orders-api
+    displayName: Orders API
+    resourceType: Microsoft.Web/sites
+    dependencies: { aggregationType: WorstOf }
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="orders-api",code="500"}[1m])) / sum(rate(shop_requests_total{service="orders-api"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="orders-api"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 450 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1800 }
+  - name: catalog-api
+    displayName: Catalog API
+    resourceType: Microsoft.Web/sites
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="catalog-api",code="500"}[1m])) / sum(rate(shop_requests_total{service="catalog-api"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="catalog-api"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 300 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1200 }
+  - name: payments
+    displayName: Payments
+    icon: SystemComponent
+    dependencies: { aggregationType: WorstOf }
+  - name: payment-gateway
+    displayName: Payment gateway
+    icon: SystemComponent
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="payment-gateway",code="500"}[1m])) / sum(rate(shop_requests_total{service="payment-gateway"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+  - name: fraud-check
+    displayName: Fraud check
+    icon: SystemComponent
+    signals:
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="fraud-check"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 375 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1500 }
+
+  # Resources
+  - name: queue
+    displayName: Order queue
+    resourceType: Microsoft.ServiceBus/namespaces
+    alerts: { degraded: { severity: Sev3 }, unhealthy: { severity: Sev2 } }
+    signals:
+      - name: backlog
+        displayName: Backlog
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'max(shop_queue_messages{queue="orders"})' }
+        dataUnit: Count
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 500 }
+          unhealthyRule: { operator: GreaterThan, threshold: 2000 }
+  - name: storage
+    displayName: Storage account
+    resourceType: Microsoft.Storage/storageAccounts
+    signals:
+      - name: failed-requests
+        displayName: Failed requests
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="storage",code="500"}[1m])) / sum(rate(shop_requests_total{service="storage"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="storage"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 75 }
+          unhealthyRule: { operator: GreaterThan, threshold: 300 }
+  - name: cache
+    displayName: Cache
+    resourceType: Microsoft.Cache/redis
+    impact: Suppressed
+    signals:
+      - name: hit-rate
+        displayName: Hit rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'avg(shop_cache_hit_ratio{service="cache"})' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: LessThan, threshold: 80 }
+          unhealthyRule: { operator: LessThan, threshold: 50 }
+
+relationships:
+  - { parent: online-shop, child: checkout }
+  - { parent: online-shop, child: search }
+  - { parent: online-shop, child: reporting }
+  - { parent: reporting, child: search } # commitment -> commitment
+  - { parent: checkout, child: web }
+  - { parent: checkout, child: orders-api }
+  - { parent: checkout, child: payments }
+  - { parent: search, child: web }
+  - { parent: search, child: catalog-api }
+  - { parent: reporting, child: storage }
+  - { parent: orders-api, child: storage }
+  - { parent: orders-api, child: queue }
+  - { parent: catalog-api, child: storage } # storage is shared
+  - { parent: catalog-api, child: cache }
+  - { parent: payments, child: payment-gateway }
+  - { parent: payments, child: fraud-check }

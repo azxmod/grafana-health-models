@@ -1,0 +1,60 @@
+[
+  {
+    "Signal": "catalog-api/p95-latency",
+    "Query": {
+      "Kind": "promql",
+      "TimeGrain": "PT5M",
+      "ResourceID": "",
+      "Namespace": "",
+      "Metric": "",
+      "Aggregation": "",
+      "DimensionFilter": "",
+      "WorkspaceID": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Monitor/accounts/amw-example-shop",
+      "Query": "120 + 2880 * (hour() == bool 3) * (minute() \u003c bool 10) + 780 * (day_of_week() == bool 1) * (hour() == bool 14) * (minute() \u003c bool 30)",
+      "ValueColumn": ""
+    },
+    "Reason": "",
+    "Chart": {
+      "reads": true,
+      "info": "no Prometheus datasource for this workspace: add one in Connections with the workspace's query endpoint"
+    }
+  },
+  {
+    "Signal": "storage/transactions",
+    "Query": {
+      "Kind": "metric",
+      "TimeGrain": "PT5M",
+      "ResourceID": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Storage/storageAccounts/stexampleshop",
+      "Namespace": "Microsoft.Storage/storageAccounts",
+      "Metric": "Transactions",
+      "Aggregation": "Total",
+      "DimensionFilter": "",
+      "WorkspaceID": "",
+      "Query": "",
+      "ValueColumn": ""
+    },
+    "Reason": "",
+    "Chart": {
+      "reads": true
+    }
+  },
+  {
+    "Signal": "storage/failed-reads",
+    "Query": {
+      "Kind": "logs",
+      "TimeGrain": "PT5M",
+      "ResourceID": "",
+      "Namespace": "",
+      "Metric": "",
+      "Aggregation": "",
+      "DimensionFilter": "",
+      "WorkspaceID": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+      "Query": "StorageBlobLogs | where StatusCode == 404 | summarize failed = count()",
+      "ValueColumn": "failed"
+    },
+    "Reason": "",
+    "Chart": {
+      "reads": true
+    }
+  }
+]

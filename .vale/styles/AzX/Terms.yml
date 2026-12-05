@@ -1,0 +1,17 @@
+# The Terms table of the docs-style skill: the words on the right are the ones we use.
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap:
+  click: select
+  clicks: selects
+  clicking: selecting
+  picture: image
+  pictures: images
+  by hand: manually
+  SLO target: health objective
+  model tree: health model
+  health tree: health model
+  propagation logic: health rollup
+  key entity: commitment

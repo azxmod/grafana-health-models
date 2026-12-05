@@ -1,0 +1,11 @@
+[
+  ".value[].id",
+  ".value[].properties.provisioningState",
+  ".value[].systemData.createdAt",
+  ".value[].systemData.createdBy",
+  ".value[].systemData.createdByType",
+  ".value[].systemData.lastModifiedAt",
+  ".value[].systemData.lastModifiedBy",
+  ".value[].systemData.lastModifiedByType",
+  ".value[].type"
+]

@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../plugin/schemas/healthmodel-v1.json
+# A custom health model on Grafana's TestData datasource whose commitment goes Healthy, Degraded, Unhealthy and back,
+# 20 minutes in each state, by the clock (predictable_csv_wave is a function of the time, so every Grafana running it
+# is in the same state at the same minute). Its alerts fire and resolve every hour, so the Alerts History and the
+# timelines have regular rows without anything running. It has no owner, so it posts nothing. Format:
+# docs/reference/custom-model-fields.md.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: testdata-cycle
+entities:
+  - name: testdata-cycle
+    displayName: TestData cycle
+    icon: SystemComponent
+  - name: cycle
+    displayName: Cycling service
+    icon: UserFlow
+    healthObjective: 99
+    alerts: { degraded: { severity: Sev2 }, unhealthy: { severity: Sev1 } }
+    signals:
+      - name: value
+        displayName: Value
+        datasource: { type: grafana-testdata-datasource, uid: testdata }
+        query:
+          scenarioId: predictable_csv_wave
+          csvWave: [{ timeStep: 1200, valuesCSV: "10,70,95" }]
+        dataUnit: Percent
+        refreshInterval: PT1M
+        reducer: last
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 50 }
+          unhealthyRule: { operator: GreaterThan, threshold: 90 }
+relationships:
+  - { parent: testdata-cycle, child: cycle }

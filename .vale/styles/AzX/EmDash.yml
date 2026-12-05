@@ -1,0 +1,7 @@
+# The docs use no em dashes: a period, a comma or a colon instead.
+extends: existence
+message: "Use a period, a comma or a colon instead of an em dash."
+level: error
+nonword: true
+tokens:
+  - '—'

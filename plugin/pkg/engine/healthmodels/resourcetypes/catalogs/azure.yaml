@@ -1,0 +1,35 @@
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: ResourceTypes
+name: azure
+types:
+  - {type: Microsoft.Web/sites, name: App Service, icon: globe}
+  - {type: Microsoft.App/containerApps, name: Container app, icon: layer-group}
+  - {type: Microsoft.ContainerService/managedClusters, name: AKS cluster, icon: layer-group}
+  - {type: Microsoft.Compute/virtualMachines, name: Virtual machine, icon: monitor}
+  - {type: Microsoft.Compute/virtualMachineScaleSets, name: VM scale set, icon: monitor}
+  - {type: Microsoft.Storage/storageAccounts, name: Storage account, icon: database}
+  - {type: Microsoft.Sql/servers, name: SQL server, icon: database}
+  - {type: Microsoft.Sql/servers/databases, name: SQL database, icon: database}
+  - {type: Microsoft.DBforPostgreSQL/flexibleServers, name: PostgreSQL server, icon: database}
+  - {type: Microsoft.DBforMySQL/flexibleServers, name: MySQL server, icon: database}
+  - {type: Microsoft.DocumentDB/databaseAccounts, name: Cosmos DB, icon: database}
+  - {type: Microsoft.Cache/redis, name: Redis cache, icon: bolt}
+  - {type: Microsoft.Cache/redisEnterprise, name: Redis cache, icon: bolt}
+  - {type: Microsoft.ServiceBus/namespaces, name: Service Bus, icon: envelope}
+  - {type: Microsoft.EventHub/namespaces, name: Event Hubs, icon: envelope}
+  - {type: Microsoft.EventHub/namespaces/eventhubs, name: Event hub, icon: envelope}
+  - {type: Microsoft.EventGrid/topics, name: Event Grid topic, icon: envelope}
+  - {type: Microsoft.ApiManagement/service, name: API Management, icon: exchange-alt}
+  - {type: Microsoft.KeyVault/vaults, name: Key vault, icon: key-skeleton-alt}
+  - {type: Microsoft.Insights/components, name: Application Insights, icon: compass}
+  - {type: Microsoft.OperationalInsights/workspaces, name: Log Analytics workspace, icon: database}
+  - {type: Microsoft.Network/frontDoors, name: Front Door, icon: compass}
+  - {type: Microsoft.Cdn/profiles, name: Front Door, icon: compass}
+  - {type: Microsoft.Network/applicationGateways, name: Application gateway, icon: sitemap}
+  - {type: Microsoft.Network/loadBalancers, name: Load balancer, icon: sitemap}
+  - {type: Microsoft.ContainerRegistry/registries, name: Container registry, icon: cube}
+  - {type: Microsoft.Logic/workflows, name: Logic app, icon: bolt}
+  - {type: Microsoft.SignalRService/signalR, name: SignalR, icon: envelope}
+  - {type: Microsoft.Search/searchServices, name: AI Search, icon: compass}
+  - {type: Microsoft.CognitiveServices/accounts, name: AI services, icon: cube}
+  - {type: Microsoft.MachineLearningServices/workspaces, name: Machine learning workspace, icon: cube}

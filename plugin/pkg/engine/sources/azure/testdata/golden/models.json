@@ -1,0 +1,22 @@
+[
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop",
+    "name": "example-shop",
+    "tags": {},
+    "tenant": "00000000-0000-0000-0000-000000000002",
+    "scopeLabel": "Subscription",
+    "scope": "00000000-0000-0000-0000-000000000001",
+    "resourceGroup": "rg-test"
+  },
+  {
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop-payments",
+    "name": "example-shop-payments",
+    "tags": {
+      "azx-owner": "platform"
+    },
+    "tenant": "00000000-0000-0000-0000-000000000002",
+    "scopeLabel": "Subscription",
+    "scope": "00000000-0000-0000-0000-000000000001",
+    "resourceGroup": "rg-test"
+  }
+]

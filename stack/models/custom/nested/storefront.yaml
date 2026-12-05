@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=../../../../plugin/schemas/healthmodel-v1.json
+# The website and what it depends on. Journeys nest only its app service, so a slow mail queue stays out.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: storefront
+entities:
+  - name: storefront
+    displayName: Storefront
+  - name: website
+    displayName: Website
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="storefront-site",code="500"}[1m])) / sum(rate(shop_requests_total{service="storefront-site"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="storefront-site"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 250 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1000 }
+  - name: storefront-app
+    displayName: App service
+    resourceType: Microsoft.Web/sites
+    alerts: { degraded: { severity: Sev3 }, unhealthy: { severity: Sev2 } }
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="storefront-app",code="500"}[1m])) / sum(rate(shop_requests_total{service="storefront-app"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="storefront-app"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 225 }
+          unhealthyRule: { operator: GreaterThan, threshold: 900 }
+  - name: catalog-db
+    displayName: Catalog database
+    resourceType: Microsoft.Sql/servers
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="catalog-db",code="500"}[1m])) / sum(rate(shop_requests_total{service="catalog-db"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="catalog-db"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 62.5 }
+          unhealthyRule: { operator: GreaterThan, threshold: 250 }
+  - name: mail-queue
+    displayName: Mail queue
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="storefront-mail",code="500"}[1m])) / sum(rate(shop_requests_total{service="storefront-mail"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="storefront-mail"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 750 }
+          unhealthyRule: { operator: GreaterThan, threshold: 3000 }
+  - name: gateway
+    displayName: Gateway
+    nests: { model: gateway }
+relationships:
+  - { parent: storefront, child: website }
+  - { parent: website, child: storefront-app }
+  - { parent: website, child: catalog-db }
+  - { parent: website, child: mail-queue }
+  - { parent: storefront, child: gateway }

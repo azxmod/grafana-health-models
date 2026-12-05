@@ -1,0 +1,134 @@
+{
+  "value": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop-payments/entities/fraud",
+      "name": "fraud",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:12.3114912Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:12.3537265Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Fraud check",
+        "canvasPosition": {
+          "x": 175.0,
+          "y": 250.0
+        },
+        "icon": {
+          "iconName": "SystemComponent"
+        },
+        "impact": "Standard",
+        "signalGroups": {
+          "external": {
+            "signals": [
+              {
+                "signalKind": "External",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 800.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 3000.0
+                  }
+                },
+                "name": "p95-latency",
+                "status": {
+                  "healthState": "Healthy",
+                  "value": 150.0,
+                  "reportedAt": "2026-11-01T19:59:45.197284+00:00",
+                  "additionalContext": "Test report: 150 ms"
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop-payments/entities/gateway",
+      "name": "gateway",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-24T20:37:12.7027384Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:12.7598285Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "Payment gateway",
+        "canvasPosition": {
+          "x": -175.0,
+          "y": 250.0
+        },
+        "icon": {
+          "iconName": "SystemComponent"
+        },
+        "impact": "Standard",
+        "signalGroups": {
+          "external": {
+            "signals": [
+              {
+                "signalKind": "External",
+                "evaluationRules": {
+                  "degradedRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 1.0
+                  },
+                  "unhealthyRule": {
+                    "operator": "GreaterThan",
+                    "threshold": 5.0
+                  }
+                },
+                "name": "error-rate",
+                "status": {
+                  "healthState": "Healthy",
+                  "value": 0.1,
+                  "reportedAt": "2026-11-01T19:59:41.2173052+00:00",
+                  "additionalContext": "Test report: 0.1 %"
+                }
+              }
+            ]
+          }
+        },
+        "healthState": "Healthy"
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop-payments/entities/example-shop-payments",
+      "name": "example-shop-payments",
+      "type": "Microsoft.CloudHealth/healthmodels/entities",
+      "systemData": {
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-24T20:37:12.487827Z"
+      },
+      "properties": {
+        "provisioningState": "Succeeded",
+        "displayName": "example-shop-payments",
+        "canvasPosition": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "impact": "Standard",
+        "healthState": "Healthy",
+        "alerts": {
+          "unhealthy": {
+            "severity": "Sev2",
+            "description": "Payments are failing."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "root-fraud",
+    "properties": {
+      "parentEntityName": "example-shop-payments",
+      "childEntityName": "fraud"
+    }
+  },
+  {
+    "name": "root-gateway",
+    "properties": {
+      "parentEntityName": "example-shop-payments",
+      "childEntityName": "gateway"
+    }
+  }
+]

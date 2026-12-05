@@ -1,0 +1,24 @@
+# US English spelling, as Grafana and the Microsoft Writing Style Guide use.
+extends: substitution
+message: "Use the US spelling '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap:
+  colour: color
+  colours: colors
+  favourite: favorite
+  favourites: favorites
+  catalogue: catalog
+  catalogues: catalogs
+  organisation: organization
+  organisations: organizations
+  behaviour: behavior
+  centre: center
+  analyse: analyze
+  licence: license
+  cancelled: canceled
+  initialise: initialize
+  customise: customize
+  prioritise: prioritize
+  synchronise: synchronize
+  recognise: recognize

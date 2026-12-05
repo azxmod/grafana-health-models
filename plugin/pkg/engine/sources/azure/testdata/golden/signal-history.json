@@ -1,0 +1,49 @@
+{
+  "byState": {
+    "Degraded": 30,
+    "Healthy": 798,
+    "Unhealthy": 10
+  },
+  "first": [
+    {
+      "occurredAt": "2026-11-23T02:57:53.1997357Z",
+      "healthState": "Healthy",
+      "value": 120
+    },
+    {
+      "occurredAt": "2026-11-23T02:58:53.2904855Z",
+      "healthState": "Healthy",
+      "value": 120
+    },
+    {
+      "occurredAt": "2026-11-23T02:59:53.3937619Z",
+      "healthState": "Healthy",
+      "value": 120
+    }
+  ],
+  "last": [
+    {
+      "occurredAt": "2026-11-23T16:54:58.2551216Z",
+      "healthState": "Healthy",
+      "value": 120
+    },
+    {
+      "occurredAt": "2026-11-23T16:55:58.3339382Z",
+      "healthState": "Healthy",
+      "value": 120
+    },
+    {
+      "occurredAt": "2026-11-23T16:56:58.4565024Z",
+      "healthState": "Healthy",
+      "value": 120
+    }
+  ],
+  "points": 838,
+  "stats": {
+    "Windows": 2,
+    "CacheHits": 0,
+    "Pages": 3,
+    "Truncated": false,
+    "FirstPoint": "2026-11-23T02:57:53.1997357Z"
+  }
+}

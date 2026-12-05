@@ -1,0 +1,24 @@
+{
+  "count": 2,
+  "data": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop",
+      "name": "example-shop",
+      "subscriptionId": "00000000-0000-0000-0000-000000000001",
+      "tags": {},
+      "tenantId": "00000000-0000-0000-0000-000000000002"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop-payments",
+      "name": "example-shop-payments",
+      "subscriptionId": "00000000-0000-0000-0000-000000000001",
+      "tags": {
+        "azx-owner": "platform"
+      },
+      "tenantId": "00000000-0000-0000-0000-000000000002"
+    }
+  ],
+  "facets": [],
+  "resultTruncated": "false",
+  "totalRecords": 2
+}

@@ -1,0 +1,22 @@
+[
+  ".value[].id",
+  ".value[].properties.canvasPosition.x",
+  ".value[].properties.canvasPosition.y",
+  ".value[].properties.provisioningState",
+  ".value[].properties.signalGroups.azureLogAnalytics.authenticationSetting",
+  ".value[].properties.signalGroups.azureMonitorWorkspace.authenticationSetting",
+  ".value[].properties.signalGroups.azureResource.authenticationSetting",
+  ".value[].properties.signalGroups.azureResource.azureResourceKind",
+  ".value[].properties.signalGroups.azureResource.resourceHealth.status.additionalContext",
+  ".value[].properties.signalGroups.azureResource.resourceHealth.status.availabilityReportedTime",
+  ".value[].properties.signalGroups.azureResource.resourceHealth.status.category",
+  ".value[].properties.signalGroups.azureResource.resourceHealth.status.reasonChronicity",
+  ".value[].properties.signalGroups.azureResource.resourceHealth.status.reasonType",
+  ".value[].systemData.createdAt",
+  ".value[].systemData.createdBy",
+  ".value[].systemData.createdByType",
+  ".value[].systemData.lastModifiedAt",
+  ".value[].systemData.lastModifiedBy",
+  ".value[].systemData.lastModifiedByType",
+  ".value[].type"
+]

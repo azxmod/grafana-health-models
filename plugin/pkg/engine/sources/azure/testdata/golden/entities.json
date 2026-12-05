@@ -1,0 +1,556 @@
+[
+  {
+    "name": "cache",
+    "properties": {
+      "displayName": "Cache",
+      "healthState": "Healthy",
+      "impact": "Suppressed",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "Resource"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": {
+          "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+          "signals": [
+            {
+              "name": "simulated-incidents",
+              "displayName": "Simulated incidents",
+              "signalKind": "LogAnalyticsQuery",
+              "dataUnit": "Count",
+              "status": {
+                "healthState": "Healthy",
+                "value": 92,
+                "reportedAt": "2026-11-23T16:57:03.1891809Z",
+                "error": "",
+                "additionalContext": ""
+              },
+              "evaluationRules": {
+                "degradedRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 975,
+                  "sensitivity": ""
+                },
+                "unhealthyRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 993,
+                  "sensitivity": ""
+                }
+              },
+              "signalDefinitionName": "",
+              "queryText": "print score = hash(strcat(\"cache\", tostring(bin(now(), 30m))), 1000)",
+              "valueColumnName": "score",
+              "timeGrain": "PT30M",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": "PT5M"
+            }
+          ]
+        },
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "catalog-api",
+    "properties": {
+      "displayName": "Catalog API",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "SystemComponent"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": null,
+        "azureMonitorWorkspace": {
+          "azureMonitorWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Monitor/accounts/amw-example-shop",
+          "signals": [
+            {
+              "name": "p95-latency",
+              "displayName": "p95 latency",
+              "signalKind": "PrometheusMetricsQuery",
+              "dataUnit": "MilliSeconds",
+              "status": {
+                "healthState": "Healthy",
+                "value": 120,
+                "reportedAt": "2026-11-23T16:56:58.4565024Z",
+                "error": "",
+                "additionalContext": ""
+              },
+              "evaluationRules": {
+                "degradedRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 500,
+                  "sensitivity": ""
+                },
+                "unhealthyRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 2000,
+                  "sensitivity": ""
+                }
+              },
+              "signalDefinitionName": "catalog-p95-latency",
+              "queryText": "",
+              "valueColumnName": "",
+              "timeGrain": "",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": ""
+            }
+          ]
+        },
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "checkout",
+    "properties": {
+      "displayName": "Checkout",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": 99.5,
+      "icon": {
+        "iconName": "UserFlow"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": null,
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": {
+        "degraded": {
+          "severity": "Sev2",
+          "description": "Checkout is slow or failing for some customers."
+        },
+        "unhealthy": {
+          "severity": "Sev1",
+          "description": "Customers can't complete their orders."
+        }
+      }
+    }
+  },
+  {
+    "name": "example-shop",
+    "properties": {
+      "displayName": "example-shop",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": null,
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": null,
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "orders-api",
+    "properties": {
+      "displayName": "Orders API",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "SystemComponent"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": {
+          "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+          "signals": [
+            {
+              "name": "simulated-incidents",
+              "displayName": "Simulated incidents",
+              "signalKind": "LogAnalyticsQuery",
+              "dataUnit": "Count",
+              "status": {
+                "healthState": "Healthy",
+                "value": 361,
+                "reportedAt": "2026-11-23T16:54:23.0838809Z",
+                "error": "",
+                "additionalContext": ""
+              },
+              "evaluationRules": {
+                "degradedRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 975,
+                  "sensitivity": ""
+                },
+                "unhealthyRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 993,
+                  "sensitivity": ""
+                }
+              },
+              "signalDefinitionName": "",
+              "queryText": "print score = hash(strcat(\"orders-api\", tostring(bin(now(), 30m))), 1000)",
+              "valueColumnName": "score",
+              "timeGrain": "PT30M",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": "PT5M"
+            }
+          ]
+        },
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "payments",
+    "properties": {
+      "displayName": "Payments",
+      "healthState": "Unknown",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "SystemComponent"
+      },
+      "signalGroups": {
+        "azureResource": {
+          "azureResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop-payments",
+          "signals": null,
+          "resourceHealth": null
+        },
+        "azureLogAnalytics": null,
+        "azureMonitorWorkspace": null,
+        "external": {
+          "signals": [
+            {
+              "name": "nestedhealthmodel-00000000-0000-0000-0000-000000000004",
+              "displayName": "",
+              "signalKind": "External",
+              "dataUnit": "",
+              "status": {
+                "healthState": "Unknown",
+                "value": null,
+                "reportedAt": "2026-11-23T16:56:34.709853Z",
+                "error": "",
+                "additionalContext": ""
+              },
+              "evaluationRules": {
+                "degradedRule": null,
+                "unhealthyRule": null
+              },
+              "signalDefinitionName": "",
+              "queryText": "",
+              "valueColumnName": "",
+              "timeGrain": "",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": ""
+            }
+          ]
+        },
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "queue",
+    "properties": {
+      "displayName": "Order queue",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "Resource"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": {
+          "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+          "signals": [
+            {
+              "name": "simulated-incidents",
+              "displayName": "Simulated incidents",
+              "signalKind": "LogAnalyticsQuery",
+              "dataUnit": "Count",
+              "status": {
+                "healthState": "Healthy",
+                "value": 345,
+                "reportedAt": "2026-11-23T16:56:45.4175309Z",
+                "error": "",
+                "additionalContext": ""
+              },
+              "evaluationRules": {
+                "degradedRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 975,
+                  "sensitivity": ""
+                },
+                "unhealthyRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 993,
+                  "sensitivity": ""
+                }
+              },
+              "signalDefinitionName": "",
+              "queryText": "print score = hash(strcat(\"queue\", tostring(bin(now(), 30m))), 1000)",
+              "valueColumnName": "score",
+              "timeGrain": "PT30M",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": "PT5M"
+            }
+          ]
+        },
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "reporting",
+    "properties": {
+      "displayName": "Sales reporting",
+      "healthState": "Healthy",
+      "impact": "Limited",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "UserFlow"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": null,
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "search",
+    "properties": {
+      "displayName": "Product search",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": 99,
+      "icon": {
+        "iconName": "UserFlow"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": null,
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": {
+        "degraded": null,
+        "unhealthy": {
+          "severity": "Sev2",
+          "description": "Customers can't search for products."
+        }
+      }
+    }
+  },
+  {
+    "name": "storage",
+    "properties": {
+      "displayName": "Storage account",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "Resource"
+      },
+      "signalGroups": {
+        "azureResource": {
+          "azureResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Storage/storageAccounts/stexampleshop",
+          "signals": [
+            {
+              "name": "transactions",
+              "displayName": "Transactions (5 min)",
+              "signalKind": "AzureResourceMetric",
+              "dataUnit": "Count",
+              "status": {
+                "healthState": "Unknown",
+                "value": null,
+                "reportedAt": "2026-11-23T16:57:14.0748117Z",
+                "error": "",
+                "additionalContext": ""
+              },
+              "evaluationRules": {
+                "degradedRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 100,
+                  "sensitivity": ""
+                },
+                "unhealthyRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 500,
+                  "sensitivity": ""
+                }
+              },
+              "signalDefinitionName": "storage-transactions",
+              "queryText": "",
+              "valueColumnName": "",
+              "timeGrain": "",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": ""
+            }
+          ],
+          "resourceHealth": {
+            "enabled": "Enabled",
+            "signalName": "ResourceHealth-00000000-0000-0000-0000-000000000005",
+            "status": {
+              "healthState": "Healthy",
+              "reportedAt": "2026-11-23T16:52:45.5383266Z",
+              "availabilityState": "Available",
+              "summary": "There aren't any known Azure platform problems affecting this storage account.",
+              "error": ""
+            }
+          }
+        },
+        "azureLogAnalytics": {
+          "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+          "signals": [
+            {
+              "name": "failed-reads",
+              "displayName": "Failed blob reads (5 min)",
+              "signalKind": "LogAnalyticsQuery",
+              "dataUnit": "Count",
+              "status": {
+                "healthState": "Healthy",
+                "value": 0,
+                "reportedAt": "2026-11-23T16:56:27.500301Z",
+                "error": "",
+                "additionalContext": ""
+              },
+              "evaluationRules": {
+                "degradedRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 5,
+                  "sensitivity": ""
+                },
+                "unhealthyRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 20,
+                  "sensitivity": ""
+                }
+              },
+              "signalDefinitionName": "storage-failed-reads",
+              "queryText": "",
+              "valueColumnName": "",
+              "timeGrain": "",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": ""
+            }
+          ]
+        },
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  },
+  {
+    "name": "web",
+    "properties": {
+      "displayName": "Web frontend",
+      "healthState": "Healthy",
+      "impact": "Standard",
+      "healthObjective": null,
+      "icon": {
+        "iconName": "SystemComponent"
+      },
+      "signalGroups": {
+        "azureResource": null,
+        "azureLogAnalytics": {
+          "logAnalyticsWorkspaceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.OperationalInsights/workspaces/log-example-shop",
+          "signals": [
+            {
+              "name": "simulated-incidents",
+              "displayName": "Simulated incidents",
+              "signalKind": "LogAnalyticsQuery",
+              "dataUnit": "Count",
+              "status": {
+                "healthState": "Healthy",
+                "value": 273,
+                "reportedAt": "2026-11-23T16:56:28.3699086Z",
+                "error": "",
+                "additionalContext": ""
+              },
+              "evaluationRules": {
+                "degradedRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 975,
+                  "sensitivity": ""
+                },
+                "unhealthyRule": {
+                  "operator": "GreaterThan",
+                  "threshold": 993,
+                  "sensitivity": ""
+                }
+              },
+              "signalDefinitionName": "",
+              "queryText": "print score = hash(strcat(\"web\", tostring(bin(now(), 30m))), 1000)",
+              "valueColumnName": "score",
+              "timeGrain": "PT30M",
+              "metricNamespace": "",
+              "metricName": "",
+              "aggregationType": "",
+              "dimensionFilter": "",
+              "refreshInterval": "PT5M"
+            }
+          ]
+        },
+        "azureMonitorWorkspace": null,
+        "external": null,
+        "dependencies": null
+      },
+      "tags": null,
+      "alerts": null
+    }
+  }
+]

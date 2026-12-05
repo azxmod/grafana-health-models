@@ -1,0 +1,1226 @@
+{
+  "components": {
+    "schemas": {
+      "Conflict": {
+        "properties": {
+          "conflict": {
+            "properties": {
+              "current": {
+                "type": "object"
+              },
+              "lastChange": {
+                "type": "object"
+              },
+              "rev": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Error": {
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object"
+      },
+      "HealthModel": {
+        "properties": {
+          "apiVersion": {
+            "type": "string",
+            "const": "healthmodels.azxmod.github.io/v1",
+            "description": "The version of the file format. Always healthmodels.azxmod.github.io/v1."
+          },
+          "kind": {
+            "type": "string",
+            "const": "HealthModel",
+            "description": "Always HealthModel."
+          },
+          "name": {
+            "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9_-]{0,62}[a-zA-Z0-9])?$",
+            "description": "The model's name. The model's ID is custom/\u003cname\u003e. The root entity has the same name. Letters, digits, '-' and '_', at most 64. It starts and ends with a letter or a digit.",
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            },
+            "description": "The model's tags, as on an Azure model resource. The plugin shows them and reads none.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "tenant": {
+            "description": "The tenant, AWS account or Google Cloud project this model belongs to: a key you choose, or an Azure tenant ID to join that tenant. The Tenants tab in Settings names each key. Models without one are in Default.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "entities": {
+            "items": {
+              "properties": {
+                "name": {
+                  "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9_-]{0,62}[a-zA-Z0-9])?$",
+                  "description": "The entity's name, unique in the model. The same characters as the model's name.",
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                },
+                "displayName": {
+                  "description": "The name the views show. Default: the name.",
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "icon": {
+                  "description": "An icon name, as in the Azure portal's health models. The graph draws the listed ones. Other names get the default icon. With a resourceType, the icon you name here is the one drawn.",
+                  "examples": [
+                    "Resource",
+                    "UserFlow",
+                    "SystemComponent",
+                    "Database",
+                    "SQLDatabase"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "resourceType": {
+                  "description": "A resource type from the resource type catalogs (Azure, AWS, GCP or Custom, on the Settings \u003e Resource types page). The cards show the type's name and icon. A type no catalog has shows its last part as words, with the default icon.",
+                  "examples": [
+                    "Microsoft.Sql/servers",
+                    "AWS::S3::Bucket",
+                    "storage.googleapis.com/Bucket"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "impact": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "Standard",
+                        "Limited",
+                        "Suppressed"
+                      ],
+                      "markdownEnumDescriptions": [
+                        "The entity's state counts in full in its parents' roll-up.",
+                        "The parents see the entity's Degraded as Healthy and its Unhealthy as Degraded.",
+                        "The entity's state doesn't count in its parents' roll-up."
+                      ]
+                    }
+                  ],
+                  "description": "How much the entity's state counts in its parents' health rollup. Default: Standard.",
+                  "default": "Standard"
+                },
+                "healthObjective": {
+                  "maximum": 100,
+                  "exclusiveMinimum": 0,
+                  "description": "The percentage of time the entity should be Healthy, above 0 and at most 100. The Commitments table compares it with what the entity achieved.",
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "tags": {
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "propertyNames": {
+                    "pattern": "\\S"
+                  },
+                  "description": "The entity's tags. The plugin shows them and reads none.",
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "alerts": {
+                  "properties": {
+                    "degraded": {
+                      "properties": {
+                        "severity": {
+                          "type": "string",
+                          "enum": [
+                            "Sev0",
+                            "Sev1",
+                            "Sev2",
+                            "Sev3",
+                            "Sev4"
+                          ],
+                          "description": "The alert's severity, Sev0 (most severe) to Sev4. Shown on the card.",
+                          "markdownEnumDescriptions": [
+                            "Critical.",
+                            "Error.",
+                            "Warning.",
+                            "Informational.",
+                            "Verbose."
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "severity"
+                      ],
+                      "description": "The alert when the entity is Degraded. Leave it out for no alert in that state.",
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "unhealthy": {
+                      "properties": {
+                        "severity": {
+                          "type": "string",
+                          "enum": [
+                            "Sev0",
+                            "Sev1",
+                            "Sev2",
+                            "Sev3",
+                            "Sev4"
+                          ],
+                          "description": "The alert's severity, Sev0 (most severe) to Sev4. Shown on the card.",
+                          "markdownEnumDescriptions": [
+                            "Critical.",
+                            "Error.",
+                            "Warning.",
+                            "Informational.",
+                            "Verbose."
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "severity"
+                      ],
+                      "description": "The alert when the entity is Unhealthy. Leave it out for no alert in that state.",
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The alerts the entity raises, as in an Azure Monitor health model. Only an entity with alerts alerts: a card for the entity's team when it is in the state, with the severity you set. Without it the entity never alerts, however its state rolls up. A failure below reaches a parent only as its impact lets it.",
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "nests": {
+                  "properties": {
+                    "source": {
+                      "description": "The key of the source of a model that is not a custom one, such as azure. The entity takes its state from that model's root, read from the source's last poll; the model's graph opens under the entity. A model that can't be found or read makes the entity Unknown, and Diagnostics says why. Default: custom.",
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "model": {
+                      "description": "The name of the model nested in the entity, as in its file's name field. With source: its name in that source (an Azure Monitor health model's name).",
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "modelId": {
+                      "description": "With source: the model's ID in that source, instead of model, for a name more than one model has.",
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "entity": {
+                      "description": "The entity of that custom model that the entity takes its state from. Default: the model's root. Not with source.",
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Makes the entity stand for another custom model. Its state is that model's root's, or the named entity's, as one more signal beside its own signals and children. A model that isn't loaded makes it Unknown. Models that nest each other in a ring are refused.",
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "dependencies": {
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "aggregationType": {
+                            "enum": [
+                              "WorstOf",
+                              "BestOf"
+                            ]
+                          }
+                        },
+                        "type": "object",
+                        "required": [
+                          "aggregationType"
+                        ]
+                      },
+                      "then": {
+                        "not": {
+                          "anyOf": [
+                            {
+                              "properties": {
+                                "degradedThreshold": {
+                                  "not": {
+                                    "type": "null"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "degradedThreshold"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "unhealthyThreshold": {
+                                  "not": {
+                                    "type": "null"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "unhealthyThreshold"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "unit": {
+                                  "not": {
+                                    "type": "null"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "unit"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "aggregationType": {
+                            "enum": [
+                              "MinHealthy",
+                              "MaxNotHealthy"
+                            ]
+                          }
+                        },
+                        "type": "object",
+                        "required": [
+                          "aggregationType"
+                        ]
+                      },
+                      "then": {
+                        "allOf": [
+                          {
+                            "properties": {
+                              "unit": {
+                                "not": {
+                                  "type": "null"
+                                }
+                              }
+                            },
+                            "required": [
+                              "unit"
+                            ]
+                          }
+                        ],
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "degradedThreshold": {
+                                "not": {
+                                  "type": "null"
+                                }
+                              }
+                            },
+                            "required": [
+                              "degradedThreshold"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "unhealthyThreshold": {
+                                "not": {
+                                  "type": "null"
+                                }
+                              }
+                            },
+                            "required": [
+                              "unhealthyThreshold"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "unit": {
+                            "const": "Percentage"
+                          }
+                        },
+                        "type": "object",
+                        "required": [
+                          "unit"
+                        ]
+                      },
+                      "then": {
+                        "properties": {
+                          "degradedThreshold": {
+                            "maximum": 100
+                          },
+                          "unhealthyThreshold": {
+                            "maximum": 100
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "properties": {
+                    "aggregationType": {
+                      "type": "string",
+                      "enum": [
+                        "WorstOf",
+                        "BestOf",
+                        "MinHealthy",
+                        "MaxNotHealthy"
+                      ],
+                      "description": "The roll-up rule. WorstOf and BestOf take the worst or best child state. MinHealthy and MaxNotHealthy count children against thresholds. They need unit and at least one threshold.",
+                      "markdownEnumDescriptions": [
+                        "The worst child state.",
+                        "The best child state.",
+                        "Degraded or Unhealthy when too few children are healthy.",
+                        "Degraded or Unhealthy when too many children aren't healthy."
+                      ]
+                    },
+                    "degradedThreshold": {
+                      "minimum": 0,
+                      "description": "When the entity becomes Degraded. MinHealthy: when the healthy children fall to this number. MaxNotHealthy: when the children that aren't healthy reach it. At least 0. With Percentage, at most 100.",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "unhealthyThreshold": {
+                      "minimum": 0,
+                      "description": "When the entity becomes Unhealthy, like degradedThreshold. MinHealthy: at most degradedThreshold. MaxNotHealthy: at least degradedThreshold. At least 0. With Percentage, at most 100.",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "unit": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "Absolute",
+                            "Percentage"
+                          ],
+                          "markdownEnumDescriptions": [
+                            "The thresholds are a number of children.",
+                            "The thresholds are a percentage of the children, 0 to 100."
+                          ]
+                        }
+                      ],
+                      "description": "What the thresholds count: children or a percentage of them. Required for MinHealthy and MaxNotHealthy."
+                    },
+                    "ignoreUnknown": {
+                      "description": "Leave children in the Unknown state out of the roll-up. Default: true, as in Azure.",
+                      "default": true,
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "aggregationType"
+                  ],
+                  "description": "How the entity's state rolls up from its children. Default: WorstOf.",
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "signals": {
+                  "items": {
+                    "properties": {
+                      "name": {
+                        "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9_-]{0,62}[a-zA-Z0-9])?$",
+                        "description": "The signal's name, unique in the entity. The same characters as the model's name.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      "displayName": {
+                        "description": "The name the views show. Default: the name.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "datasource": {
+                        "properties": {
+                          "type": {
+                            "description": "The datasource's plugin type, for example prometheus.",
+                            "type": [
+                              "string",
+                              "number",
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "uid": {
+                            "pattern": "\\S",
+                            "description": "The datasource's UID.",
+                            "type": [
+                              "string",
+                              "number",
+                              "boolean"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "uid"
+                        ],
+                        "description": "The Grafana datasource to query, as in a panel's query. It isn't checked when the file loads. A datasource the evaluator can't query shows as the signal's error."
+                      },
+                      "query": {
+                        "type": "object",
+                        "minProperties": 1,
+                        "description": "The query, in the datasource's own format, as in a panel's query. For Prometheus that's expr. It's sent as it is."
+                      },
+                      "reducer": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "string",
+                            "enum": [
+                              "last",
+                              "mean",
+                              "min",
+                              "max",
+                              "sum"
+                            ],
+                            "markdownEnumDescriptions": [
+                              "The last point of the first series.",
+                              "The mean of the first series.",
+                              "The smallest value of the first series.",
+                              "The largest value of the first series.",
+                              "The sum of the first series."
+                            ]
+                          }
+                        ],
+                        "description": "How the first series of the result becomes one value. Default: last.",
+                        "default": "last"
+                      },
+                      "dataUnit": {
+                        "description": "The value's unit, as in Azure: Percent, MilliSeconds, Count and so on. Shown next to the value.",
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "refreshInterval": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "PT1M",
+                              "PT5M",
+                              "PT10M",
+                              "PT15M",
+                              "PT30M",
+                              "PT1H",
+                              "PT2H"
+                            ],
+                            "markdownEnumDescriptions": [
+                              "One minute.",
+                              "Five minutes.",
+                              "Ten minutes.",
+                              "Fifteen minutes.",
+                              "Thirty minutes.",
+                              "One hour.",
+                              "Two hours."
+                            ]
+                          },
+                          {
+                            "not": {
+                              "pattern": "T$"
+                            },
+                            "type": "string",
+                            "minLength": 3,
+                            "pattern": "^P(?:\\d+D)?(?:T(?:\\d+H)?(?:\\d+M)?(?:\\d+S)?)?$",
+                            "description": "Any ISO 8601 duration of at least 10 seconds."
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "How often the query runs. An ISO 8601 duration of at least 10 seconds, such as PT30S or PT5M. Without it the app plugin's Evaluate signals every setting applies, 1 minute by default."
+                      },
+                      "evaluationRules": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "degradedRule"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "unhealthyRule"
+                            ]
+                          }
+                        ],
+                        "properties": {
+                          "degradedRule": {
+                            "properties": {
+                              "operator": {
+                                "type": "string",
+                                "enum": [
+                                  "GreaterThan",
+                                  "LessThan",
+                                  "LessThanOrEqual",
+                                  "GreaterThanOrEqual",
+                                  "Equal",
+                                  "NotEqual"
+                                ],
+                                "description": "How the value is compared with the threshold.",
+                                "markdownEnumDescriptions": [
+                                  "Greater than the threshold.",
+                                  "Less than the threshold.",
+                                  "Less than or equal to the threshold.",
+                                  "Greater than or equal to the threshold.",
+                                  "Equal to the threshold.",
+                                  "Not equal to the threshold."
+                                ]
+                              },
+                              "threshold": {
+                                "type": "number",
+                                "description": "The fixed value to compare with."
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "operator",
+                              "threshold"
+                            ],
+                            "description": "The signal is Degraded when its value compares to the threshold this way.",
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "unhealthyRule": {
+                            "properties": {
+                              "operator": {
+                                "type": "string",
+                                "enum": [
+                                  "GreaterThan",
+                                  "LessThan",
+                                  "LessThanOrEqual",
+                                  "GreaterThanOrEqual",
+                                  "Equal",
+                                  "NotEqual"
+                                ],
+                                "description": "How the value is compared with the threshold.",
+                                "markdownEnumDescriptions": [
+                                  "Greater than the threshold.",
+                                  "Less than the threshold.",
+                                  "Less than or equal to the threshold.",
+                                  "Greater than or equal to the threshold.",
+                                  "Equal to the threshold.",
+                                  "Not equal to the threshold."
+                                ]
+                              },
+                              "threshold": {
+                                "type": "number",
+                                "description": "The fixed value to compare with."
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "operator",
+                              "threshold"
+                            ],
+                            "description": "The signal is Unhealthy when its value compares to the threshold this way. It wins over degradedRule.",
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "type": "object",
+                        "description": "When the signal is Degraded or Unhealthy. Give a degradedRule, an unhealthyRule or both. The signal is Healthy when no rule holds."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "datasource",
+                      "query",
+                      "evaluationRules"
+                    ]
+                  },
+                  "description": "The entity's signals. Each one is a query on a Grafana datasource.",
+                  "type": [
+                    "array",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "name"
+              ]
+            },
+            "type": "array",
+            "minItems": 1,
+            "description": "The model's entities. At least the root entity, which has the model's name. Every other entity needs a parent in relationships."
+          },
+          "relationships": {
+            "items": {
+              "properties": {
+                "parent": {
+                  "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9_-]{0,62}[a-zA-Z0-9])?$",
+                  "description": "The parent entity's name.",
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                },
+                "child": {
+                  "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9_-]{0,62}[a-zA-Z0-9])?$",
+                  "description": "The child entity's name.",
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "parent",
+                "child"
+              ]
+            },
+            "description": "Links from a parent entity to a child entity. No duplicates and no cycles. The root entity is never a child, and every entity is under the root.",
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "kind",
+          "entities"
+        ],
+        "title": "AzX Health Models custom health model",
+        "description": "A custom health model, in the structure of the model files. In a PUT the name may be left out: it is the one in the path."
+      },
+      "Invalid": {
+        "properties": {
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Listed": {
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "lastChange": {
+            "type": "object"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rev": {
+            "type": "integer"
+          },
+          "source": {
+            "enum": [
+              "folder",
+              "api"
+            ]
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "description": "A Grafana service account token (role Admin).",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Custom health models kept in the plugin's database, by name. Call it through Grafana's plugin resources with a service account token whose role is Admin: Authorization: Bearer <token>. The body is the model file's structure as JSON; create and update are the same PUT; GET answers the same JSON. A model in the models folder is provisioned: the API refuses to change it (423) and its name for a new model.",
+    "title": "AzX Health Models custom models API",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/plugins/azxmod-healthmodels-app/resources/custom-models": {
+      "get": {
+        "operationId": "listCustomModels",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "models": {
+                      "items": {
+                        "$ref": "#/components/schemas/Listed"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The models."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          }
+        },
+        "summary": "The models of the folder and the API"
+      }
+    },
+    "/api/plugins/azxmod-healthmodels-app/resources/custom-models/{name}": {
+      "delete": {
+        "operationId": "deleteCustomModel",
+        "parameters": [
+          {
+            "description": "The model's name: letters, digits, - and _. The ID of the model is custom/<name>.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The revision the caller read (the ETag of a GET or PUT). A different one is 409 unless the body is what is stored. Without it the last write wins.",
+            "in": "query",
+            "name": "rev",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No model of that name was made through the API (a model of the folder is not one)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Conflict"
+                }
+              }
+            },
+            "description": "A stale save: rev is not the revision the model is at, and the body is not what is stored. The answer has the model as it is now and who changed it."
+          },
+          "423": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The model is provisioned by a file in the models folder: change the file."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Another instance holds the state: try again."
+          }
+        },
+        "summary": "Delete a model made through the API"
+      },
+      "get": {
+        "operationId": "getCustomModel",
+        "parameters": [
+          {
+            "description": "The model's name: letters, digits, - and _. The ID of the model is custom/<name>.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthModel"
+                }
+              }
+            },
+            "description": "The model, as the PUT stored it (keys sorted).",
+            "headers": {
+              "ETag": {
+                "description": "The model's revision.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No model of that name was made through the API (a model of the folder is not one)."
+          }
+        },
+        "summary": "Read a model made through the API"
+      },
+      "put": {
+        "description": "Validated by the parser of the model files. Idempotent: the same model again writes nothing.",
+        "operationId": "putCustomModel",
+        "parameters": [
+          {
+            "description": "The model's name: letters, digits, - and _. The ID of the model is custom/<name>.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The revision the caller read (the ETag of a GET or PUT). A different one is 409 unless the body is what is stored. Without it the last write wins.",
+            "in": "query",
+            "name": "rev",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "`*` makes the save create-only: a name that is stored with another definition is 412 and nothing is written (the same definition again is 200). The Models page sends it, so two people adding the same name don't overwrite each other.",
+            "in": "header",
+            "name": "If-None-Match",
+            "schema": {
+              "enum": [
+                "*"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HealthModel"
+              }
+            },
+            "application/yaml": {
+              "schema": {
+                "description": "The model file's text. The parser reads it as it reads a file, so an error has its line.",
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthModel"
+                }
+              }
+            },
+            "description": "The model as GET answers it.",
+            "headers": {
+              "ETag": {
+                "description": "The model's revision.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invalid"
+                }
+              }
+            },
+            "description": "The model doesn't validate: the answer lists every error with its path (the parser's errors, as for a file), or the name is not the model's."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Conflict"
+                }
+              }
+            },
+            "description": "A stale save: rev is not the revision the model is at, and the body is not what is stored. The answer has the model as it is now and who changed it."
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A create-only save (If-None-Match: *) of a name that is stored with another definition: read the model and send its revision as rev to replace it."
+          },
+          "423": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The model is provisioned by a file in the models folder: change the file."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Another instance holds the state: try again."
+          }
+        },
+        "summary": "Create or replace a model (the same call)"
+      }
+    },
+    "/api/plugins/azxmod-healthmodels-app/resources/custom-models/{name}.yaml": {
+      "get": {
+        "description": "A model made through the API is written from its definition; a model of the folder is its file as it is.",
+        "operationId": "downloadCustomModel",
+        "parameters": [
+          {
+            "description": "The model's name: letters, digits, - and _. The ID of the model is custom/<name>.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The caller is not a Grafana Admin."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No model of that name was made through the API (a model of the folder is not one)."
+          }
+        },
+        "summary": "The model as a YAML file"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "{grafana}",
+      "variables": {
+        "grafana": {
+          "default": "http://localhost:3000",
+          "description": "Grafana's address"
+        }
+      }
+    }
+  ]
+}

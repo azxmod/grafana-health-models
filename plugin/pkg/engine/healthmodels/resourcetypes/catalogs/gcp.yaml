@@ -1,0 +1,33 @@
+# Google Cloud resource types, named as Cloud Asset Inventory names asset types: <service>.googleapis.com/<Type>.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: ResourceTypes
+name: gcp
+types:
+  - {type: compute.googleapis.com/Instance, name: Compute Engine VM, icon: monitor}
+  - {type: compute.googleapis.com/InstanceGroup, name: Instance group, icon: layer-group}
+  - {type: compute.googleapis.com/InstanceGroupManager, name: Managed instance group, icon: layer-group}
+  - {type: compute.googleapis.com/ForwardingRule, name: Forwarding rule, icon: sitemap}
+  - {type: compute.googleapis.com/BackendService, name: Backend service, icon: sitemap}
+  - {type: compute.googleapis.com/UrlMap, name: Load balancer, icon: sitemap}
+  - {type: compute.googleapis.com/Network, name: VPC network, icon: share-alt}
+  - {type: storage.googleapis.com/Bucket, name: Cloud Storage bucket, icon: database}
+  - {type: run.googleapis.com/Service, name: Cloud Run service, icon: layer-group}
+  - {type: run.googleapis.com/Job, name: Cloud Run job, icon: layer-group}
+  - {type: container.googleapis.com/Cluster, name: GKE cluster, icon: layer-group}
+  - {type: container.googleapis.com/NodePool, name: GKE node pool, icon: layer-group}
+  - {type: sqladmin.googleapis.com/Instance, name: Cloud SQL instance, icon: database}
+  - {type: spanner.googleapis.com/Instance, name: Spanner instance, icon: database}
+  - {type: spanner.googleapis.com/Database, name: Spanner database, icon: database}
+  - {type: bigtableadmin.googleapis.com/Instance, name: Bigtable instance, icon: database}
+  - {type: bigquery.googleapis.com/Dataset, name: BigQuery dataset, icon: database}
+  - {type: bigquery.googleapis.com/Table, name: BigQuery table, icon: database}
+  - {type: firestore.googleapis.com/Database, name: Firestore database, icon: database}
+  - {type: redis.googleapis.com/Instance, name: Memorystore Redis, icon: bolt}
+  - {type: pubsub.googleapis.com/Topic, name: Pub/Sub topic, icon: envelope}
+  - {type: pubsub.googleapis.com/Subscription, name: Pub/Sub subscription, icon: envelope}
+  - {type: cloudfunctions.googleapis.com/CloudFunction, name: Cloud Function, icon: bolt}
+  - {type: cloudfunctions.googleapis.com/Function, name: Cloud Function, icon: bolt}
+  - {type: cloudkms.googleapis.com/CryptoKey, name: KMS key, icon: key-skeleton-alt}
+  - {type: secretmanager.googleapis.com/Secret, name: Secret, icon: lock}
+  - {type: dataflow.googleapis.com/Job, name: Dataflow job, icon: sync}
+  - {type: cloudscheduler.googleapis.com/Job, name: Scheduler job, icon: clock-nine}

@@ -1,0 +1,45 @@
+# Local secrets: Azure tokens and service principal credentials
+.env
+.env.*
+!.env.example
+.secrets/
+
+# Plugin build output and dependencies (plugin/ also has its own .gitignore)
+node_modules
+dist/
+coverage/
+
+.DS_Store
+
+# Local one-off provisioning files (for example deleteRules with model-derived UIDs)
+stack/grafana/provisioning/alerting/*.generated.yaml
+
+# Terraform (stack/models/azure/, examples/): state, variables and backend settings hold subscription, group and resource names
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+image.auto.tfvars
+backend.hcl
+# The Teams app package (teams-app/build.sh)
+teams-app/dist/
+
+# Python bytecode
+__pycache__/
+
+# Local backups of the main Grafana (scripts/dev/start.sh)
+.data/
+
+# The dashboards generator's binary and editor backups
+plugin/dashboards/dashboards
+plugin/dashboards/*.bak
+
+# Playwright sessions written when it runs from the repo root (plugin/ has its own)
+/playwright/.auth/
+playwright-report/
+test-results/
+
+# Settings files of your own (the folder ships only its commented example)
+stack/settings/*
+!stack/settings/example.yaml

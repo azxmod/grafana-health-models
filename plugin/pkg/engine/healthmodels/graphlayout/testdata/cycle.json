@@ -1,0 +1,107 @@
+{
+ "nodes": [
+  [
+   "a",
+   "Alpha",
+   "Healthy"
+  ],
+  [
+   "b",
+   "Beta",
+   "Degraded"
+  ],
+  [
+   "c",
+   "Gamma",
+   "Healthy"
+  ]
+ ],
+ "edges": [
+  [
+   "a",
+   "b"
+  ],
+  [
+   "b",
+   "c"
+  ],
+  [
+   "c",
+   "a"
+  ]
+ ],
+ "expected": {
+  "width": 180,
+  "height": 336,
+  "nodes": [
+   {
+    "id": "a",
+    "x": 90,
+    "y": 32,
+    "depth": 0
+   },
+   {
+    "id": "b",
+    "x": 90,
+    "y": 168,
+    "depth": 1
+   },
+   {
+    "id": "c",
+    "x": 90,
+    "y": 304,
+    "depth": 2
+   }
+  ],
+  "edges": [
+   {
+    "source": "a",
+    "target": "b",
+    "peer": false,
+    "points": [
+     [
+      90,
+      64
+     ],
+     [
+      90,
+      136
+     ]
+    ],
+    "path": "M90,64 L90,136"
+   },
+   {
+    "source": "b",
+    "target": "c",
+    "peer": false,
+    "points": [
+     [
+      90,
+      200
+     ],
+     [
+      90,
+      272
+     ]
+    ],
+    "path": "M90,200 L90,272"
+   },
+   {
+    "source": "c",
+    "target": "a",
+    "peer": false,
+    "points": [
+     [
+      90,
+      336
+     ],
+     [
+      90,
+      0
+     ]
+    ],
+    "path": "M90,336 L90,0"
+   }
+  ]
+ }
+}

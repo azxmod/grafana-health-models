@@ -1,0 +1,17 @@
+{
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/entities/example-shop",
+  "name": "example-shop",
+  "type": "Microsoft.CloudHealth/healthmodels/entities",
+  "systemData": {
+    "lastModifiedAt": "2026-10-24T20:37:11.0363158Z"
+  },
+  "properties": {
+    "displayName": "example-shop",
+    "canvasPosition": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "impact": "Standard",
+    "healthState": "Healthy"
+  }
+}

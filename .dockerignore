@@ -1,0 +1,11 @@
+# The Grafana images (examples/image/Dockerfile) need only these
+*
+!plugin/dist
+!stack/grafana/provisioning/plugins
+!stack/grafana/provisioning/alerting/contact-points.yaml
+!stack/grafana/provisioning/alerting/health-model-alerts.yaml
+!examples/image
+!stack/grafana/provisioning/datasources/testdata.yaml
+!stack/models/custom/testdata-demo.yaml
+!stack/models/custom/testdata-states.yaml
+!stack/models/custom/testdata-cycle.yaml

@@ -1,0 +1,6 @@
+# A part of a health model is an entity, not a node (case-sensitive, so Node.js stays).
+extends: existence
+message: "Use 'entity' instead of '%s'."
+level: error
+tokens:
+  - nodes?

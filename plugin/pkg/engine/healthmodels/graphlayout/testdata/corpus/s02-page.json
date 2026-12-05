@@ -1,0 +1,16 @@
+{
+ "name": "s02",
+ "view": "page",
+ "ownLabel": "m0xxxxxxxxxxxxxxxxxxxxxxxxx",
+ "nodes": [
+  {"id":"e1","title":"aaa ooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"e2","title":"aab oooooooooooo","state":"Healthy","kind":"own","parentKey":""},
+  {"id":"p1","title":"aab oooooooooooo","state":"Healthy","kind":"parent","parentKey":"up1","model":"m1xxxxxxxxxxxx"},
+  {"id":"p2","title":"aab oooooooooooo","state":"Healthy","kind":"parent","parentKey":"up2","model":"m2xxxxxxxxxxxxxxxxxxxx"}
+ ],
+ "edges": [
+  ["e2","e1"],
+  ["p1","e2"],
+  ["p2","e2"]
+ ]
+}

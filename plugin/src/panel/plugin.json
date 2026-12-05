@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "AzX Health Graph",
+  "id": "azxmod-healthmodels-panel",
+  "annotations": true,
+  "info": {
+    "keywords": ["panel", "azure", "health model"],
+    "description": "Top-down graph of health model entities, colored by health state",
+    "author": {
+      "name": "AzX"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.3.0",
+    "plugins": []
+  }
+}

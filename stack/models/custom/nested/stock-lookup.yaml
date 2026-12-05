@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../../../plugin/schemas/healthmodel-v1.json
+# Stock lookup: its own requests, the gateway's part for it and the storefront's app service.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: stock-lookup
+entities:
+  - name: stock-lookup
+    displayName: Stock lookup
+  - name: lookups
+    displayName: Stock lookup requests
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="lookup-requests",code="500"}[1m])) / sum(rate(shop_requests_total{service="lookup-requests"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="lookup-requests"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 375 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1500 }
+  - name: gateway
+    displayName: Gateway
+    nests: { model: gateway, entity: gateway-lookup }
+  - name: website
+    displayName: Website
+    nests: { model: storefront, entity: storefront-app }
+relationships:
+  - { parent: stock-lookup, child: lookups }
+  - { parent: lookups, child: gateway }
+  - { parent: lookups, child: website }

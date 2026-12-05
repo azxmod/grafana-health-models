@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=../../../../plugin/schemas/healthmodel-v1.json
+# The gateway the storefront calls the backends through; one entity per backend part it nests.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: gateway
+entities:
+  - name: gateway
+    displayName: Gateway
+  - name: gateway-app
+    displayName: App service
+    resourceType: Microsoft.Web/sites
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="gateway-app",code="500"}[1m])) / sum(rate(shop_requests_total{service="gateway-app"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="gateway-app"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 175 }
+          unhealthyRule: { operator: GreaterThan, threshold: 700 }
+  - name: gateway-search
+    displayName: Searches
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="gateway-search",code="500"}[1m])) / sum(rate(shop_requests_total{service="gateway-search"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="gateway-search"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 450 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1800 }
+  - name: gateway-lookup
+    displayName: Lookups
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="gateway-lookup",code="500"}[1m])) / sum(rate(shop_requests_total{service="gateway-lookup"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="gateway-lookup"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 250 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1000 }
+  - name: gateway-orders
+    displayName: Orders
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="gateway-orders",code="500"}[1m])) / sum(rate(shop_requests_total{service="gateway-orders"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="gateway-orders"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 550 }
+          unhealthyRule: { operator: GreaterThan, threshold: 2200 }
+  - name: search-backend
+    displayName: Search backend
+    nests: { model: search-services, entity: searches }
+  - name: lookup-backend
+    displayName: Lookup backend
+    nests: { model: search-services, entity: lookups }
+  - name: basket-backend
+    displayName: Basket backend
+    nests: { model: order-services, entity: baskets }
+  - name: order-backend
+    displayName: Order backend
+    nests: { model: order-services, entity: orders }
+  - name: catalog-backend
+    displayName: Catalog backend
+    nests: { model: catalog-services }
+relationships:
+  - { parent: gateway, child: gateway-app }
+  - { parent: gateway, child: gateway-search }
+  - { parent: gateway, child: gateway-lookup }
+  - { parent: gateway, child: gateway-orders }
+  - { parent: gateway-search, child: search-backend }
+  - { parent: gateway-lookup, child: lookup-backend }
+  - { parent: gateway-orders, child: basket-backend }
+  - { parent: gateway-orders, child: order-backend }
+  - { parent: gateway-orders, child: catalog-backend }

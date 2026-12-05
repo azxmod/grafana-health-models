@@ -1,0 +1,7 @@
+*
+!go.mod
+!go.sum
+!pkg/engine/channels/teams
+!pkg/cmd/fakechat
+!pkg/engine/channels/slack/slackfake
+!pkg/engine/directory/graphfake

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "AzX Health Models datasource",
+  "id": "azxmod-healthmodels-datasource",
+  "metrics": true,
+  "alerting": true,
+  "annotations": true,
+  "backend": true,
+  "executable": "gpx_health_models",
+  "info": {
+    "description": "Installed as a nested plugin of the AzX Health Models app plugin. Reads Azure Monitor health models and custom health models.",
+    "author": {
+      "name": "AzX"
+    },
+    "keywords": ["datasource", "azure", "health model"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.3.0",
+    "plugins": []
+  },
+  "iam": {
+    "permissions": [
+      {
+        "action": "plugins.app:access",
+        "scope": "plugins:id:azxmod-healthmodels-app"
+      }
+    ]
+  }
+}

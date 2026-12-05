@@ -1,0 +1,395 @@
+{
+  "apiVersion": "2026-11-01",
+  "resourceHealthApiVersion": "2025-05-01",
+  "alertsApiVersion": "2019-03-01",
+  "resourceGraphApiVersion": "2022-10-01",
+  "recordedOn": "2026-11-23",
+  "now": "2026-11-23T16:57:00Z",
+  "pageSize": 300,
+  "model": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop",
+  "interactions": [
+    {
+      "name": "models-01",
+      "method": "POST",
+      "path": "/providers/Microsoft.ResourceGraph/resources?api-version=2022-10-01",
+      "request": {
+        "options": {
+          "$top": 1000,
+          "resultFormat": "objectArray"
+        },
+        "query": "resources | where type =~ 'microsoft.cloudhealth/healthmodels' | project id, name, tags, tenantId, subscriptionId | order by name asc"
+      },
+      "status": 200
+    },
+    {
+      "name": "model-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entities-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "relationships-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/relationships?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-cache-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/cache?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-catalog-api-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/catalog-api?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "signal-definition-catalog-p95-latency-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/signaldefinitions/catalog-p95-latency?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-checkout-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/checkout?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-example-shop-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/example-shop?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-orders-api-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/orders-api?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-payments-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/payments?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-queue-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/queue?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-reporting-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/reporting?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-search-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/search?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-storage-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/storage?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "signal-definition-storage-transactions-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/signaldefinitions/storage-transactions?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "signal-definition-storage-failed-reads-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/signaldefinitions/storage-failed-reads?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-web-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/web?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "nested-entities-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop-payments/entities?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "nested-relationships-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop-payments/relationships?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "signal-definitions-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/signaldefinitions?api-version=2026-11-01",
+      "status": 200
+    },
+    {
+      "name": "entity-history-cache-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/cache/getHistory?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 300
+      },
+      "status": 200
+    },
+    {
+      "name": "entity-history-catalog-api-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/catalog-api/getHistory?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 300
+      },
+      "status": 200
+    },
+    {
+      "name": "entity-history-checkout-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/checkout/getHistory?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 300
+      },
+      "status": 200
+    },
+    {
+      "name": "entity-history-example-shop-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/example-shop/getHistory?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 300
+      },
+      "status": 200
+    },
+    {
+      "name": "signal-history-catalog-api-p95-latency-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/catalog-api/getSignalHistory?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "signalName": "p95-latency",
+        "startAt": "2026-11-23T12:00:00Z",
+        "top": 300
+      },
+      "status": 200
+    },
+    {
+      "name": "signal-history-catalog-api-p95-latency-02",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/catalog-api/getSignalHistory?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T12:00:00Z",
+        "signalName": "p95-latency",
+        "startAt": "2026-11-23T00:00:00Z",
+        "top": 300
+      },
+      "status": 200
+    },
+    {
+      "name": "signal-history-catalog-api-p95-latency-03",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/catalog-api/getSignalHistory?api-version=2026-11-01",
+      "request": {
+        "nextMarker": "eyJzdGFydEF0IjoiMjAyNi0xMS0yM1QwMDowMDowMCswMDowMCIsImVuZEF0IjoiMjAyNi0xMS0yM1QxMjowMDowMCswMDowMCIsImxhc3RUaW1lc3RhbXAiOiIyMDI2LTExLTIzVDA2OjU5OjI2LjYyMDgwOTkrMDA6MDAiLCJsYXN0SWQiOiJhYmJlNGIxOS1lZjhiLTRiY2MtYTUwZC0xOGQ3MDdmZTlmYTQifQ==",
+        "signalName": "p95-latency"
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-payments-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/payments/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-catalog-api-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/catalog-api/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-example-shop-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/example-shop/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-orders-api-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/orders-api/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-cache-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/cache/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-checkout-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/checkout/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-search-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/search/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-queue-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/queue/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-web-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/web/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-storage-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/storage/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "annotations-reporting-01",
+      "method": "POST",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.CloudHealth/healthmodels/example-shop/entities/reporting/getDataAnnotations?api-version=2026-11-01",
+      "request": {
+        "endAt": "2026-11-23T16:57:00Z",
+        "startAt": "2026-10-24T17:02:00Z",
+        "top": 100
+      },
+      "status": 200
+    },
+    {
+      "name": "alerts-01",
+      "method": "POST",
+      "path": "/providers/Microsoft.ResourceGraph/resources?api-version=2022-10-01",
+      "request": {
+        "options": {
+          "$top": 1000,
+          "resultFormat": "objectArray"
+        },
+        "query": "alertsmanagementresources | where type =~ 'microsoft.alertsmanagement/alerts' | extend e = properties.essentials, c = properties.context | where tostring(e.monitorService) == 'Health Model' | where todatetime(e.startDateTime) \u003e= datetime(2026-10-24T16:57:00Z) | project fired = todatetime(e.startDateTime), resolved = todatetime(e.monitorConditionResolvedDateTime), entityName = tostring(c.entityName), entity = tostring(c.entityDisplayName), severity = tostring(e.severity), condition = tostring(e.monitorCondition), state = tostring(e.alertState), name, description = tostring(e.description), id, sourceCreatedId = tostring(e.sourceCreatedId), modelId = tostring(e.targetResource), tenantId | order by fired desc"
+      },
+      "status": 200
+    },
+    {
+      "name": "fired-alerts-01",
+      "method": "POST",
+      "path": "/providers/Microsoft.ResourceGraph/resources?api-version=2022-10-01",
+      "request": {
+        "options": {
+          "$top": 1000,
+          "resultFormat": "objectArray"
+        },
+        "query": "alertsmanagementresources | where type =~ 'microsoft.alertsmanagement/alerts' | extend e = properties.essentials, c = properties.context | where tostring(e.monitorService) == 'Health Model' and tostring(e.monitorCondition) == 'Fired' | where todatetime(e.startDateTime) \u003e= datetime(2026-10-24T16:57:00Z) | project fired = todatetime(e.startDateTime), resolved = todatetime(e.monitorConditionResolvedDateTime), entityName = tostring(c.entityName), entity = tostring(c.entityDisplayName), severity = tostring(e.severity), condition = tostring(e.monitorCondition), state = tostring(e.alertState), name, description = tostring(e.description), id, sourceCreatedId = tostring(e.sourceCreatedId), modelId = tostring(e.targetResource), tenantId | order by fired desc"
+      },
+      "status": 200
+    },
+    {
+      "name": "alert-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/providers/Microsoft.AlertsManagement/alerts/00000000-0000-0000-0000-000000000007?api-version=2019-03-01",
+      "status": 200
+    },
+    {
+      "name": "resource-health-01",
+      "method": "GET",
+      "path": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Storage/storageAccounts/stexampleshop/providers/Microsoft.ResourceHealth/availabilityStatuses?api-version=2025-05-01",
+      "status": 200
+    },
+    {
+      "name": "resource-tenants-01",
+      "method": "POST",
+      "path": "/providers/Microsoft.ResourceGraph/resources?api-version=2022-10-01",
+      "request": {
+        "options": {
+          "$top": 1000,
+          "resultFormat": "objectArray"
+        },
+        "query": "resources | where tolower(id) in ('/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.storage/storageaccounts/stexampleshop') | project id, tenantId"
+      },
+      "status": 200
+    }
+  ]
+}

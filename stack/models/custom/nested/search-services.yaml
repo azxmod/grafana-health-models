@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../../../plugin/schemas/healthmodel-v1.json
+# Search and stock lookups behind the gateway.
+apiVersion: healthmodels.azxmod.github.io/v1
+kind: HealthModel
+name: search-services
+entities:
+  - name: search-services
+    displayName: Search services
+  - name: searches
+    displayName: Searches
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="search-queries",code="500"}[1m])) / sum(rate(shop_requests_total{service="search-queries"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="search-queries"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 300 }
+          unhealthyRule: { operator: GreaterThan, threshold: 1200 }
+  - name: lookups
+    displayName: Lookups
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="lookup-queries",code="500"}[1m])) / sum(rate(shop_requests_total{service="lookup-queries"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="lookup-queries"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 150 }
+          unhealthyRule: { operator: GreaterThan, threshold: 600 }
+  - name: search-app
+    displayName: App service
+    resourceType: Microsoft.Web/sites
+    signals:
+      - name: error-rate
+        displayName: Error rate
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'sum(rate(shop_requests_total{service="search-app",code="500"}[1m])) / sum(rate(shop_requests_total{service="search-app"}[1m])) * 100' }
+        dataUnit: Percent
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 1 }
+          unhealthyRule: { operator: GreaterThan, threshold: 5 }
+      - name: p95-latency
+        displayName: p95 latency
+        datasource: { type: prometheus, uid: custom-demo-prometheus }
+        query: { expr: 'histogram_quantile(0.95, sum by (le) (rate(shop_request_duration_seconds_bucket{service="search-app"}[1m]))) * 1000' }
+        dataUnit: MilliSeconds
+        refreshInterval: PT1M
+        evaluationRules:
+          degradedRule: { operator: GreaterThan, threshold: 200 }
+          unhealthyRule: { operator: GreaterThan, threshold: 800 }
+relationships:
+  - { parent: search-services, child: searches }
+  - { parent: search-services, child: lookups }
+  - { parent: search-services, child: search-app }

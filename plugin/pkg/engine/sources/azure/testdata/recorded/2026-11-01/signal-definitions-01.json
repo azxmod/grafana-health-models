@@ -1,0 +1,103 @@
+{
+  "value": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/signaldefinitions/catalog-p95-latency",
+      "name": "catalog-p95-latency",
+      "type": "Microsoft.CloudHealth/healthmodels/signaldefinitions",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-31T19:37:45.4856347Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-31T19:37:45.6166278Z"
+      },
+      "properties": {
+        "signalKind": "PrometheusMetricsQuery",
+        "queryText": "120 + 2880 * (hour() == bool 3) * (minute() < bool 10) + 780 * (day_of_week() == bool 1) * (hour() == bool 14) * (minute() < bool 30)",
+        "timeGrain": "PT5M",
+        "provisioningState": "Succeeded",
+        "displayName": "p95 latency",
+        "refreshInterval": "PT1M",
+        "dataUnit": "MilliSeconds",
+        "evaluationRules": {
+          "degradedRule": {
+            "operator": "GreaterThan",
+            "threshold": 500.0
+          },
+          "unhealthyRule": {
+            "operator": "GreaterThan",
+            "threshold": 2000.0
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/signaldefinitions/storage-failed-reads",
+      "name": "storage-failed-reads",
+      "type": "Microsoft.CloudHealth/healthmodels/signaldefinitions",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-31T19:37:45.5613847Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-31T19:37:45.7621466Z"
+      },
+      "properties": {
+        "signalKind": "LogAnalyticsQuery",
+        "queryText": "StorageBlobLogs | where StatusCode == 404 | summarize failed = count()",
+        "timeGrain": "PT5M",
+        "valueColumnName": "failed",
+        "provisioningState": "Succeeded",
+        "displayName": "Failed blob reads (5 min)",
+        "refreshInterval": "PT1M",
+        "dataUnit": "Count",
+        "evaluationRules": {
+          "degradedRule": {
+            "operator": "GreaterThan",
+            "threshold": 5.0
+          },
+          "unhealthyRule": {
+            "operator": "GreaterThan",
+            "threshold": 20.0
+          }
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-test/providers/microsoft.cloudhealth/healthmodels/example-shop/signaldefinitions/storage-transactions",
+      "name": "storage-transactions",
+      "type": "Microsoft.CloudHealth/healthmodels/signaldefinitions",
+      "systemData": {
+        "createdBy": "user@example.com",
+        "createdByType": "User",
+        "createdAt": "2026-10-31T19:37:45.5991235Z",
+        "lastModifiedBy": "user@example.com",
+        "lastModifiedByType": "User",
+        "lastModifiedAt": "2026-10-31T19:37:45.8776652Z"
+      },
+      "properties": {
+        "signalKind": "AzureResourceMetric",
+        "metricNamespace": "Microsoft.Storage/storageAccounts",
+        "metricName": "Transactions",
+        "timeGrain": "PT5M",
+        "aggregationType": "Total",
+        "provisioningState": "Succeeded",
+        "displayName": "Transactions (5 min)",
+        "refreshInterval": "PT1M",
+        "dataUnit": "Count",
+        "evaluationRules": {
+          "degradedRule": {
+            "operator": "GreaterThan",
+            "threshold": 100.0
+          },
+          "unhealthyRule": {
+            "operator": "GreaterThan",
+            "threshold": 500.0
+          }
+        }
+      }
+    }
+  ]
+}

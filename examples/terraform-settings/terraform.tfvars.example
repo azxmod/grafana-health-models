@@ -1,0 +1,13 @@
+grafana_url   = "https://grafana.contoso.com"
+grafana_token = "glsa_…" # a service account token with the role Admin
+
+platform_team    = "Platform team"
+application_team = "Application team"
+
+# The Platform team's Teams Workflow link, a secret (leave out to not manage it here)
+# platform_workflow_url = "https://prod-12.westeurope.logic.azure.com:443/workflows/…"
+
+# The Entra ID group of the Platform team's members (the plugin's Directory settings must be set; docs/administration/entra-groups.md)
+# platform_group = "00000000-0000-0000-0000-000000000000"
+# platform_mention_tag    = "Product and Delivery"
+# platform_teams_channel  = "https://teams.microsoft.com/l/channel/…?groupId=…"

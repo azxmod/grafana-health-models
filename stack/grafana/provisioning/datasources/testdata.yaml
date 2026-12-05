@@ -1,0 +1,6 @@
+apiVersion: 1
+datasources:
+  # Grafana's built-in TestData datasource, for the example custom model (stack/models/custom/testdata-demo.yaml)
+  - name: TestData
+    type: grafana-testdata-datasource
+    uid: testdata
